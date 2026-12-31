@@ -1713,5 +1713,311 @@ if('serviceWorker' in navigator){
  });
 }
 </script>
+ <script>
+(() => {
+  'use strict';
+
+  const KEY = 'meterGuideSeenV1';
+
+  const steps = {
+    ar: [
+      {
+        icon: '👋',
+        title: 'مرحباً بك في مستكشف العدادات',
+        desc: 'أهلاً بك! يساعدك مستكشف العدادات على استعراض بيانات الاشتراكات والعدادات والبحث عنها بسهولة وسرعة.'
+      },
+      {
+        icon: '📂',
+        title: 'إضافة ملفات البيانات',
+        desc: 'اختر ملف البيانات من هاتفك أو جهازك. يدعم التطبيق ملفات Excel وCSV وPDF وDOCX حسب إمكانيات الملف.'
+      },
+      {
+        icon: '🔎',
+        title: 'البحث عن الاشتراك',
+        desc: 'أدخل رقم الاشتراك أو رقم العداد في مربع البحث، وستظهر لك النتائج المطابقة للبيانات المتاحة.'
+      },
+      {
+        icon: '📍',
+        title: 'فتح الموقع على الخريطة',
+        desc: 'إذا كانت بيانات الاشتراك تحتوي على إحداثيات الموقع، يمكنك الضغط على زر الخرائط لفتح الموقع مباشرة في Google Maps.'
+      },
+      {
+        icon: '📱',
+        title: 'تثبيت التطبيق على هاتفك',
+        desc: 'افتح الموقع باستخدام متصفح Google Chrome، ثم اضغط على قائمة النقاط الثلاث ⋮ واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». بعد ذلك ستجد أيقونة مستكشف العدادات على هاتفك.'
+      }
+    ],
+    en: [
+      {
+        icon: '👋',
+        title: 'Welcome to Meter Explorer',
+        desc: 'Meter Explorer helps you browse subscription and meter records and search through your data easily.'
+      },
+      {
+        icon: '📂',
+        title: 'Import data files',
+        desc: 'Select a data file from your device. The app supports Excel, CSV, PDF and DOCX files depending on file contents.'
+      },
+      {
+        icon: '🔎',
+        title: 'Search for a subscription',
+        desc: 'Enter the subscription number or meter number in the search box to find matching records.'
+      },
+      {
+        icon: '📍',
+        title: 'Open the location in Maps',
+        desc: 'If a record contains location coordinates, use the Maps button to open its location directly in Google Maps.'
+      },
+      {
+        icon: '📱',
+        title: 'Install the app on your phone',
+        desc: 'Open this website in Google Chrome. Tap the three-dot menu ⋮ and choose Install app or Add to Home screen. The Meter Explorer icon will then appear on your phone.'
+      }
+    ]
+  };
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #meterGuideOverlay {
+      position:fixed; inset:0; z-index:999999;
+      display:none; align-items:center; justify-content:center;
+      padding:18px; background:rgba(8,15,30,.72);
+      backdrop-filter:blur(7px);
+      font-family:inherit;
+    }
+    #meterGuideOverlay.active { display:flex; }
+    #meterGuideBox {
+      width:100%; max-width:440px; position:relative;
+      background:var(--card-bg,#fff);
+      color:var(--text-color,#172033);
+      border:1px solid rgba(128,128,128,.2);
+      border-radius:22px; padding:25px 21px 20px;
+      box-shadow:0 24px 75px rgba(0,0,0,.3);
+      animation:meterGuideIn .3s ease;
+      text-align:center;
+    }
+    @keyframes meterGuideIn {
+      from { opacity:0; transform:translateY(15px) scale(.97); }
+      to { opacity:1; transform:translateY(0) scale(1); }
+    }
+    #meterGuideClose {
+      position:absolute; top:12px; inset-inline-end:13px;
+      border:0; background:transparent; color:inherit;
+      font-size:25px; cursor:pointer; padding:4px 9px;
+    }
+    #meterGuideIcon {
+      font-size:53px; margin:13px 0 12px;
+    }
+    #meterGuideTitle {
+      font-size:22px; font-weight:800; margin:8px 0 13px;
+      line-height:1.5;
+    }
+    #meterGuideDesc {
+      font-size:15px; line-height:2;
+      opacity:.85; min-height:105px; margin:0 0 18px;
+    }
+    #meterGuideCounter {
+      font-size:13px; opacity:.65; margin-bottom:12px;
+    }
+    #meterGuideDots {
+      display:flex; justify-content:center; gap:8px;
+      margin:15px 0 22px;
+    }
+    .meter-guide-dot {
+      width:9px; height:9px; border-radius:50%;
+      background:#aab2c0; transition:.2s;
+    }
+    .meter-guide-dot.active {
+      width:25px; border-radius:10px;
+      background:var(--primary-color,#3478f6);
+    }
+    #meterGuideButtons {
+      display:flex; gap:10px; justify-content:space-between;
+    }
+    #meterGuideButtons button {
+      border:0; border-radius:12px; padding:12px 18px;
+      font:inherit; font-weight:700; cursor:pointer;
+      min-width:95px;
+    }
+    #meterGuidePrev {
+      background:rgba(128,128,128,.16); color:inherit;
+    }
+    #meterGuideNext {
+      background:var(--primary-color,#3478f6);
+      color:white; flex:1;
+    }
+    #meterGuidePrev:disabled {
+      opacity:.35; cursor:not-allowed;
+    }
+    #openGuideSettings {
+      display:block; width:100%; margin:14px 0;
+      padding:12px; border:1px solid rgba(128,128,128,.3);
+      border-radius:11px; background:transparent;
+      color:inherit; font:inherit; font-weight:700;
+      cursor:pointer;
+    }
+    @media(max-width:420px) {
+      #meterGuideBox { padding:22px 16px 17px; }
+      #meterGuideTitle { font-size:20px; }
+      #meterGuideDesc { font-size:14px; }
+    }
+  `;
+  document.head.appendChild(style);
+
+  const overlay = document.createElement('div');
+  overlay.id = 'meterGuideOverlay';
+  overlay.innerHTML = `
+    <div id="meterGuideBox" role="dialog"
+         aria-modal="true" aria-labelledby="meterGuideTitle">
+      <button id="meterGuideClose" type="button"
+              aria-label="Close">×</button>
+      <div id="meterGuideIcon">👋</div>
+      <h2 id="meterGuideTitle"></h2>
+      <p id="meterGuideDesc"></p>
+      <div id="meterGuideCounter"></div>
+      <div id="meterGuideDots"></div>
+      <div id="meterGuideButtons">
+        <button id="meterGuidePrev" type="button">السابق</button>
+        <button id="meterGuideNext" type="button">التالي</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  const $ = id => document.getElementById(id);
+  let current = 0;
+
+  function isEnglish() {
+    return (document.documentElement.lang || 'ar')
+      .toLowerCase().startsWith('en');
+  }
+
+  function render() {
+    const en = isEnglish();
+    const list = steps[en ? 'en' : 'ar'];
+    const item = list[current];
+
+    $('meterGuideOverlay').dir = en ? 'ltr' : 'rtl';
+    $('meterGuideIcon').textContent = item.icon;
+    $('meterGuideTitle').textContent = item.title;
+    $('meterGuideDesc').textContent = item.desc;
+    $('meterGuideCounter').textContent = en
+      ? `Step ${current + 1} of ${list.length}`
+      : `الخطوة ${current + 1} من ${list.length}`;
+
+    $('meterGuidePrev').textContent = en ? 'Previous' : 'السابق';
+    $('meterGuideNext').textContent =
+      current === list.length - 1
+        ? (en ? 'Finish' : 'إنهاء')
+        : (en ? 'Next' : 'التالي');
+
+    $('meterGuidePrev').disabled = current === 0;
+
+    $('meterGuideDots').innerHTML = list.map((_, i) =>
+      `<span class="meter-guide-dot ${i === current ? 'active' : ''}"></span>`
+    ).join('');
+  }
+
+  function openGuide(manual = false) {
+    current = 0;
+    render();
+    overlay.classList.add('active');
+
+    if (!manual) {
+      try { localStorage.setItem(KEY, 'yes'); } catch(e) {}
+    }
+  }
+
+  function closeGuide() {
+    overlay.classList.remove('active');
+    try { localStorage.setItem(KEY, 'yes'); } catch(e) {}
+  }
+
+  $('meterGuideNext').addEventListener('click', () => {
+    if (current < 4) {
+      current++;
+      render();
+    } else {
+      closeGuide();
+    }
+  });
+
+  $('meterGuidePrev').addEventListener('click', () => {
+    if (current > 0) {
+      current--;
+      render();
+    }
+  });
+
+  $('meterGuideClose').addEventListener('click', closeGuide);
+
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) closeGuide();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && overlay.classList.contains('active')) {
+      closeGuide();
+    }
+  });
+
+  // إضافة زر فتح الدليل داخل نافذة الإعدادات
+  function addSettingsButton() {
+    const settings = $('settingsModal');
+    if (!settings || $('openGuideSettings')) return;
+
+    const button = document.createElement('button');
+    button.id = 'openGuideSettings';
+    button.type = 'button';
+    button.textContent = isEnglish()
+      ? '📖 User Guide'
+      : '📖 دليل المستخدم';
+
+    button.addEventListener('click', () => {
+      const closeSettings = $('closeSettings');
+      if (closeSettings) closeSettings.click();
+
+      setTimeout(() => openGuide(true), 200);
+    });
+
+    const note = settings.querySelector('.modal-note');
+    if (note && note.parentNode) {
+      note.parentNode.insertBefore(button, note);
+    } else {
+      const content = settings.querySelector('.modal-content') || settings;
+      content.appendChild(button);
+    }
+  }
+
+  addSettingsButton();
+
+  // متابعة تغيير اللغة وإضافة الزر إذا ظهرت الإعدادات لاحقاً
+  const observer = new MutationObserver(() => {
+    addSettingsButton();
+    const button = $('openGuideSettings');
+    if (button) {
+      button.textContent = isEnglish()
+        ? '📖 User Guide'
+        : '📖 دليل المستخدم';
+    }
+    if (overlay.classList.contains('active')) render();
+  });
+
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['lang']
+  });
+
+  // إظهار الدليل تلقائياً في أول زيارة فقط
+  let alreadySeen = false;
+  try {
+    alreadySeen = localStorage.getItem(KEY) === 'yes';
+  } catch(e) {}
+
+  if (!alreadySeen) {
+    setTimeout(() => openGuide(false), 1000);
+  }
+})();
+ </script>
 </body>
 </html>
