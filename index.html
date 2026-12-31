@@ -2378,36 +2378,255 @@ if('serviceWorker' in navigator){
         data-en="In Data Sources, tap Choose Files and select Excel, CSV, PDF or Word (DOCX) files from your device.">
       من قسم مصادر البيانات اضغط اختيار ملفات، وحدد ملفات Excel أو CSV أو PDF أو Word (DOCX) من جهازك.
      </p>
+
+<!-- =========================================
+     METER EXPLORER - USER GUIDE
+     دليل المستخدم - 6 خطوات
+========================================= -->
+
+<style>
+.guide-overlay {
+ position:fixed;
+ inset:0;
+ z-index:10000;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:16px;
+ background:rgba(5,13,27,.78);
+ backdrop-filter:blur(9px);
+ -webkit-backdrop-filter:blur(9px);
+}
+
+.guide-overlay.show {
+ display:flex;
+}
+
+.guide-box {
+ width:min(100%,460px);
+ max-height:90vh;
+ overflow-y:auto;
+ background:var(--surface);
+ color:var(--ink);
+ border:1px solid var(--line);
+ border-radius:25px;
+ padding:22px;
+ box-shadow:0 20px 70px rgba(0,0,0,.3);
+ animation:appear .3s ease;
+}
+
+.guide-top {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin-bottom:18px;
+}
+
+.guide-top h2 {
+ font-size:19px;
+ margin:0;
+}
+
+.guide-step {
+ display:flex;
+ align-items:flex-start;
+ gap:13px;
+ padding:15px 0;
+ border-bottom:1px solid var(--line);
+}
+
+.guide-step-icon {
+ width:44px;
+ height:44px;
+ flex:none;
+ border-radius:14px;
+ display:grid;
+ place-items:center;
+ background:var(--surface2);
+ color:var(--blue);
+ font-size:22px;
+}
+
+.guide-step-icon svg {
+ width:22px;
+ height:22px;
+}
+
+.guide-step h3 {
+ font-size:14px;
+ margin:2px 0 7px;
+}
+
+.guide-step p {
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+ margin:0;
+}
+
+.guide-note {
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.9;
+ margin-top:12px;
+ padding:10px;
+ background:var(--surface2);
+ border-radius:10px;
+}
+
+.guide-page {
+ display:none;
+}
+
+.guide-page.active {
+ display:block;
+ animation:appear .25s ease;
+}
+
+.guide-progress {
+ display:flex;
+ justify-content:center;
+ gap:7px;
+ margin:17px 0 5px;
+}
+
+.guide-dot {
+ width:7px;
+ height:7px;
+ border-radius:20px;
+ background:var(--line);
+ transition:all .2s;
+}
+
+.guide-dot.active {
+ width:23px;
+ background:var(--blue);
+}
+
+.guide-counter {
+ color:var(--muted);
+ font-size:11px;
+ text-align:center;
+ margin-top:10px;
+}
+
+.guide-footer {
+ display:flex;
+ gap:10px;
+ margin-top:18px;
+}
+
+.guide-footer button {
+ flex:1;
+}
+
+.guide-open-btn {
+ width:100%;
+ margin-top:12px;
+ padding:11px;
+ border:1px solid var(--line);
+ border-radius:12px;
+ background:var(--surface);
+ color:var(--blue);
+ cursor:pointer;
+ font-size:13px;
+}
+
+@media(max-width:400px) {
+ .guide-box {
+  padding:17px;
+ }
+ .guide-top h2 {
+  font-size:17px;
+ }
+}
+</style>
+
+<div class="guide-overlay" id="firstGuide">
+ <div class="guide-box" role="dialog"
+      aria-modal="true"
+      aria-labelledby="guideHeading">
+
+  <div class="guide-top">
+   <h2 id="guideHeading">مرحباً بك في مستكشف العدادات</h2>
+
+   <button class="icon-btn" id="guideClose"
+           type="button" aria-label="إغلاق">
+    <span id="guideCloseIcon">✕</span>
+   </button>
+  </div>
+
+  <!-- 1: التثبيت -->
+  <div class="guide-page active" data-guide-page="0">
+   <div class="guide-step">
+    <div class="guide-step-icon">📲</div>
+    <div>
+     <h3 data-ar="1. تثبيت التطبيق على الهاتف"
+         data-en="1. Install the app on your phone">
+      1. تثبيت التطبيق على الهاتف
+     </h3>
+
+     <p data-ar="افتح رابط مستكشف العدادات باستخدام Google Chrome. اضغط قائمة النقاط الثلاث (⋮)، ثم اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية، واضغط تثبيت. ستظهر أيقونة التطبيق على شاشة هاتفك."
+        data-en="Open Meter Explorer using Google Chrome. Tap the three-dot menu (⋮), choose Install app or Add to Home screen, then tap Install. The app icon will appear on your phone.">
+      افتح رابط مستكشف العدادات باستخدام Google Chrome. اضغط قائمة النقاط الثلاث (⋮)، ثم اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية، واضغط تثبيت. ستظهر أيقونة التطبيق على شاشة هاتفك.
+     </p>
     </div>
+   </div>
+
+   <div class="guide-note"
+        data-ar="ملاحظة: قد يختلف خيار التثبيت حسب الجهاز والمتصفح. إذا لم يظهر، فقد لا تكون متطلبات تثبيت التطبيق متوفرة."
+        data-en="Note: The installation option may vary by device and browser. If it does not appear, the app may not meet installation requirements.">
+    ملاحظة: قد يختلف خيار التثبيت حسب الجهاز والمتصفح. إذا لم يظهر، فقد لا تكون متطلبات تثبيت التطبيق متوفرة.
    </div>
   </div>
 
-  <!-- الخطوة 3 -->
-  <div class="guide-page" data-guide-page="2">
+  <!-- 2: الملفات -->
+  <div class="guide-page" data-guide-page="1">
    <div class="guide-step">
-    <div class="guide-step-icon" id="guideIcon3"></div>
+    <div class="guide-step-icon">📁</div>
     <div>
-     <h3 data-ar="3. انتظار معالجة الملفات"
-         data-en="3. Wait for processing">
-      3. انتظار معالجة الملفات
+     <h3 data-ar="2. إضافة ملفات البيانات"
+         data-en="2. Add data files">
+      2. إضافة ملفات البيانات
      </h3>
-     <p data-ar="انتظر حتى يكتمل شريط التحميل والحفظ. ستُحفظ البيانات محلياً على جهازك لتتمكن من استخدامها لاحقاً."
-        data-en="Wait until processing and saving finish. Your data is stored locally on your device for future use.">
-      انتظر حتى يكتمل شريط التحميل والحفظ. ستُحفظ البيانات محلياً على جهازك لتتمكن من استخدامها لاحقاً.
+
+     <p data-ar="من قسم مصادر البيانات اضغط اختيار ملفات، وحدد ملفات Excel أو CSV أو PDF أو Word (DOCX) من جهازك."
+        data-en="In Data Sources, tap Choose Files and select Excel, CSV, PDF or Word (DOCX) files from your device.">
+      من قسم مصادر البيانات اضغط اختيار ملفات، وحدد ملفات Excel أو CSV أو PDF أو Word (DOCX) من جهازك.
      </p>
     </div>
    </div>
   </div>
 
-  <!-- الخطوة 4 -->
+  <!-- 3: المعالجة -->
+  <div class="guide-page" data-guide-page="2">
+   <div class="guide-step">
+    <div class="guide-step-icon">⚙️</div>
+    <div>
+     <h3 data-ar="3. معالجة الملفات وحفظ البيانات"
+         data-en="3. Process and save data">
+      3. معالجة الملفات وحفظ البيانات
+     </h3>
+
+     <p data-ar="انتظر حتى يكتمل شريط التحميل والمعالجة والحفظ. ستُحفظ البيانات محلياً على جهازك لتتمكن من استخدامها لاحقاً."
+        data-en="Wait until processing and saving are complete. Your data is stored locally on your device for future use.">
+      انتظر حتى يكتمل شريط التحميل والمعالجة والحفظ. ستُحفظ البيانات محلياً على جهازك لتتمكن من استخدامها لاحقاً.
+     </p>
+    </div>
+   </div>
+  </div>
+
+  <!-- 4: البحث -->
   <div class="guide-page" data-guide-page="3">
    <div class="guide-step">
-    <div class="guide-step-icon" id="guideIcon4"></div>
+    <div class="guide-step-icon">🔎</div>
     <div>
      <h3 data-ar="4. البحث عن الاشتراك"
          data-en="4. Search for a subscription">
       4. البحث عن الاشتراك
      </h3>
+
      <p data-ar="اكتب رقم الاشتراك في مربع البحث واضغط بحث عن الاشتراك. ستظهر تفاصيل السجل المطابق."
         data-en="Enter the subscription number in the search box and tap Search. The matching record will appear.">
       اكتب رقم الاشتراك في مربع البحث واضغط بحث عن الاشتراك. ستظهر تفاصيل السجل المطابق.
@@ -2416,32 +2635,34 @@ if('serviceWorker' in navigator){
    </div>
   </div>
 
-  <!-- الخطوة 5 -->
+  <!-- 5: الموقع -->
   <div class="guide-page" data-guide-page="4">
    <div class="guide-step">
-    <div class="guide-step-icon" id="guideIcon5"></div>
+    <div class="guide-step-icon">📍</div>
     <div>
-     <h3 data-ar="5. عرض بيانات العداد والموقع"
-         data-en="5. View meter and location details">
-      5. عرض بيانات العداد والموقع
+     <h3 data-ar="5. بيانات العداد والموقع"
+         data-en="5. Meter and location details">
+      5. بيانات العداد والموقع
      </h3>
-     <p data-ar="ستظهر بيانات الاشتراك ورقم العداد والإحداثيات. اضغط فتح الموقع في Google Maps لعرض الموقع على الخريطة عند توفر الإحداثيات."
-        data-en="The subscription, meter number and coordinates will appear. Tap Open location in Google Maps when coordinates are available.">
-      ستظهر بيانات الاشتراك ورقم العداد والإحداثيات. اضغط فتح الموقع في Google Maps لعرض الموقع على الخريطة عند توفر الإحداثيات.
+
+     <p data-ar="ستظهر بيانات الاشتراك ورقم العداد والإحداثيات. اضغط فتح الموقع في Google Maps لعرض موقع العداد عند توفر الإحداثيات."
+        data-en="Subscription details, meter number and coordinates will appear. Tap Open location in Google Maps to view the meter location when coordinates are available.">
+      ستظهر بيانات الاشتراك ورقم العداد والإحداثيات. اضغط فتح الموقع في Google Maps لعرض موقع العداد عند توفر الإحداثيات.
      </p>
     </div>
    </div>
   </div>
 
-  <!-- الخطوة 6 -->
+  <!-- 6: الإعدادات -->
   <div class="guide-page" data-guide-page="5">
    <div class="guide-step">
-    <div class="guide-step-icon" id="guideIcon6"></div>
+    <div class="guide-step-icon">⚙️</div>
     <div>
-     <h3 data-ar="6. إدارة ملفاتك وإعداداتك"
+     <h3 data-ar="6. إدارة الملفات والإعدادات"
          data-en="6. Manage files and settings">
-      6. إدارة ملفاتك وإعداداتك
+      6. إدارة الملفات والإعدادات
      </h3>
+
      <p data-ar="يمكنك حذف ملف محدد من قائمة الملفات، أو تغيير اللغة والمظهر من الإعدادات. احرص على عدم حذف جميع البيانات إلا عند الحاجة."
         data-en="You can delete an individual file or change language and appearance in Settings. Avoid deleting all data unless necessary.">
       يمكنك حذف ملف محدد من قائمة الملفات، أو تغيير اللغة والمظهر من الإعدادات. احرص على عدم حذف جميع البيانات إلا عند الحاجة.
@@ -2464,14 +2685,17 @@ if('serviceWorker' in navigator){
   </div>
 
   <div class="guide-footer">
-   <button class="btn secondary" id="guidePrevious" disabled>
+   <button class="btn secondary" id="guidePrevious"
+           type="button" disabled>
     السابق
    </button>
-   <button class="btn" id="guideNext">التالي</button>
+
+   <button class="btn" id="guideNext" type="button">
+    التالي
+   </button>
   </div>
 
-  <button class="guide-open-btn" id="guideSkip"
-          style="width:100%;margin-top:10px">
+  <button class="guide-open-btn" id="guideSkip" type="button">
    تخطي الدليل
   </button>
 
@@ -2483,6 +2707,7 @@ if('serviceWorker' in navigator){
  'use strict';
 
  const GUIDE_KEY='meterExplorerFirstGuideCompleted';
+
  const overlay=document.getElementById('firstGuide');
 
  if(!overlay || overlay.dataset.initialized==='yes') return;
@@ -2491,32 +2716,28 @@ if('serviceWorker' in navigator){
  const pages=Array.from(
   overlay.querySelectorAll('[data-guide-page]')
  );
+
  const dots=Array.from(
   overlay.querySelectorAll('.guide-dot')
  );
 
- const iconsList=[
-  'home','upload','database','search','map','settings'
- ];
-
- const iconSources=window.icons || {};
-
- iconsList.forEach((name,index)=>{
-  const el=document.getElementById('guideIcon'+(index+1));
-  if(el && iconSources[name]) el.innerHTML=iconSources[name];
- });
-
- const closeIcon=document.getElementById('guideCloseIcon');
- if(closeIcon && iconSources.close){
-  closeIcon.innerHTML=iconSources.close;
- }
+ const previous=document.getElementById('guidePrevious');
+ const next=document.getElementById('guideNext');
+ const counter=document.getElementById('guideCounter');
+ const close=document.getElementById('guideClose');
+ const skip=document.getElementById('guideSkip');
+ const heading=document.getElementById('guideHeading');
 
  let current=0;
 
- function guideText(ar,en){
-  return document.documentElement.lang==='en' ||
-         (typeof language!=='undefined' && language==='en')
-         ?en:ar;
+ function getLanguage(){
+  return (typeof language!=='undefined' && language==='en') ||
+         document.documentElement.lang==='en'
+         ?'en':'ar';
+ }
+
+ function translate(ar,en){
+  return getLanguage()==='en'?en:ar;
  }
 
  function renderGuide(){
@@ -2528,37 +2749,31 @@ if('serviceWorker' in navigator){
    dot.classList.toggle('active',index===current);
   });
 
-  document.getElementById('guidePrevious').disabled=current===0;
+  previous.disabled=(current===0);
 
-  document.getElementById('guideNext').textContent=
-   current===pages.length-1
-    ?guideText('ابدأ استخدام التطبيق','Start using the app')
-    :guideText('التالي','Next');
+  previous.textContent=translate('السابق','Previous');
 
-  document.getElementById('guidePrevious').textContent=
-   guideText('السابق','Previous');
+  next.textContent=current===pages.length-1
+   ?translate('ابدأ استخدام التطبيق','Start using the app')
+   :translate('التالي','Next');
 
-  document.getElementById('guideCounter').textContent=
-   guideText(
-    'الخطوة '+(current+1)+' من '+pages.length,
-    'Step '+(current+1)+' of '+pages.length
-   );
+  counter.textContent=translate(
+   'الخطوة '+(current+1)+' من '+pages.length,
+   'Step '+(current+1)+' of '+pages.length
+  );
 
-  document.getElementById('guideHeading').textContent=
-   guideText(
-    'مرحباً بك في مستكشف العدادات',
-    'Welcome to Meter Explorer'
-   );
+  heading.textContent=translate(
+   'مرحباً بك في مستكشف العدادات',
+   'Welcome to Meter Explorer'
+  );
 
-  document.getElementById('guideSkip').textContent=
-   guideText('تخطي الدليل','Skip guide');
- }
+  skip.textContent=translate('تخطي الدليل','Skip guide');
 
- function finishGuide(){
-  try {
-   localStorage.setItem(GUIDE_KEY,'yes');
-  } catch(e) {}
-  overlay.classList.remove('show');
+  overlay.dir=getLanguage()==='ar'?'rtl':'ltr';
+
+  overlay.querySelectorAll('[data-ar][data-en]').forEach(el=>{
+   el.textContent=el.getAttribute('data-'+getLanguage());
+  });
  }
 
  function openGuide(){
@@ -2567,72 +2782,111 @@ if('serviceWorker' in navigator){
   overlay.classList.add('show');
  }
 
- document.getElementById('guideNext').addEventListener('click',()=>{
+ function finishGuide(){
+  try{
+   localStorage.setItem(GUIDE_KEY,'yes');
+  }catch(error){
+   console.warn('Guide status could not be saved',error);
+  }
+
+  overlay.classList.remove('show');
+ }
+
+ next.addEventListener('click',()=>{
   if(current<pages.length-1){
    current++;
    renderGuide();
-  } else {
+  }else{
    finishGuide();
   }
  });
 
- document.getElementById('guidePrevious').addEventListener('click',()=>{
+ previous.addEventListener('click',()=>{
   if(current>0){
    current--;
    renderGuide();
   }
  });
 
- document.getElementById('guideClose').addEventListener('click',finishGuide);
- document.getElementById('guideSkip').addEventListener('click',finishGuide);
+ close.addEventListener('click',finishGuide);
+ skip.addEventListener('click',finishGuide);
 
  overlay.addEventListener('click',event=>{
   if(event.target===overlay) finishGuide();
  });
 
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && overlay.classList.contains('show')){
+   finishGuide();
+  }
+ });
+
+ /* إتاحة فتح الدليل من الإعدادات */
  window.openMeterExplorerGuide=openGuide;
 
+ /* الظهور التلقائي مرة واحدة فقط */
  let completed=false;
- try {
+
+ try{
   completed=localStorage.getItem(GUIDE_KEY)==='yes';
- } catch(e) {}
+ }catch(error){}
 
  if(!completed){
   window.addEventListener('load',()=>{
-   setTimeout(openGuide,500);
+   setTimeout(openGuide,700);
+  },{once:true});
+ }
+
+ /* إضافة زر الدليل إلى الإعدادات */
+ function addGuideSettingsButton(){
+  const settingsModal=document.getElementById('settingsModal');
+
+  if(!settingsModal) return;
+
+  if(settingsModal.querySelector('#settingsGuideButton')) return;
+
+  const button=document.createElement('button');
+
+  button.type='button';
+  button.id='settingsGuideButton';
+  button.className='guide-open-btn';
+
+  button.textContent=translate(
+   'عرض دليل الاستخدام',
+   'View user guide'
+  );
+
+  button.addEventListener('click',()=>{
+   settingsModal.classList.remove('open');
+   openGuide();
   });
+
+  const note=settingsModal.querySelector('.modal-note');
+
+  if(note){
+   note.insertAdjacentElement('afterend',button);
+  }else{
+   settingsModal.appendChild(button);
+  }
  }
 
- const settingsModal=document.getElementById('settingsModal');
-
- const guideButton=document.createElement('button');
- guideButton.type='button';
- guideButton.className='guide-open-btn';
- guideButton.style.width='100%';
- guideButton.style.marginTop='12px';
- guideButton.textContent=guideText(
-  'عرض دليل الاستخدام','View user guide'
- );
-
- guideButton.addEventListener('click',()=>{
-  if(settingsModal) settingsModal.classList.remove('open');
-  openGuide();
- });
-
- const settingsNote=document.querySelector('.modal-note');
- if(settingsNote){
-  settingsNote.insertAdjacentElement('afterend',guideButton);
- }
+ addGuideSettingsButton();
 
  const originalApplyLanguage=window.applyLanguage;
 
  if(typeof originalApplyLanguage==='function'){
   window.applyLanguage=function(){
    originalApplyLanguage();
-   guideButton.textContent=guideText(
-    'عرض دليل الاستخدام','View user guide'
-   );
    renderGuide();
+
+   const button=document.getElementById('settingsGuideButton');
+
+   if(button){
+    button.textContent=translate(
+     'عرض دليل الاستخدام',
+     'View user guide'
+    );
+   }
   };
  }
 
