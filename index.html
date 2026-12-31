@@ -131,10 +131,126 @@ function findCol(headers,kind){
 function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>{const db=r.result;if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE,{keyPath:'_key'});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
 async function saveRecords(){const db=await openDB();await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite'),s=tx.objectStore(STORE);s.clear();records.forEach((r,i)=>s.put({...r,_key:String(i)}));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}
 async function loadRecords(){try{const db=await openDB();records=await new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error);});db.close();records.forEach(r=>delete r._key);filesLoaded=new Set(records.map(r=>r._file).filter(Boolean)).size;updateStats();if(records.length){$('fileStatus').textContent=tr('تم استرجاع البيانات المحفوظة من هذا الجهاز.','Saved records restored from this device.');renderTags([...new Set(records.map(r=>r._file).filter(Boolean))]);}}catch(e){$('fileStatus').textContent=tr('تعذر استرجاع البيانات المحفوظة.','Could not restore saved records.');}}
-function updateStats(){$('fileCount').textContent=Math.min(filesLoaded,6)+'/6';$('recordCount').textContent=records.length.toLocaleString(language==='ar'?'ar':'en-US');$('searchCount').textContent=searches.toLocaleString(language==='ar'?'ar':'en-US');}
+function updateStats(){
+ $('fileCount').textContent=filesLoaded.toLocaleString(language==='ar'?'ar':'en-US');
+ $('recordCount').textContent=records.length.toLocaleString(language==='ar'?'ar':'en-US');
+ $('searchCount').textContent=searches.toLocaleString(language==='ar'?'ar':'en-US');
+}
 function renderTags(names){$('fileTags').innerHTML=names.map(n=>`<span class="tag">${escapeHtml(n)}</span>`).join('');}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function rowsToRecords(rows,fileName,sheetName){
+ let added=[];
+ if(!rows.length)return added;
+
+ let headerIndex=0,best=-1;
+
+ rows.slice(0,25).forEach((row,i)=>{
+  const hs=row.map(norm);
+
+  const newSchemaScore=
+   ['subno','lat','longt','meternumber']
+   .filter(k=>hs.includes(k)).length*3;
+
+  const oldSchemaScore=
+   [findCol(hs,'sub'),findCol(hs,'meter')]
+   .filter(x=>x>=0).length+
+   (hs.some(h=>h.includes('latitude')||h==='lat')?1:0)+
+   (hs.some(h=>h.includes('longitude')||h==='lon')?1:0);
+
+  const score=Math.max(newSchemaScore,oldSchemaScore);
+
+  if(score>best){
+   best=score;
+   headerIndex=i;
+  }
+ });
+
+ const headers=rows[headerIndex]||[];
+
+ // إضافة مستقلة للشيت الجديد
+ const newSub=headers.findIndex(h=>norm(h)==='subno');
+ const newLat=headers.findIndex(h=>norm(h)==='lat');
+ const newLon=headers.findIndex(h=>norm(h)==='longt');
+ const newMeter=headers.findIndex(h=>norm(h)==='meternumber');
+
+ if(newSub>=0&&newLat>=0&&newLon>=0&&newMeter>=0){
+
+  for(let i=headerIndex+1;i<rows.length;i++){
+   const row=rows[i]||[];
+
+   const sub=String(row[newSub]??'').trim();
+   if(!sub)continue;
+
+   const lat=String(row[newLat]??'').trim();
+   const lon=String(row[newLon]??'').trim();
+   const meter=String(row[newMeter]??'').trim();
+
+   added.push({
+    subscription:sub,
+    meter:meter,
+    coordinates:lat&&lon?lat+', '+lon:'',
+    _file:fileName,
+    _sheet:sheetName
+   });
+  }
+
+  return added;
+ }
+
+ // طريقة الشيت القديم الأصلية
+ const si=findCol(headers,'sub');
+ const mi=findCol(headers,'meter');
+ const ci=findCol(headers,'coord');
+
+ const lat=headers.findIndex(h=>{
+  const x=norm(h);
+  return x==='latitude'||x==='lat'||
+  x.includes('latitudecaptured')||x==='خطالعرض';
+ });
+
+ const lon=headers.findIndex(h=>{
+  const x=norm(h);
+  return x==='longitude'||x==='long'||
+  x==='lon'||x.includes('longitudecaptured')||
+  x==='خطالطول';
+ });
+
+ if(si<0)return added;
+
+ for(let i=headerIndex+1;i<rows.length;i++){
+  const row=rows[i]||[];
+  const sub=String(row[si]??'').trim();
+  if(!sub)continue;
+
+  const meter=mi>=0?String(row[mi]??'').trim():'';
+
+  let coord=ci>=0?String(row[ci]??'').trim():'';
+
+  if(!coord&&lat>=0&&lon>=0){
+   const la=String(row[lat]??'').trim();
+   const lo=String(row[lon]??'').trim();
+   if(la&&lo)coord=la+', '+lo;
+  }
+
+  if(!coord){
+   const vals=row.map(v=>String(v??'').trim());
+   const pair=vals.find(v=>
+    /^-?\d{1,2}(?:\.\d+)?\s*[,،]\s*-?\d{1,3}(?:\.\d+)?$/.test(v)
+   );
+   if(pair)coord=pair;
+  }
+
+  added.push({
+   subscription:sub,
+   meter,
+   coordinates:coord,
+   _file:fileName,
+   _sheet:sheetName
+  });
+ }
+
+ return added;
+}
  let added=[];if(!rows.length)return added;
  let headerIndex=0,best=-1;
  rows.slice(0,25).forEach((row,i)=>{const hs=row.map(norm);const score=[findCol(hs,'sub'),findCol(hs,'meter')].filter(x=>x>=0).length+(hs.some(h=>h.includes('latitude')||h==='lat')?1:0)+(hs.some(h=>h.includes('longitude')||h==='lon')?1:0);if(score>best){best=score;headerIndex=i;}});
