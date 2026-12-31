@@ -12,6 +12,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>مستكشف العدادات | Meter Explorer</title>
 
+<!-- خط توقيع المصمم -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
 <style>
 :root{
  color-scheme:light;
@@ -111,6 +116,44 @@ button{touch-action:manipulation}
 @keyframes shine{
  from{transform:translateX(-100%)}
  to{transform:translateX(100%)}
+}
+
+/* توقيع المصمم */
+.a7-signature{
+ width:100%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ margin:18px auto 12px;
+ padding:5px 0;
+ direction:ltr;
+ pointer-events:none;
+ user-select:none;
+}
+.a7-signature span{
+ font-family:'Caveat',cursive;
+ font-size:23px;
+ font-weight:600;
+ font-style:italic;
+ letter-spacing:.5px;
+ line-height:1.2;
+ color:#b18b4b;
+ opacity:.9;
+ text-shadow:0 1px 2px rgba(177,139,75,.12);
+ animation:signatureAppear 1.2s ease both;
+}
+[data-theme="dark"] .a7-signature span{
+ color:#d9b875;
+}
+@keyframes signatureAppear{
+ from{
+  opacity:0;
+  transform:translateY(7px);
+ }
+ to{
+  opacity:.9;
+  transform:translateY(0);
+ }
 }
 
 .wrap{max-width:1100px;margin:auto;padding:23px 18px 35px}
@@ -390,6 +433,7 @@ button{touch-action:manipulation}
  .progress-percent{font-size:21px}
  .segmented{gap:5px}
  .segmented button{font-size:11px;padding:10px 4px}
+ .a7-signature span{font-size:21px}
 }
 @media(max-width:360px){
  .brand h1{font-size:16px}
@@ -552,6 +596,12 @@ button{touch-action:manipulation}
 <div class="footer" data-ar="مستكشف العدادات · معالجة محلية داخل المتصفح" data-en="Meter Explorer · Local browser processing">
  مستكشف العدادات · معالجة محلية داخل المتصفح
 </div>
+
+<!-- توقيع المصمم -->
+<div class="a7-signature" aria-label="Designed by a7medelta7ir">
+ <span>a7medelta7ir</span>
+</div>
+
 </div>
 
 <nav class="bottom" aria-label="Main navigation">
@@ -1059,8 +1109,6 @@ function textToRows(text){
 
 /* =====================================================
    6. Excel Worker
-   قراءة Excel وCSV في مسار منفصل عن الواجهة.
-   لا يتم تغيير طريقة تخزين البيانات.
 ===================================================== */
 const workerSource=`
 importScripts('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js');
@@ -1334,7 +1382,6 @@ function cancelImport(){
 
 /* =====================================================
    9. عملية استيراد آمنة
-   لا نعتمد النتائج الجديدة إلا بعد نجاح الحفظ.
 ===================================================== */
 $('excelFiles').addEventListener('change',async event=>{
  if(importing)return;
@@ -1434,7 +1481,6 @@ $('excelFiles').addEventListener('change',async event=>{
 
   await saveRecords(candidate);
 
-  // تحديث الواجهة بعد نجاح معاملة قاعدة البيانات فقط.
   records=candidate;
   filesLoaded=new Set(records.map(r=>r._file).filter(Boolean)).size;
   rebuildSearchIndex();
