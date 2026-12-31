@@ -224,5 +224,13 @@ $('arabicMode').addEventListener('click',()=>{language='ar';localStorage.setItem
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));b.classList.add('active');const target=b.dataset.target;if(target==='settings'){openSettings();return;}if(target==='searchArea'){$('subscription').focus();$('searchArea').scrollIntoView({behavior:'smooth',block:'center'});}else if(target==='filesArea')$('filesArea').scrollIntoView({behavior:'smooth',block:'center'});else window.scrollTo({top:0,behavior:'smooth'});}));
 applyTheme();loadRecords();
 </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .catch(error => console.error('PWA Service Worker:', error));
+  });
+}
+</script>
 </body>
 </html>
