@@ -42,7 +42,7 @@ button,input{font:inherit}
 .btn svg{width:17px;height:17px}
 .btn.secondary{background:var(--surface);color:var(--blue);box-shadow:var(--shadow)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
-.status{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.7}
+.status{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.7;overflow-wrap:anywhere}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
 .stat{padding:17px;border-radius:20px;box-shadow:var(--shadow);min-width:0;display:flex;align-items:center;gap:13px}
 .stat-icon{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--blue);flex:none}
@@ -222,11 +222,14 @@ button,input{font:inherit}
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
 
 <script>
+'use strict';
+
 const DB_NAME='MeterExplorerDB',STORE='records';
 
 let records=[],searches=0,filesLoaded=0;
 let language=localStorage.getItem('meterLanguage')||'ar';
 let theme=localStorage.getItem('meterTheme')||'light';
+let importing=false;
 
 const $=id=>document.getElementById(id);
 
@@ -319,6 +322,13 @@ function findCol(headers,kind){
  return -1;
 }
 
+/* إضافة عناصر المصفوفة واحداً تلو الآخر لتجنب تجاوز Call Stack */
+function appendItems(target,source){
+ for(let i=0;i<source.length;i++){
+  target.push(source[i]);
+ }
+}
+
 function openDB(){
  return new Promise((resolve,reject)=>{
   const r=indexedDB.open(DB_NAME,1);
@@ -335,26 +345,38 @@ function openDB(){
 
 async function saveRecords(){
  const db=await openDB();
- await new Promise((resolve,reject)=>{
-  const tx=db.transaction(STORE,'readwrite');
-  const s=tx.objectStore(STORE);
-  s.clear();
-  records.forEach((r,i)=>s.put({...r,_key:String(i)}));
-  tx.oncomplete=resolve;
-  tx.onerror=()=>reject(tx.error);
- });
- db.close();
+
+ try{
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction(STORE,'readwrite');
+   const s=tx.objectStore(STORE);
+   s.clear();
+
+   for(let i=0;i<records.length;i++){
+    s.put({...records[i],_key:String(i)});
+   }
+
+   tx.oncomplete=resolve;
+   tx.onerror=()=>reject(tx.error);
+   tx.onabort=()=>reject(tx.error||new Error('Database transaction aborted'));
+  });
+ }finally{
+  db.close();
+ }
 }
 
 async function loadRecords(){
  try{
   const db=await openDB();
+
   records=await new Promise((resolve,reject)=>{
    const r=db.transaction(STORE).objectStore(STORE).getAll();
    r.onsuccess=()=>resolve(r.result||[]);
    r.onerror=()=>reject(r.error);
   });
+
   db.close();
+
   records.forEach(r=>delete r._key);
   filesLoaded=new Set(records.map(r=>r._file).filter(Boolean)).size;
   updateStats();
@@ -387,12 +409,14 @@ function escapeHtml(s){
 
 /* قراءة ملفات المنطقة الجديدة والقديمة */
 function rowsToRecords(rows,fileName,sheetName){
- let added=[];
- if(!rows.length)return added;
+ const added=[];
+ if(!rows||!rows.length)return added;
 
  let headerIndex=0,best=-1;
 
- rows.slice(0,25).forEach((row,i)=>{
+ /* البحث عن صف العناوين دون استدعاءات متداخلة */
+ for(let i=0;i<Math.min(rows.length,25);i++){
+  const row=rows[i]||[];
   const hs=row.map(norm);
 
   const newSchemaScore=
@@ -400,8 +424,8 @@ function rowsToRecords(rows,fileName,sheetName){
    .filter(k=>hs.includes(k)).length*3;
 
   const oldSchemaScore=
-   [findCol(hs,'sub'),findCol(hs,'meter')]
-   .filter(x=>x>=0).length+
+   (findCol(hs,'sub')>=0?1:0)+
+   (findCol(hs,'meter')>=0?1:0)+
    (hs.some(h=>h.includes('latitude')||h==='lat')?1:0)+
    (hs.some(h=>h.includes('longitude')||h==='lon')?1:0);
 
@@ -411,7 +435,7 @@ function rowsToRecords(rows,fileName,sheetName){
    best=score;
    headerIndex=i;
   }
- });
+ }
 
  const headers=rows[headerIndex]||[];
 
@@ -445,7 +469,7 @@ function rowsToRecords(rows,fileName,sheetName){
   return added;
  }
 
- /* صيغة المنطقة القديمة - تبقى كما كانت */
+ /* صيغة المنطقة القديمة */
  const si=findCol(headers,'sub');
  const mi=findCol(headers,'meter');
  const ci=findCol(headers,'coord');
@@ -505,25 +529,39 @@ function textToRows(text){
  .filter(r=>r.length);
 }
 
+/* قراءة الملفات */
 async function parseFile(file){
  const data=await file.arrayBuffer();
  const name=file.name.toLowerCase();
- let added=[];
+ const added=[];
 
  if(/\.(xlsx|xls|xlsm|csv)$/.test(name)){
   if(typeof XLSX==='undefined'){
    throw new Error('Excel reader unavailable. Check internet connection.');
   }
 
-  const wb=XLSX.read(data,{type:'array'});
-
-  wb.SheetNames.forEach(sheetName=>{
-   const rows=XLSX.utils.sheet_to_json(
-    wb.Sheets[sheetName],
-    {header:1,defval:''}
-   );
-   added.push(...rowsToRecords(rows,file.name,sheetName));
+  /* raw:false يحافظ قدر الإمكان على النص المعروض في خلايا Excel */
+  const wb=XLSX.read(data,{
+   type:'array',
+   raw:false,
+   cellText:true,
+   cellNF:true
   });
+
+  for(const sheetName of wb.SheetNames){
+   const sheet=wb.Sheets[sheetName];
+   const rows=XLSX.utils.sheet_to_json(sheet,{
+    header:1,
+    defval:'',
+    raw:false,
+    blankrows:false
+   });
+
+   const sheetRecords=rowsToRecords(rows,file.name,sheetName);
+
+   /* لا نستخدم push(...array) حتى مع الملفات الضخمة */
+   appendItems(added,sheetRecords);
+  }
 
   return added;
  }
@@ -538,17 +576,19 @@ async function parseFile(file){
   const tables=[...doc.querySelectorAll('table')];
 
   if(tables.length){
-   tables.forEach((table,i)=>{
+   for(let i=0;i<tables.length;i++){
+    const table=tables[i];
     const rows=[...table.querySelectorAll('tr')].map(tr=>
      [...tr.querySelectorAll('th,td')].map(c=>c.textContent.trim())
     );
-    added.push(...rowsToRecords(rows,file.name,'Table '+(i+1)));
-   });
+
+    appendItems(added,rowsToRecords(rows,file.name,'Table '+(i+1)));
+   }
   }
 
   if(!added.length){
    const lines=doc.body.innerText.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-   added.push(...rowsToRecords(textToRows(lines.join('\n')),file.name,'Document text'));
+   appendItems(added,rowsToRecords(textToRows(lines.join('\n')),file.name,'Document text'));
   }
 
   return added;
@@ -578,7 +618,7 @@ async function parseFile(file){
     .sort((a,b)=>Number(b)-Number(a))
     .map(y=>lines[y].sort((a,b)=>a.x-b.x).map(v=>v.text));
 
-   added.push(...rowsToRecords(rows,file.name,'Page '+pageNo));
+   appendItems(added,rowsToRecords(rows,file.name,'Page '+pageNo));
   }
 
   return added;
@@ -589,67 +629,91 @@ async function parseFile(file){
 
 /* اختيار وقراءة عدة ملفات */
 $('excelFiles').addEventListener('change',async e=>{
- const files=[...e.target.files];
+ if(importing)return;
+
+ const files=Array.from(e.target.files||[]);
  if(!files.length)return;
 
- $('fileStatus').textContent=tr('جارٍ قراءة الملفات...','Reading files...');
+ importing=true;
+ $('excelFiles').disabled=true;
+ $('fileStatus').textContent=tr('جارٍ فحص الملفات وقراءتها...','Checking and reading files...');
 
  let all=[],ok=[],failed=[];
 
- for(const f of files){
-  try{
-   const a=await parseFile(f);
-
-   if(a.length){
-    all.push(...a);
-    ok.push(f.name);
-   }else{
-    failed.push(f.name+' — '+tr('لم يتم العثور على أعمدة اشتراك معروفة','No recognized subscription column'));
-   }
-  }catch(err){
-   console.error(err);
-   failed.push(f.name+' — '+(err.message||'Read error'));
-  }
- }
-
- if(all.length){
-  /* استبدال بيانات الملف نفسه عند إعادة رفعه، دون حذف بقية الملفات */
-  const names=new Set(ok);
-  records=records.filter(r=>!names.has(r._file));
-  records=records.concat(all);
-
-  filesLoaded=new Set(records.map(r=>r._file)).size;
-
-  try{
-   await saveRecords();
+ try{
+  for(let i=0;i<files.length;i++){
+   const f=files[i];
 
    $('fileStatus').textContent=
-    tr('تم تحميل ','Loaded ')+ok.length+
-    tr(' ملف وإضافة ',' file(s), added ')+
-    all.length.toLocaleString('en-US')+
-    tr(' سجل. الإجمالي: ',' records. Total: ')+
-    records.length.toLocaleString('en-US');
+    tr('جارٍ فحص الملف ','Checking file ')+
+    (i+1)+' / '+files.length+': '+f.name;
 
-  }catch(err){
-   console.error(err);
-   $('fileStatus').textContent=tr('تمت القراءة لكن تعذر حفظ البيانات محلياً.','Read complete, but local saving failed.');
+   try{
+    const a=await parseFile(f);
+
+    if(a.length){
+     appendItems(all,a);
+     ok.push(f.name);
+    }else{
+     failed.push(f.name+' — '+tr('لم يتم العثور على أعمدة اشتراك معروفة','No recognized subscription column'));
+    }
+   }catch(err){
+    console.error('File import error:',f.name,err);
+    failed.push(f.name+' — '+(err.message||'Read error'));
+   }
   }
 
-  updateStats();
-  renderTags([...new Set(records.map(r=>r._file))]);
+  if(all.length){
+   /* استبدال الملفات التي تم استيرادها بنجاح فقط */
+   const names=new Set(ok);
+   records=records.filter(r=>!names.has(r._file));
 
- }else{
+   appendItems(records,all);
+
+   filesLoaded=new Set(records.map(r=>r._file).filter(Boolean)).size;
+
+   try{
+    $('fileStatus').textContent=tr('تم استخراج السجلات. جارٍ حفظ البيانات...','Records extracted. Saving data...');
+    await saveRecords();
+
+    $('fileStatus').textContent=
+     tr('تم تحميل ','Loaded ')+ok.length+
+     tr(' ملف وإضافة ',' file(s), added ')+
+     all.length.toLocaleString('en-US')+
+     tr(' سجل. الإجمالي: ',' records. Total: ')+
+     records.length.toLocaleString('en-US');
+
+   }catch(err){
+    console.error('Save error:',err);
+    $('fileStatus').textContent=
+     tr('تمت القراءة لكن تعذر حفظ البيانات محلياً: ','Read complete, but local saving failed: ')+
+     (err.message||'Storage error');
+   }
+
+   updateStats();
+   renderTags([...new Set(records.map(r=>r._file).filter(Boolean))]);
+
+  }else{
+   $('fileStatus').textContent=
+    tr('لم يتم استخراج سجلات من الملفات المختارة. ','No records could be extracted. ')+
+    failed.join(' | ');
+  }
+
+  if(failed.length&&all.length){
+   $('fileStatus').textContent+=' '+
+    tr('ملفات لم تُقرأ: ','Files not read: ')+failed.join(' | ');
+  }
+
+ }catch(err){
+  console.error('Import process error:',err);
   $('fileStatus').textContent=
-   tr('لم يتم استخراج سجلات من الملفات المختارة. ','No records could be extracted. ')+
-   failed.join(' | ');
+   tr('حدث خطأ أثناء معالجة الملفات: ','An error occurred while processing files: ')+
+   (err.message||'Unknown error');
+ }finally{
+  importing=false;
+  $('excelFiles').disabled=false;
+  e.target.value='';
  }
-
- if(failed.length&&all.length){
-  $('fileStatus').textContent+=' '+
-   tr('ملفات لم تُقرأ: ','Files not read: ')+failed.join(' | ');
- }
-
- e.target.value='';
 });
 
 function findCoordinate(text){
@@ -726,24 +790,30 @@ $('clearBtn').addEventListener('click',()=>{
 $('forgetBtn').addEventListener('click',async()=>{
  if(!confirm(tr('هل تريد حذف جميع البيانات المحفوظة من هذا الجهاز؟','Delete all saved data from this device?')))return;
 
- const db=await openDB();
+ try{
+  const db=await openDB();
 
- await new Promise(resolve=>{
-  const tx=db.transaction(STORE,'readwrite');
-  tx.objectStore(STORE).clear();
-  tx.oncomplete=resolve;
- });
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction(STORE,'readwrite');
+   tx.objectStore(STORE).clear();
+   tx.oncomplete=resolve;
+   tx.onerror=()=>reject(tx.error);
+  });
 
- db.close();
+  db.close();
 
- records=[];
- filesLoaded=0;
- updateStats();
+  records=[];
+  filesLoaded=0;
+  updateStats();
 
- $('fileTags').innerHTML='';
- $('fileStatus').textContent=tr('تم حذف البيانات المحفوظة.','Saved data deleted.');
- $('resultCard').style.display='none';
- $('emptyCard').style.display='block';
+  $('fileTags').innerHTML='';
+  $('fileStatus').textContent=tr('تم حذف البيانات المحفوظة.','Saved data deleted.');
+  $('resultCard').style.display='none';
+  $('emptyCard').style.display='block';
+ }catch(err){
+  console.error(err);
+  $('fileStatus').textContent=tr('تعذر حذف البيانات.','Could not delete saved data.');
+ }
 });
 
 function tr(ar,en){
@@ -777,8 +847,6 @@ function applyTheme(){
 
  document.documentElement.dataset.theme=actual;
  localStorage.setItem('meterTheme',theme);
-
- $('themeQuick').innerHTML=actual==='dark'?icons.sun:icons.moon;
 
  applyLanguage();
 }
