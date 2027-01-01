@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_VERSION = 'meter-explorer-v2027.01.01';
+const CACHE_VERSION = 'meter-explorer-v2027.01.02';
 const APP_CACHE = `${CACHE_VERSION}-app`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -56,7 +56,6 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
-  // صفحات التنقل: شبكة أولاً ثم كاش ثم index.html
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
@@ -75,7 +74,6 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // الملفات الثابتة والمكتبات: كاش أولاً مع تحديث في الخلفية
   event.respondWith(
     caches.match(request).then(cached => {
       const networkFetch = fetch(request)
