@@ -85,11 +85,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:auto}
 body{
- position:relative;
- margin:0;
- min-height:100dvh;
- padding-bottom:44px;
- color:var(--ink);
+ position:relative;margin:0;min-height:100dvh;padding-bottom:44px;color:var(--ink);
  font-family:Inter,Tahoma,Arial,sans-serif;
  background:radial-gradient(circle at 80% 10%,rgba(73,135,164,.22),transparent 48%),linear-gradient(180deg,var(--bg-top) 0%,var(--bg-canvas) 52%,var(--bg-bottom) 100%);
  overflow-x:clip;
@@ -306,6 +302,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .btn.full{width:100%}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .status{font-size:12.5px;color:var(--ink-soft);margin-top:11px;line-height:1.8;overflow-wrap:anywhere}
+.status.error{color:var(--danger);font-weight:700}
 
 .notice{font-size:12.5px;color:var(--ink-soft);line-height:1.85;margin:0 0 14px}
 .file-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -801,6 +798,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
 
 <script>
+(() => {
 'use strict';
 
 const DB_NAME = 'MeterExplorerDB';
@@ -870,18 +868,19 @@ const BASE_ALIASES = {
     'meterid', 'serial', 'رقمالعداد', 'العدادالجديد', 'العداد'
   ],
   ref: [
-    'trfno', 'fl_id', 'flid', 'feeder', 'feedar', 'الموقع', 'location'
+    'trfno', 'fl_id', 'flid', 'feeder', 'feedar', 'equipmentnumber',
+    'area', 'premisernumber', 'premisnumber', 'الموقع', 'location'
   ],
   coord: [
     'coordinates', 'coordinate', 'gps', 'latlng', 'الاحداثيات', 'الموقع'
   ],
   lat: [
     'lat', 'latitude', 'latitudecaptured', 'y',
-    'ycoordinates', 'ycoordinate', 'xcoordinates', 'xcoordinate', 'خطالعرض'
+    'ycoordinates', 'ycoordinate', 'خطالعرض'
   ],
   lon: [
     'longt', 'lon', 'lng', 'longitude', 'longitudecaptured', 'x',
-    'ycoordinates', 'ycoordinate', 'خطالطول'
+    'xcoordinates', 'xcoordinate', 'خطالطول'
   ]
 };
 
@@ -893,6 +892,13 @@ function yieldFrame() {
       setTimeout(resolve, 0);
     }
   });
+}
+
+function setStatus(id, text, isError = false) {
+  const el = $(id);
+  if (!el) return;
+  el.textContent = text;
+  el.classList.toggle('error', Boolean(isError));
 }
 
 const brandLogoSvg = `<svg viewBox="0 0 84 84" fill="none" aria-hidden="true">
@@ -1347,18 +1353,22 @@ function getParserWorker() {
       rows=lines.map(l=>splitCsvLine(l,sep));
      }
      self.postMessage({id,result:parseRows(rows,fileName,sheetName,aliasesMap,savedMapping)});
-    }catch(_){self.postMessage({id,result:{records:[],headers:[],mapping:{},needsMapping:false}});}
+    }catch(err){self.postMessage({id,error:err&&err.message?err.message:'Parse error'});}
    };`;
   const url = URL.createObjectURL(new Blob([code], { type: 'application/javascript' }));
   sharedParserWorker = new Worker(url);
   URL.revokeObjectURL(url);
   sharedParserWorker.onmessage = e => {
-    const { id, result } = e.data || {};
-    const fn = workerPending.get(id);
-    if (fn) { workerPending.delete(id); fn(result || { records: [], headers: [], mapping: {}, needsMapping: false }); }
+    const { id, result, error } = e.data || {};
+    const entry = workerPending.get(id);
+    if (entry) {
+      workerPending.delete(id);
+      if (error) entry.reject(new Error(error));
+      else entry.resolve(result || { records: [], headers: [], mapping: {}, needsMapping: false });
+    }
   };
   sharedParserWorker.onerror = () => {
-    workerPending.forEach(fn => fn({ records: [], headers: [], mapping: {}, needsMapping: false }));
+    workerPending.forEach(entry => entry.reject(new Error('Worker error')));
     workerPending.clear();
     sharedParserWorker = null;
   };
@@ -1378,8 +1388,8 @@ function runParserWorker(mode, payload, fileName, sheetName, savedMapping = null
     return Promise.resolve(rowsToRecordsWithAliases(rows, fileName, sheetName, merged, savedMapping));
   }
   const id = ++workerSeq;
-  return new Promise(resolve => {
-    workerPending.set(id, resolve);
+  return new Promise((resolve, reject) => {
+    workerPending.set(id, { resolve, reject });
     w.postMessage({ id, mode, payload, fileName, sheetName, aliasesMap: merged, savedMapping });
   });
 }
@@ -1577,9 +1587,9 @@ async function loadRecords() {
     fileMeta = new Map(metas.map(x => [x.file, { alias: x.alias || '', hidden: Boolean(x.hidden), updatedAt: x.updatedAt || '' }]));
     await rebuildIndexChunked();
     updateStatsAndFiles();
-    $('fileStatus').textContent = records.length
+    setStatus('fileStatus', records.length
       ? tr('تم استرجاع البيانات المحفوظة من هذا الجهاز.', 'Saved records restored from this device.')
-      : tr('لم تتم إضافة ملفات بعد.', 'No files have been added yet.');
+      : tr('لم تتم إضافة ملفات بعد.', 'No files have been added yet.'), false);
   } catch (e) {
     console.error(e);
   }
@@ -1644,7 +1654,6 @@ $('actionModalInput').addEventListener('keydown', e => {
 
 function updateStatsAndFiles() {
   filesLoaded = fileCounts.size;
-  const fileCap = Math.max(10, filesLoaded);
   const recCap = Math.max(1000, Math.pow(10, Math.ceil(Math.log10(Math.max(records.length, 1000)))));
   const searchCap = Math.max(25, searches);
   setRingProgress($('filesRing'), filesLoaded ? 1 : 0);
@@ -1755,7 +1764,7 @@ async function renameFile(fileName) {
   updateStatsAndFiles();
   try {
     await saveMetaEntry(fileName, nextMeta);
-    $('fileStatus').textContent = tr('تم تحديث اسم الملف.', 'File name updated.');
+    setStatus('fileStatus', tr('تم تحديث اسم الملف.', 'File name updated.'), false);
   } catch (err) {
     console.error(err);
     fileMeta = prevMeta;
@@ -1805,7 +1814,7 @@ async function deleteSingleFile(fileName) {
       tx.oncomplete = resolve;
       tx.onerror = () => reject(tx.error);
     });
-    $('fileStatus').textContent = tr('تم حذف الملف: ', 'Deleted file: ') + fileName;
+    setStatus('fileStatus', tr('تم حذف الملف: ', 'Deleted file: ') + fileName, false);
   } catch (err) {
     console.error(err);
     records = prevRecords;
@@ -1862,9 +1871,9 @@ async function readCsvWithRealProgress(file, onByteRatio) {
 }
 
 async function parseFile(file, onFileProgress) {
-  const name = file.name.toLowerCase();
-  const added = [];
-  if (name.endsWith('.csv')) {
+  const lowerName = file.name.toLowerCase();
+  const extracted = [];
+  if (lowerName.endsWith('.csv')) {
     const txt = await readCsvWithRealProgress(file, r => {
       if (onFileProgress) onFileProgress(r * 0.35, 0, tr('قراءة CSV...', 'Reading CSV...'));
     });
@@ -1876,53 +1885,56 @@ async function parseFile(file, onFileProgress) {
         res = await runParserWorker('csv', txt, file.name, 'CSV', chosen);
       }
     }
-    if (res.records?.length) { appendItems(added, res.records); learnFromMapping(res.headers, res.mapping); }
-    if (onFileProgress) onFileProgress(1, added.length, tr('اكتمل تحليل CSV', 'CSV parsed'));
-    return added;
+    if (res.records?.length) { appendItems(extracted, res.records); learnFromMapping(res.headers, res.mapping); }
+    if (onFileProgress) onFileProgress(1, extracted.length, tr('اكتمل تحليل CSV', 'CSV parsed'));
+    return extracted;
   }
 
-  const data = await file.arrayBuffer();
+  const buffer = await file.arrayBuffer();
   if (onFileProgress) onFileProgress(0.15, 0, tr('قراءة الملف...', 'Reading file...'));
 
-  if (/\.(xlsx|xls|xlsm)$/.test(name)) {
+  if (/\.(xlsx|xls|xlsm)$/.test(lowerName)) {
     if (typeof XLSX === 'undefined') throw new Error('Excel reader unavailable.');
-    const wb = XLSX.read(data, { type: 'array', dense: true, cellFormula: false, cellHTML: false, cellNF: false });
-    const totalSheets = wb.SheetNames.length || 1;
-    for (let s = 0; s < wb.SheetNames.length; s++) {
-      const sheetName = wb.SheetNames[s];
+    const wb = XLSX.read(buffer, { type: 'array', dense: true, cellFormula: false, cellHTML: false, cellNF: false });
+    const sheets = wb.SheetNames || [];
+    const totalSheets = sheets.length || 1;
+    for (let s = 0; s < sheets.length; s++) {
+      const sheetName = sheets[s];
       if (/metadata|gvdata|properties|summary/i.test(sheetName)) continue;
-      const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '', raw: false, blankrows: false });
-      const before = added.length;
-      await parseRowsInBatches(rows, file.name, sheetName, added, (br, cnt) => {
+      const ws = wb.Sheets[sheetName];
+      if (!ws) continue;
+      const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', raw: false, blankrows: false });
+      const before = extracted.length;
+      await parseRowsInBatches(rows, file.name, sheetName, extracted, (br, cnt) => {
         const ratio = 0.2 + ((s + br) / totalSheets) * 0.8;
         if (onFileProgress) onFileProgress(ratio, cnt, sheetName);
       });
-      if (onFileProgress) onFileProgress(0.2 + ((s + 1) / totalSheets) * 0.8, added.length - before, sheetName);
+      if (onFileProgress) onFileProgress(0.2 + ((s + 1) / totalSheets) * 0.8, extracted.length - before, sheetName);
     }
-    return added;
+    return extracted;
   }
 
-  if (name.endsWith('.docx')) {
+  if (lowerName.endsWith('.docx')) {
     if (typeof mammoth === 'undefined') throw new Error('Word reader unavailable');
-    const result = await mammoth.convertToHtml({ arrayBuffer: data });
+    const result = await mammoth.convertToHtml({ arrayBuffer: buffer });
     const doc = new DOMParser().parseFromString(result.value, 'text/html');
     const tables = Array.from(doc.querySelectorAll('table'));
     const totalTables = tables.length || 1;
     for (let i = 0; i < tables.length; i++) {
-      const rows = Array.from(tables[i].querySelectorAll('tr')).map(tr => Array.from(tr.querySelectorAll('th,td')).map(c => c.textContent.trim()));
-      const before = added.length;
-      await parseRowsInBatches(rows, file.name, 'Table ' + (i + 1), added, (br, cnt) => {
+      const rows = Array.from(tables[i].querySelectorAll('tr')).map(rowEl => Array.from(rowEl.querySelectorAll('th,td')).map(c => c.textContent.trim()));
+      const before = extracted.length;
+      await parseRowsInBatches(rows, file.name, 'Table ' + (i + 1), extracted, (br, cnt) => {
         if (onFileProgress) onFileProgress(0.25 + ((i + br) / totalTables) * 0.75, cnt, 'Table ' + (i + 1));
       });
-      if (onFileProgress) onFileProgress(0.25 + ((i + 1) / totalTables) * 0.75, added.length - before, 'Table ' + (i + 1));
+      if (onFileProgress) onFileProgress(0.25 + ((i + 1) / totalTables) * 0.75, extracted.length - before, 'Table ' + (i + 1));
     }
-    return added;
+    return extracted;
   }
 
-  if (name.endsWith('.pdf')) {
+  if (lowerName.endsWith('.pdf')) {
     if (typeof pdfjsLib === 'undefined') throw new Error('PDF reader unavailable');
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(data) }).promise;
+    const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(buffer) }).promise;
     for (let pageNo = 1; pageNo <= pdf.numPages; pageNo++) {
       const page = await pdf.getPage(pageNo), content = await page.getTextContent(), lines = {};
       for (let i = 0; i < content.items.length; i++) {
@@ -1932,13 +1944,13 @@ async function parseFile(file, onFileProgress) {
         (lines[y] || (lines[y] = [])).push({ x: item.transform[4], text: item.str.trim() });
       }
       const rows = Object.keys(lines).sort((a, b) => Number(b) - Number(a)).map(y => lines[y].sort((a, b) => a.x - b.x).map(v => v.text));
-      const before = added.length;
-      await parseRowsInBatches(rows, file.name, 'Page ' + pageNo, added, (br, cnt) => {
+      const before = extracted.length;
+      await parseRowsInBatches(rows, file.name, 'Page ' + pageNo, extracted, (br, cnt) => {
         if (onFileProgress) onFileProgress(0.2 + ((pageNo - 1 + br) / pdf.numPages) * 0.8, cnt, 'Page ' + pageNo);
       });
-      if (onFileProgress) onFileProgress(0.2 + (pageNo / pdf.numPages) * 0.8, added.length - before, 'Page ' + pageNo);
+      if (onFileProgress) onFileProgress(0.2 + (pageNo / pdf.numPages) * 0.8, extracted.length - before, 'Page ' + pageNo);
     }
-    return added;
+    return extracted;
   }
 
   throw new Error('Unsupported file type');
@@ -1994,7 +2006,7 @@ function finishImportProgress(success, message, count, total) {
   $('progressFileCount').textContent = tr('الملفات: ', 'Files: ') + total + ' / ' + total;
   $('progressFill').style.width = success ? '100%' : '0%';
   setTopProgress(success ? 100 : 0, success);
-  const delay = success ? 1300 : 900;
+  const delay = success ? 1300 : 1200;
   progressHideTimer = setTimeout(() => {
     setTopProgress(0, false);
     box.classList.add('leaving');
@@ -2015,6 +2027,7 @@ async function handleIncomingFiles(files) {
   importing = true;
   $('excelFiles').disabled = true;
   $('forgetBtn').disabled = true;
+  setStatus('fileStatus', tr('جاري بدء معالجة الملفات...', 'Starting file processing...'), false);
   const recordsByFile = new Map();
   let totalExtracted = 0;
   const ok = [];
@@ -2034,9 +2047,9 @@ async function handleIncomingFiles(files) {
           recordsByFile.set(f.name, extractedRows);
           totalExtracted += extractedRows.length;
           ok.push(f.name);
-        } else failed.push(f.name);
+        } else failed.push(f.name + ' — ' + tr('لا توجد سجلات مطابقة', 'No matching rows'));
       } catch (err) {
-        failed.push(f.name + ' — ' + (err.message || 'Read error'));
+        failed.push(f.name + ' — ' + (err && err.message ? err.message : 'Read error'));
       }
       await yieldFrame();
     }
@@ -2062,16 +2075,17 @@ async function handleIncomingFiles(files) {
       updateStatsAndFiles();
 
       const replaceNote = replacedCount ? tr(' (تم تحديث ' + replacedCount.toLocaleString('en-US') + ' سجل سابق)', ' (replaced ' + replacedCount.toLocaleString('en-US') + ' previous)') : '';
-      $('fileStatus').textContent = tr('تم تحميل ', 'Loaded ') + ok.length + tr(' ملف. الإجمالي: ', ' file(s). Total: ') + records.length.toLocaleString('en-US') + replaceNote;
+      const failNote = failed.length ? ' | ' + failed.join(' | ') : '';
+      setStatus('fileStatus', tr('تم تحميل ', 'Loaded ') + ok.length + tr(' ملف. الإجمالي: ', ' file(s). Total: ') + records.length.toLocaleString('en-US') + replaceNote + failNote, Boolean(failed.length));
       finishImportProgress(true, tr('اكتمل الرفع والحفظ بنجاح', 'Upload completed'), totalExtracted, totalFiles);
       if (window.innerWidth <= 900) setTimeout(() => setFilesCollapsed(true), 1400);
     } else {
       finishImportProgress(false, tr('لم يتم استخراج أي سجلات', 'No records extracted'), 0, totalFiles);
-      $('fileStatus').textContent = failed.join(' | ');
+      setStatus('fileStatus', failed.join(' | '), true);
     }
   } catch (err) {
     finishImportProgress(false, tr('حدث خطأ أثناء المعالجة', 'Processing error'), totalExtracted, totalFiles);
-    $('fileStatus').textContent = err.message || 'Error';
+    setStatus('fileStatus', (err && err.message) || 'Error', true);
   } finally {
     importing = false;
     $('excelFiles').disabled = false;
@@ -2232,8 +2246,7 @@ async function generateResultShareImage(found) {
   canvas.width = 1080;
   canvas.height = 1280;
   const ctx = canvas.getContext('2d');
-  const dir = language === 'ar' ? 'rtl' : 'ltr';
-  ctx.direction = dir;
+  ctx.direction = language === 'ar' ? 'rtl' : 'ltr';
 
   const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
   if (isDark) {
@@ -2356,7 +2369,7 @@ async function shareResultToWhatsAppImage() {
         text: summary,
         files: [file]
       });
-      $('searchStatus').textContent = tr('تمت مشاركة صورة النتيجة.', 'Result image shared.');
+      setStatus('searchStatus', tr('تمت مشاركة صورة النتيجة.', 'Result image shared.'), false);
     } else {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -2367,11 +2380,11 @@ async function shareResultToWhatsAppImage() {
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
       window.open(`https://wa.me/?text=${encodeURIComponent(summary)}`, '_blank', 'noopener,noreferrer');
-      $('searchStatus').textContent = tr('تم تنزيل صورة النتيجة وفتح واتساب.', 'Result image downloaded and WhatsApp opened.');
+      setStatus('searchStatus', tr('تم تنزيل صورة النتيجة وفتح واتساب.', 'Result image downloaded and WhatsApp opened.'), false);
     }
   } catch (err) {
     if (err?.name !== 'AbortError') {
-      $('searchStatus').textContent = tr('تعذر إنشاء أو مشاركة الصورة.', 'Unable to create or share image.');
+      setStatus('searchStatus', tr('تعذر إنشاء أو مشاركة الصورة.', 'Unable to create or share image.'), true);
     }
   } finally {
     sharingImage = false;
@@ -2390,7 +2403,7 @@ function doSearch() {
   $('resultCard').classList.remove('show-result');
   $('emptyCard').style.display = 'block';
   if (!raw) {
-    $('searchStatus').textContent = tr('اكتب رقم الاشتراك أو العداد أو المحول أولاً.', 'Enter a subscription, meter or TRF number first.');
+    setStatus('searchStatus', tr('اكتب رقم الاشتراك أو العداد أو المحول أولاً.', 'Enter a subscription, meter or TRF number first.'), true);
     $('subscription').focus();
     return;
   }
@@ -2402,7 +2415,7 @@ function doSearch() {
   else if (refList && refList.length) { currentMatches = [...refList]; currentMatchMode = 'ref'; }
   else {
     currentMatches = [];
-    $('searchStatus').textContent = tr('لم يتم العثور على نتيجة مطابقة.', 'No matching record found.');
+    setStatus('searchStatus', tr('لم يتم العثور على نتيجة مطابقة.', 'No matching record found.'), true);
     return;
   }
   if (userCoords) {
@@ -2416,7 +2429,7 @@ function doSearch() {
   renderMatch();
   $('resultCard').style.display = 'block';
   $('emptyCard').style.display = 'none';
-  $('searchStatus').textContent = tr('اكتمل البحث.', 'Search completed.');
+  setStatus('searchStatus', tr('اكتمل البحث.', 'Search completed.'), false);
   void $('resultCard').offsetWidth;
   $('resultCard').classList.add('show-result');
   setTimeout(() => animateSectionTransition('resultCard', $('searchBtn'), false), 70);
@@ -2463,7 +2476,7 @@ $('clearBtn').addEventListener('click', () => {
   $('resultCard').style.display = 'none';
   $('resultCard').classList.remove('show-result');
   $('emptyCard').style.display = 'block';
-  $('searchStatus').textContent = tr('تم مسح البحث.', 'Search cleared.');
+  setStatus('searchStatus', tr('تم مسح البحث.', 'Search cleared.'), false);
   $('subscription').focus();
 });
 
@@ -2495,7 +2508,7 @@ $('forgetBtn').addEventListener('click', async () => {
       tx.oncomplete = resolve;
       tx.onerror = () => reject(tx.error);
     });
-    $('fileStatus').textContent = tr('تم حذف البيانات المحفوظة.', 'Saved data deleted.');
+    setStatus('fileStatus', tr('تم حذف البيانات المحفوظة.', 'Saved data deleted.'), false);
   } catch (err) {
     console.error(err);
     records = prevRecords;
@@ -2668,6 +2681,7 @@ applyTheme();
 applyLanguage();
 loadRecords();
 if (!localStorage.getItem(GUIDE_KEY)) setTimeout(() => openGuide(), 450);
+})();
 </script>
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}
