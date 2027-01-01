@@ -1,42 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Meter Explorer Icon">
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1A435A"/>
-      <stop offset="55%" stop-color="#2B5F7A"/>
-      <stop offset="100%" stop-color="#0D2432"/>
+      <stop offset="0%" stop-color="#E4F2FA"/>
+      <stop offset="55%" stop-color="#D3EBF9"/>
+      <stop offset="100%" stop-color="#B7D9EE"/>
     </linearGradient>
-    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#D3EBF9"/>
-      <stop offset="100%" stop-color="#4987A4"/>
+    <linearGradient id="mapLeft" x1="68" y1="126" x2="196" y2="394" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4987A4"/>
+      <stop offset="100%" stop-color="#1A435A"/>
     </linearGradient>
-    <linearGradient id="needleGrad" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="mapMid" x1="196" y1="108" x2="316" y2="394" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#8EC1DA"/>
+      <stop offset="100%" stop-color="#D3EBF9"/>
     </linearGradient>
+    <linearGradient id="mapRight" x1="316" y1="108" x2="444" y2="388" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#356F8B"/>
+      <stop offset="100%" stop-color="#123143"/>
+    </linearGradient>
+    <linearGradient id="pinBody" x1="176" y1="68" x2="352" y2="334" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7CB4CE"/>
+      <stop offset="48%" stop-color="#4987A4"/>
+      <stop offset="100%" stop-color="#1A435A"/>
+    </linearGradient>
+    <filter id="pinShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#1A435A" flood-opacity="0.28"/>
+    </filter>
   </defs>
 
-  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  <rect width="512" height="512" rx="116" fill="url(#bgGrad)"/>
 
-  <g stroke="#D3EBF9" stroke-opacity="0.16" stroke-width="3">
-    <circle cx="256" cy="256" r="204" fill="none"/>
-    <circle cx="256" cy="256" r="154" fill="none"/>
-    <line x1="256" y1="24" x2="256" y2="488"/>
-    <line x1="24" y1="256" x2="488" y2="256"/>
-  </g>
+  <g filter="url(#pinShadow)">
+    <path d="M 74 176 L 196 124 L 196 388 L 74 440 Z" fill="url(#mapLeft)"/>
+    <path d="M 196 124 L 316 176 L 316 440 L 196 388 Z" fill="url(#mapMid)"/>
+    <path d="M 316 176 L 438 124 L 438 388 L 316 440 Z" fill="url(#mapRight)"/>
 
-  <circle cx="256" cy="256" r="144" fill="#0F2A3A" stroke="url(#ringGrad)" stroke-width="18"/>
-  <circle cx="256" cy="256" r="118" fill="none" stroke="#8EC1DA" stroke-opacity="0.35" stroke-width="4" stroke-dasharray="10 14"/>
+    <path d="M 106 258 L 196 220 L 316 272 L 406 234" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 196 322 L 316 374" fill="none" stroke="#1A435A" stroke-opacity="0.38" stroke-width="13" stroke-linecap="round"/>
 
-  <path d="M 152 316 A 120 120 0 1 1 360 316" fill="none" stroke="#4987A4" stroke-width="14" stroke-linecap="round"/>
-  <path d="M 176 176 A 112 112 0 0 1 344 186" fill="none" stroke="#8EC1DA" stroke-width="14" stroke-linecap="round"/>
+    <ellipse cx="262" cy="356" rx="54" ry="18" fill="#1A435A" fill-opacity="0.34"/>
 
-  <rect x="194" y="302" width="124" height="44" rx="10" fill="#081822" stroke="#4987A4" stroke-width="3"/>
-  <text x="256" y="332" text-anchor="middle" fill="#D3EBF9" font-family="monospace, sans-serif" font-size="24" font-weight="700" letter-spacing="2">000</text>
-
-  <g transform="translate(256 256) rotate(42)">
-    <polygon points="-11,22 0,-104 11,22" fill="url(#needleGrad)"/>
-    <circle cx="0" cy="0" r="22" fill="#1A435A" stroke="#FFFFFF" stroke-width="7"/>
-    <circle cx="0" cy="0" r="7" fill="#8EC1DA"/>
+    <path d="M 262 72 C 200 72 150 121 150 182 C 150 265 262 357 262 357 C 262 357 374 265 374 182 C 374 121 324 72 262 72 Z" fill="url(#pinBody)" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round"/>
+    <circle cx="262" cy="182" r="44" fill="#FFFFFF"/>
+    <circle cx="262" cy="182" r="21" fill="#1A435A"/>
   </g>
 </svg>
-
