@@ -196,12 +196,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 .top{
  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
- margin:0 0 18px;padding:14px 22px;border-radius:28px;
+ margin:0 0 18px;padding:16px 22px;border-radius:28px;
  background:var(--surface);border:1px solid var(--border-light);box-shadow:var(--neu-out);
 }
-.brand{display:flex;align-items:center;gap:14px;min-width:0;flex:1}
-.brand h1{font-size:clamp(19px,2.3vw,24px);margin:0 0 3px;font-weight:900;letter-spacing:-.25px;color:var(--ink)}
-.brand p{margin:0;color:var(--ink-soft);font-size:12.5px}
+.brand{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 320px}
+.brand h1{font-size:clamp(19px,2.3vw,24px);margin:0 0 4px;font-weight:900;letter-spacing:-.25px;color:var(--ink)}
+.brand p{margin:0;color:var(--ink-soft);font-size:13px;line-height:1.55;white-space:normal}
 .top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .desktop-jump{display:inline-flex;gap:6px;align-items:center;margin-inline-end:4px}
 .jump-btn{
@@ -483,13 +483,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
 }
 @media(max-width:700px){
  .wrap{padding:14px 12px 24px}
- .top{flex-wrap:nowrap;gap:10px;padding:12px;border-radius:24px}
- .brand{gap:10px}
- .brand-mark{width:54px;height:54px}.brand-mark svg{width:54px;height:54px}
- .brand h1{font-size:16px;white-space:nowrap}
- .brand p{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .top-actions{gap:6px;flex-shrink:0}
- .icon-btn .g-ico.sm{width:30px;height:30px}
+ .top{flex-direction:column;align-items:stretch;gap:12px;padding:15px 16px 17px;border-radius:26px}
+ .brand{gap:12px;width:100%;flex:none}
+ .brand-mark{width:60px;height:60px}.brand-mark svg{width:60px;height:60px}
+ .brand h1{font-size:18px;white-space:normal}
+ .brand p{font-size:12.5px;line-height:1.65;white-space:normal;overflow:visible}
+ .top-actions{gap:8px;justify-content:space-between;width:100%}
+ .icon-btn .g-ico.sm{width:34px;height:34px}
  .pill{display:none}
  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:hidden}
  .stat{padding:10px 6px;flex-direction:column;align-items:center;text-align:center;gap:6px;border-radius:20px;min-width:0}
