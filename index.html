@@ -122,7 +122,7 @@ body.modal-locked{overflow:hidden;touch-action:none}
 
 .top-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:50;opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
 .top-progress.active{opacity:1}
-.top-progress-bar{height:100%;width:0%;background:var(--grad-cta);transition:width .24s var(--ease)}
+.top-progress-bar{height:100%;width:0%;background:var(--grad-cta);transition:width .16s linear}
 
 .sticky-search{
  position:fixed;top:10px;left:50%;transform:translate(-50%,-130%);
@@ -473,7 +473,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .progress-spinner{width:17px;height:17px;border:2px solid var(--border-dark);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
 .progress-percent{font-size:20px;font-weight:900;direction:ltr;color:var(--ink);font-variant-numeric:tabular-nums}
 .progress-track{height:9px;border-radius:999px;overflow:hidden;background:rgba(73,135,164,.22)}
-.progress-fill{width:0%;height:100%;border-radius:999px;background:var(--grad-cta);transition:width .2s ease}
+.progress-fill{width:0%;height:100%;border-radius:999px;background:var(--grad-cta);transition:width .12s linear}
 .progress-details{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:9px;color:var(--ink-soft);font-size:11px}
 .progress-file{margin-top:10px;padding:9px 11px;border-radius:14px;background:var(--surface);border:1px solid var(--border-light);display:flex;align-items:center;gap:9px;font-size:11.5px}
 .progress-file-name{min-width:0;overflow-wrap:anywhere;flex:1}
@@ -798,11 +798,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 <script>
 'use strict';
-const DB_NAME='MeterExplorerDB',STORE='records',META_STORE='fileMeta',GUIDE_KEY='meterGuideSeen_v1',RECENT_KEY='meterRecentSearches_v1',LEARNED_ALIASES_KEY='meterLearnedAliases_v1',RING_LEN=157.08,CHUNK_SIZE=2500;
+const DB_NAME='MeterExplorerDB',STORE='records',META_STORE='fileMeta',GUIDE_KEY='meterGuideSeen_v1',RECENT_KEY='meterRecentSearches_v1',LEARNED_ALIASES_KEY='meterLearnedAliases_v1',RING_LEN=157.08,CHUNK_SIZE=2500,WORKER_BATCH_ROWS=5000;
 let records=[],fileMeta=new Map(),fileCounts=new Map(),subIndex=new Map(),meterIndex=new Map(),refIndex=new Map(),recentSearches=[];
 let currentMatches=[],currentMatchIndex=0,currentMatchMode='sub',userCoords=null;
 let searches=0,filesLoaded=0,importing=false,progressHideTimer=null,activeNavIndex=0,veilTimer=null,guideSwitchTimer=null,scrollRaf=null,scrollLockUntil=0,savedScrollY=0;
-let actionResolver=null,mapperResolver=null,dbPromise=null,sharedParserWorker=null,workerSeq=0;
+let actionResolver=null,mapperResolver=null,dbPromise=null,sharedParserWorker=null,workerSeq=0,progressRenderRaf=null,pendingProgress=null;
 const workerPending=new Map();
 let language=localStorage.getItem('meterLanguage')||'ar';
 let theme=localStorage.getItem('meterTheme')||'light';
@@ -1216,8 +1216,9 @@ function learnFromMapping(headers,mapping){
  if(mapping.lon>=0&&headers[mapping.lon])learnHeaderAlias('lon',headers[mapping.lon]);
 }
 
-async function rebuildIndexChunked(){
+async function rebuildIndexChunked(onRatio){
  const nextSub=new Map(),nextMeter=new Map(),nextRef=new Map(),nextCounts=new Map();
+ const total=records.length||1;
  const chunk=4000;
  for(let i=0;i<records.length;i++){
   const r=records[i];
@@ -1232,8 +1233,12 @@ async function rebuildIndexChunked(){
   if(rk){if(!nextRef.has(rk))nextRef.set(rk,[]);nextRef.get(rk).push(r);}
   const rkd=digits(r.ref).trim();
   if(rkd&&rkd!==rk){if(!nextRef.has(rkd))nextRef.set(rkd,[]);nextRef.get(rkd).push(r);}
-  if(i>0&&i%chunk===0)await yieldFrame();
+  if(i>0&&i%chunk===0){
+   if(onRatio)onRatio(i/total);
+   await yieldFrame();
+  }
  }
+ if(onRatio)onRatio(1);
  subIndex=nextSub;meterIndex=nextMeter;refIndex=nextRef;fileCounts=nextCounts;
 }
 
@@ -1273,34 +1278,35 @@ function deleteStoreByFile(store,fileName){
  });
 }
 
-async function saveRecordsForFiles(affectedFiles){
+async function saveRecordsForFiles(affectedFiles,recordsByFile,onChunkProgress){
  const db=await openDB();
  const files=Array.from(affectedFiles||[]);
  const now=Date.now();
- await new Promise((resolve,reject)=>{
-  const tx=db.transaction([STORE,META_STORE],'readwrite');
-  const s=tx.objectStore(STORE);
-  const m=tx.objectStore(META_STORE);
-  let idx=0;
-  function step(){
-   if(idx>=files.length){
-    fileMeta.forEach((val,key)=>m.put({file:key,...val}));
-    return;
-   }
-   const f=files[idx++];
+ const totalChunks=files.reduce((acc,f)=>acc+Math.max(1,Math.ceil((recordsByFile.get(f)?.length||0)/CHUNK_SIZE)),0)||1;
+ let doneChunks=0;
+
+ for(const f of files){
+  const rows=recordsByFile.get(f)||[];
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction([STORE,META_STORE],'readwrite');
+   const s=tx.objectStore(STORE);
+   const m=tx.objectStore(META_STORE);
+   const meta=fileMeta.get(f);
+   if(meta)m.put({file:f,...meta});
    deleteStoreByFile(s,f).then(()=>{
-    const rows=records.filter(r=>r._file===f);
+    const chunks=Math.max(1,Math.ceil(rows.length/CHUNK_SIZE));
     for(let i=0,c=0;i<rows.length;i+=CHUNK_SIZE,c++){
      s.put({_key:`${f}#${c}#${now}`,_file:f,rows:rows.slice(i,i+CHUNK_SIZE)});
     }
-    step();
+    doneChunks+=chunks;
+    if(onChunkProgress)onChunkProgress(Math.min(doneChunks,totalChunks),totalChunks,f);
    },reject);
-  }
-  step();
-  tx.oncomplete=resolve;
-  tx.onerror=()=>reject(tx.error);
-  tx.onabort=()=>reject(tx.error||new Error('Abort'));
- });
+   tx.oncomplete=resolve;
+   tx.onerror=()=>reject(tx.error);
+   tx.onabort=()=>reject(tx.error||new Error('Abort'));
+  });
+  await yieldFrame();
+ }
 }
 
 async function saveMetaEntry(fileName,meta){
@@ -1500,25 +1506,56 @@ async function deleteSingleFile(fileName){
  }catch(err){console.error(err);records=prevRecords;fileMeta=prevMeta;await rebuildIndexChunked();updateStatsAndFiles();}
 }
 
-async function processSheetRows(rows,fileName,sheetName,added){
- let res=await runParserWorker('rows',rows,fileName,sheetName,null);
- if(res.needsMapping&&res.headers?.length){
-  const chosen=await openMapperModal(fileName,sheetName,res.headers);
-  if(chosen){
-   learnFromMapping(res.headers,chosen);
-   res=await runParserWorker('rows',rows,fileName,sheetName,chosen);
+async function parseRowsInBatches(rows,fileName,sheetName,added,onBatchRatio){
+ let mappingOverride=null;
+ const total=rows.length||1;
+ for(let start=0;start<rows.length;start+=WORKER_BATCH_ROWS){
+  const slice=rows.slice(start,start+WORKER_BATCH_ROWS);
+  if(start>0)slice.unshift(rows[0]);
+  let res=await runParserWorker('rows',slice,fileName,sheetName,mappingOverride);
+  if(res.needsMapping&&res.headers?.length){
+   const chosen=await openMapperModal(fileName,sheetName,res.headers);
+   if(chosen){
+    mappingOverride=chosen;
+    learnFromMapping(res.headers,chosen);
+    res=await runParserWorker('rows',slice,fileName,sheetName,mappingOverride);
+   }
   }
- }
- if(res.records?.length){
-  appendItems(added,res.records);
-  learnFromMapping(res.headers,res.mapping);
+  if(res.records?.length){
+   appendItems(added,res.records);
+   learnFromMapping(res.headers,res.mapping);
+  }
+  if(onBatchRatio)onBatchRatio(Math.min(1,(start+slice.length)/total),res.records?.length||0);
+  await yieldFrame();
  }
 }
 
-async function parseFile(file){
+async function readCsvWithRealProgress(file,onByteRatio){
+ if(!file.stream||typeof TextDecoder==='undefined'){
+  const txt=await file.text();
+  if(onByteRatio)onByteRatio(1);
+  return txt;
+ }
+ const reader=file.stream().getReader();
+ const decoder=new TextDecoder('utf-8',{fatal:false});
+ const total=file.size||1;
+ let readBytes=0,text='';
+ while(true){
+  const {done,value}=await reader.read();
+  if(done)break;
+  readBytes+=value.byteLength;
+  text+=decoder.decode(value,{stream:true});
+  if(onByteRatio)onByteRatio(Math.min(1,readBytes/total));
+ }
+ text+=decoder.decode();
+ if(onByteRatio)onByteRatio(1);
+ return text;
+}
+
+async function parseFile(file,onFileProgress){
  const name=file.name.toLowerCase(),added=[];
  if(name.endsWith('.csv')){
-  const txt=await file.text();
+  const txt=await readCsvWithRealProgress(file,r=>{if(onFileProgress)onFileProgress(r*0.35,0,tr('قراءة CSV...','Reading CSV...'));});
   let res=await runParserWorker('csv',txt,file.name,'CSV',null);
   if(res.needsMapping&&res.headers?.length){
    const chosen=await openMapperModal(file.name,'CSV',res.headers);
@@ -1528,15 +1565,24 @@ async function parseFile(file){
    }
   }
   if(res.records?.length){appendItems(added,res.records);learnFromMapping(res.headers,res.mapping);}
+  if(onFileProgress)onFileProgress(1,added.length,tr('اكتمل تحليل CSV','CSV parsed'));
   return added;
  }
  const data=await file.arrayBuffer();
+ if(onFileProgress)onFileProgress(0.15,0,tr('قراءة الملف...','Reading file...'));
  if(/\.(xlsx|xls|xlsm)$/.test(name)){
   if(typeof XLSX==='undefined')throw new Error('Excel reader unavailable.');
   const wb=XLSX.read(data,{type:'array',dense:true,cellFormula:false,cellHTML:false,cellNF:false});
-  for(const sheetName of wb.SheetNames){
+  const totalSheets=wb.SheetNames.length||1;
+  for(let s=0;s<wb.SheetNames.length;s++){
+   const sheetName=wb.SheetNames[s];
    const rows=XLSX.utils.sheet_to_json(wb.Sheets[sheetName],{header:1,defval:'',raw:false,blankrows:false});
-   await processSheetRows(rows,file.name,sheetName,added);
+   const before=added.length;
+   await parseRowsInBatches(rows,file.name,sheetName,added,(br,cnt)=>{
+    const ratio=0.2+((s+br)/totalSheets)*0.8;
+    if(onFileProgress)onFileProgress(ratio,cnt,sheetName);
+   });
+   if(onFileProgress)onFileProgress(0.2+((s+1)/totalSheets)*0.8,added.length-before,sheetName);
   }
   return added;
  }
@@ -1545,9 +1591,14 @@ async function parseFile(file){
   const result=await mammoth.convertToHtml({arrayBuffer:data});
   const doc=new DOMParser().parseFromString(result.value,'text/html');
   const tables=Array.from(doc.querySelectorAll('table'));
+  const totalTables=tables.length||1;
   for(let i=0;i<tables.length;i++){
    const rows=Array.from(tables[i].querySelectorAll('tr')).map(tr=>Array.from(tr.querySelectorAll('th,td')).map(c=>c.textContent.trim()));
-   await processSheetRows(rows,file.name,'Table '+(i+1),added);
+   const before=added.length;
+   await parseRowsInBatches(rows,file.name,'Table '+(i+1),added,(br,cnt)=>{
+    if(onFileProgress)onFileProgress(0.25+((i+br)/totalTables)*0.75,cnt,'Table '+(i+1));
+   });
+   if(onFileProgress)onFileProgress(0.25+((i+1)/totalTables)*0.75,added.length-before,'Table '+(i+1));
   }
   return added;
  }
@@ -1564,7 +1615,11 @@ async function parseFile(file){
     (lines[y]||(lines[y]=[])).push({x:item.transform[4],text:item.str.trim()});
    }
    const rows=Object.keys(lines).sort((a,b)=>Number(b)-Number(a)).map(y=>lines[y].sort((a,b)=>a.x-b.x).map(v=>v.text));
-   await processSheetRows(rows,file.name,'Page '+pageNo,added);
+   const before=added.length;
+   await parseRowsInBatches(rows,file.name,'Page '+pageNo,added,(br,cnt)=>{
+    if(onFileProgress)onFileProgress(0.2+((pageNo-1+br)/pdf.numPages)*0.8,cnt,'Page '+pageNo);
+   });
+   if(onFileProgress)onFileProgress(0.2+(pageNo/pdf.numPages)*0.8,added.length-before,'Page '+pageNo);
   }
   return added;
  }
@@ -1572,21 +1627,34 @@ async function parseFile(file){
 }
 
 function clearProgressTimer(){if(progressHideTimer){clearTimeout(progressHideTimer);progressHideTimer=null;}}
+function applyProgressDom(p){
+ const box=$('importProgress');box.classList.remove('leaving');box.classList.add('show');
+ const clamped=Math.max(0,Math.min(100,p.percent||0));
+ setTopProgress(clamped,true);
+ $('progressPercent').textContent=Math.round(clamped)+'%';
+ $('progressFill').style.width=clamped+'%';
+ $('progressFileCount').textContent=tr('الملفات: ','Files: ')+p.completed+' / '+p.total;
+ $('progressRecordCount').textContent=tr('السجلات: ','Records: ')+Number(p.count||0).toLocaleString('en-US');
+ $('progressFileName').textContent=p.fileName||'—';
+ $('progressTitle').textContent=p.title||tr('جاري معالجة الملفات...','Processing files...');
+ $('progressState').textContent=p.state||tr('جاري العمل','Working');
+ $('progressSpinner').style.display=clamped>=100?'none':'block';
+ $('progressCheck').style.display='none';
+ $('progressTitle').classList.remove('progress-success','progress-error');
+}
 function setImportProgress(percent,completed,total,count,fileName,title,state){
  clearProgressTimer();
- const box=$('importProgress');box.classList.remove('leaving');box.classList.add('show');
- const p=Math.max(0,Math.min(100,percent));
- setTopProgress(p,true);
- $('progressPercent').textContent=Math.round(p)+'%';$('progressFill').style.width=p+'%';
- $('progressFileCount').textContent=tr('الملفات: ','Files: ')+completed+' / '+total;
- $('progressRecordCount').textContent=tr('السجلات: ','Records: ')+Number(count||0).toLocaleString('en-US');
- $('progressFileName').textContent=fileName||'—';$('progressTitle').textContent=title||tr('جاري معالجة الملفات...','Processing files...');
- $('progressState').textContent=state||tr('جاري العمل','Working');
- $('progressSpinner').style.display=p>=100?'none':'block';$('progressCheck').style.display='none';
- $('progressTitle').classList.remove('progress-success','progress-error');
+ pendingProgress={percent,completed,total,count,fileName,title,state};
+ if(progressRenderRaf)return;
+ progressRenderRaf=requestAnimationFrame(()=>{
+  progressRenderRaf=null;
+  if(pendingProgress)applyProgressDom(pendingProgress);
+ });
 }
 function finishImportProgress(success,message,count,total){
  clearProgressTimer();
+ if(progressRenderRaf){cancelAnimationFrame(progressRenderRaf);progressRenderRaf=null;}
+ pendingProgress=null;
  const box=$('importProgress');box.classList.remove('leaving');box.classList.add('show');
  $('progressSpinner').style.display='none';$('progressCheck').style.display=success?'inline':'none';
  $('progressTitle').textContent=message;
@@ -1615,43 +1683,57 @@ function setFilesCollapsed(collapsed){
 async function handleIncomingFiles(files){
  if(importing||!files||!files.length)return;
  importing=true;$('excelFiles').disabled=true;$('forgetBtn').disabled=true;
- let all=[],ok=[],failed=[];
- setImportProgress(2,0,files.length,0,files[0].name,tr('جاري تجهيز الملفات...','Preparing files...'),tr('بدء','Starting'));
+ const recordsByFile=new Map();
+ let totalExtracted=0,ok=[],failed=[];
+ const totalFiles=files.length;
+ setImportProgress(0,0,totalFiles,0,files[0].name,tr('جاري تجهيز الملفات...','Preparing files...'),tr('بدء','Starting'));
  try{
-  for(let i=0;i<files.length;i++){
-   const f=files[i],base=(i/files.length)*86;
-   setImportProgress(Math.max(3,base+2),i,files.length,all.length,f.name,tr('جاري فحص الملف ','Checking file ')+(i+1)+' / '+files.length,tr('فحص الملف','Checking'));
-   try{const a=await parseFile(f);if(a.length){appendItems(all,a);ok.push(f.name);}else failed.push(f.name);}
-   catch(err){failed.push(f.name+' — '+(err.message||'Read error'));}
-   setImportProgress(Math.min(86,((i+1)/files.length)*86),i+1,files.length,all.length,f.name,tr('تمت معالجة الملف ','Processed file ')+(i+1)+' / '+files.length,tr('تمت المعالجة','Processed'));
+  for(let i=0;i<totalFiles;i++){
+   const f=files[i];
+   try{
+    const a=await parseFile(f,(ratio,_,stateLabel)=>{
+     const overall=((i+ratio)/totalFiles)*72;
+     setImportProgress(overall,ok.length,totalFiles,totalExtracted+a.length,f.name,tr('قراءة وتحليل ','Parsing ')+(i+1)+' / '+totalFiles,stateLabel);
+    });
+    if(a.length){
+     recordsByFile.set(f.name,a);
+     totalExtracted+=a.length;
+     ok.push(f.name);
+    }else failed.push(f.name);
+   }catch(err){failed.push(f.name+' — '+(err.message||'Read error'));}
    await yieldFrame();
   }
-  if(all.length){
+  if(ok.length){
    const prevRecords=records,prevMeta=new Map(fileMeta);
    const names=new Set(ok),replacedCount=records.filter(r=>names.has(r._file)).length;
    const candidate=records.filter(r=>!names.has(r._file));
-   appendItems(candidate,all);records=candidate;
+   ok.forEach(n=>appendItems(candidate,recordsByFile.get(n)||[]));
+   records=candidate;
    const now=new Date().toISOString();
    ok.forEach(n=>{const prev=fileMeta.get(n)||{alias:'',hidden:false};fileMeta.set(n,{...prev,updatedAt:now});});
-   await rebuildIndexChunked();
+
+   setImportProgress(74,ok.length,totalFiles,totalExtracted,ok[0],tr('حفظ في قاعدة البيانات...','Saving to IndexedDB...'),tr('تخزين','Saving'));
+   await saveRecordsForFiles(ok,recordsByFile,(done,total,fname)=>{
+    const saveRatio=74+(done/Math.max(total,1))*16;
+    setImportProgress(saveRatio,ok.length,totalFiles,totalExtracted,fname,tr('حفظ الحزم...','Saving chunks...'),`${done}/${total}`);
+   });
+
+   setImportProgress(91,ok.length,totalFiles,totalExtracted,ok[0],tr('بناء الفهارس...','Building indexes...'),tr('فهرسة','Indexing'));
+   await rebuildIndexChunked(r=>{
+    setImportProgress(91+r*9,ok.length,totalFiles,totalExtracted,ok[ok.length-1],tr('بناء الفهارس...','Building indexes...'),Math.round(r*100)+'%');
+   });
    updateStatsAndFiles();
-   try{
-    await saveRecordsForFiles(ok);
-    const replaceNote=replacedCount?tr(' (تم تحديث '+replacedCount.toLocaleString('en-US')+' سجل سابق)',' (replaced '+replacedCount.toLocaleString('en-US')+' previous)'):'';
-    $('fileStatus').textContent=tr('تم تحميل ','Loaded ')+ok.length+tr(' ملف. الإجمالي: ',' file(s). Total: ')+records.length.toLocaleString('en-US')+replaceNote;
-    finishImportProgress(true,tr('اكتمل الرفع والحفظ بنجاح','Upload completed'),all.length,files.length);
-    if(window.innerWidth<=900)setTimeout(()=>setFilesCollapsed(true),1400);
-   }catch(saveErr){
-    console.error(saveErr);
-    records=prevRecords;fileMeta=prevMeta;await rebuildIndexChunked();updateStatsAndFiles();
-    finishImportProgress(false,tr('تعذر الحفظ في قاعدة البيانات','Storage save failed'),all.length,files.length);
-   }
+
+   const replaceNote=replacedCount?tr(' (تم تحديث '+replacedCount.toLocaleString('en-US')+' سجل سابق)',' (replaced '+replacedCount.toLocaleString('en-US')+' previous)'):'';
+   $('fileStatus').textContent=tr('تم تحميل ','Loaded ')+ok.length+tr(' ملف. الإجمالي: ',' file(s). Total: ')+records.length.toLocaleString('en-US')+replaceNote;
+   finishImportProgress(true,tr('اكتمل الرفع والحفظ بنجاح','Upload completed'),totalExtracted,totalFiles);
+   if(window.innerWidth<=900)setTimeout(()=>setFilesCollapsed(true),1400);
   }else{
-   finishImportProgress(false,tr('لم يتم استخراج أي سجلات','No records extracted'),0,files.length);
+   finishImportProgress(false,tr('لم يتم استخراج أي سجلات','No records extracted'),0,totalFiles);
    $('fileStatus').textContent=failed.join(' | ');
   }
  }catch(err){
-  finishImportProgress(false,tr('حدث خطأ أثناء المعالجة','Processing error'),all.length,files.length);
+  finishImportProgress(false,tr('حدث خطأ أثناء المعالجة','Processing error'),totalExtracted,totalFiles);
   $('fileStatus').textContent=err.message||'Error';
  }finally{importing=false;$('excelFiles').disabled=false;$('forgetBtn').disabled=false;$('excelFiles').value='';}
 }
