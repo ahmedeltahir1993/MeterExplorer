@@ -1,4 +1,4 @@
-const CACHE_NAME = 'meter-explorer-v15';
+const CACHE_NAME = 'meter-explorer-v2.0.20';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -17,7 +17,11 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+      .then(keys => Promise.all(
+        keys
+          .filter(key => key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      ))
       .then(() => self.clients.claim())
   );
 });
@@ -33,25 +37,37 @@ self.addEventListener('fetch', event => {
     event.respondWith(
       fetch(req)
         .then(res => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME)
+              .then(cache => cache.put('./index.html', copy))
+              .catch(() => {});
+          }
           return res;
         })
-        .catch(() => caches.match('./index.html').then(r => r || caches.match('./')))
+        .catch(() =>
+          caches.match(req, { ignoreSearch: true })
+            .then(cached => cached || caches.match('./index.html') || caches.match('./'))
+        )
     );
     return;
   }
 
   event.respondWith(
-    caches.match(req).then(cached => {
+    caches.match(req, { ignoreSearch: true }).then(cached => {
       if (cached) return cached;
-      return fetch(req).then(res => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
-        }
-        return res;
-      });
+
+      return fetch(req)
+        .then(res => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME)
+              .then(cache => cache.put(req, copy))
+              .catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => new Response('', { status: 504, statusText: 'Offline' }));
     })
   );
 });
