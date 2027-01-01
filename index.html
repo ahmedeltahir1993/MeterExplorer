@@ -6,7 +6,10 @@
 <meta name="theme-color" content="#D3EBF9">
 <meta name="description" content="Meter Explorer - Smart subscription records explorer">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meter Explorer">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -40,6 +43,7 @@
  --ring-records:#1A435A;
  --ring-searches:#6FA6C0;
  --good:#1E6B7B;
+ --warn:#9A6700;
  --danger:#9F2B47;
  --nav-glass:rgba(244,250,254,.88);
  --ease:cubic-bezier(.22,1,.36,1);
@@ -73,6 +77,7 @@
  --ring-records:#D3EBF9;
  --ring-searches:#7FB3CB;
  --good:#67C3D0;
+ --warn:#F5C25B;
  --danger:#F28BA0;
  --nav-glass:rgba(14,36,50,.88);
 }
@@ -92,6 +97,7 @@ body{
  overflow-x:clip;
 }
 body.modal-locked{overflow:hidden;touch-action:none}
+.num-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 
 .bg-shapes{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .bg-orb{
@@ -114,14 +120,27 @@ body.modal-locked{overflow:hidden;touch-action:none}
  border-color:rgba(211,235,249,.16);
  box-shadow:12px 12px 26px rgba(4,12,18,.65),-8px -8px 20px rgba(73,135,164,.14);
 }
-[data-theme="dark"] .bg-orb.o1::before{
- border-color:rgba(73,135,164,.28);
- box-shadow:inset 4px 4px 12px rgba(211,235,249,.16);
-}
+[data-theme="dark"] .bg-orb.o1::before{border-color:rgba(73,135,164,.28);box-shadow:inset 4px 4px 12px rgba(211,235,249,.16)}
 
 .top-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:50;opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
 .top-progress.active{opacity:1}
 .top-progress-bar{height:100%;width:0%;background:var(--grad-cta);transition:width .24s var(--ease)}
+
+.sticky-search{
+ position:fixed;top:10px;left:50%;transform:translate(-50%,-130%);
+ width:min(94%,640px);z-index:26;padding:8px 10px;border-radius:999px;
+ background:var(--nav-glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+ border:1px solid var(--border-light);box-shadow:var(--neu-out);
+ display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;
+ transition:transform .34s var(--ease),opacity .26s var(--ease);
+}
+.sticky-search.visible{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.sticky-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:13.5px;padding:6px 4px}
+.sticky-search .mini-btn{
+ border:1px solid rgba(255,255,255,.35);background:var(--grad-cta);color:#FFFFFF;
+ border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+.sticky-search .mini-btn.ghost{background:var(--surface-raised);color:var(--ink);border-color:var(--border-light)}
 
 button,input{font:inherit}
 button{-webkit-tap-highlight-color:transparent}
@@ -172,28 +191,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
  box-shadow:var(--ico-shadow);position:relative;
 }
 .g-ico svg{width:24px;height:24px;display:block;flex-shrink:0}
-.g-ico.glow{
- background:var(--grad-cta);color:#FFFFFF;border-color:rgba(255,255,255,.42);box-shadow:var(--shadow-cta);
-}
-.g-ico.danger{
- background:linear-gradient(145deg,#B83A56 0%,#7D1F35 100%);color:#FFF1F4;border-color:rgba(255,255,255,.32);
-}
-.g-ico.sm{width:34px;height:34px;border-radius:12px}
-.g-ico.sm svg{width:20px;height:20px}
-.g-ico.lg{width:58px;height:58px;border-radius:20px}
-.g-ico.lg svg{width:34px;height:34px}
+.g-ico.glow{background:var(--grad-cta);color:#FFFFFF;border-color:rgba(255,255,255,.42);box-shadow:var(--shadow-cta)}
+.g-ico.danger{background:linear-gradient(145deg,#B83A56 0%,#7D1F35 100%);color:#FFF1F4;border-color:rgba(255,255,255,.32)}
+.g-ico.sm{width:34px;height:34px;border-radius:12px}.g-ico.sm svg{width:20px;height:20px}
+.g-ico.lg{width:58px;height:58px;border-radius:20px}.g-ico.lg svg{width:34px;height:34px}
 
-.brand-mark{
- position:relative;width:78px;height:78px;flex:none;display:grid;place-items:center;
- background:transparent;border:0;box-shadow:none;padding:0;
-}
-.brand-mark svg{
- width:78px;height:78px;display:block;overflow:visible;
- filter:drop-shadow(0 12px 18px rgba(26,67,90,.28)) drop-shadow(0 4px 8px rgba(73,135,164,.20));
-}
-[data-theme="dark"] .brand-mark svg{
- filter:drop-shadow(0 14px 22px rgba(4,12,18,.82)) drop-shadow(0 0 12px rgba(73,135,164,.35));
-}
+.brand-mark{position:relative;width:78px;height:78px;flex:none;display:grid;place-items:center;background:transparent;border:0;box-shadow:none;padding:0}
+.brand-mark svg{width:78px;height:78px;display:block;overflow:visible;filter:drop-shadow(0 12px 18px rgba(26,67,90,.28)) drop-shadow(0 4px 8px rgba(73,135,164,.20))}
+[data-theme="dark"] .brand-mark svg{filter:drop-shadow(0 14px 22px rgba(4,12,18,.82)) drop-shadow(0 0 12px rgba(73,135,164,.35))}
 
 .top{
  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
@@ -231,25 +236,26 @@ button:disabled{opacity:.5;cursor:not-allowed}
  border:1px solid var(--border-light);background:var(--surface);color:var(--ink);
  cursor:pointer;display:flex;align-items:center;gap:14px;box-shadow:var(--neu-out);
 }
-.stat.s-records{--ring-color:var(--ring-records)}
-.stat.s-searches{--ring-color:var(--ring-searches)}
+.stat.s-records{--ring-color:var(--ring-records)}.stat.s-searches{--ring-color:var(--ring-searches)}
 .stat:hover{filter:brightness(1.02)}
 
 .stat-ring{
- position:relative;width:62px;height:62px;flex:none;display:grid;place-items:center;
+ position:relative;width:64px;height:64px;flex:none;display:grid;place-items:center;
  border-radius:999px;background:var(--surface-raised);box-shadow:var(--neu-in);
 }
-.stat-ring svg{width:62px;height:62px;transform:rotate(-90deg);display:block}
-.stat-ring circle{fill:none;stroke-width:5.5}
-.stat-ring .ring-track{stroke:rgba(73,135,164,.22)}
-[data-theme="dark"] .stat-ring .ring-track{stroke:rgba(211,235,249,.14)}
+.stat-ring svg{width:64px;height:64px;transform:rotate(-90deg);display:block}
+.stat-ring circle{fill:none;stroke-width:6}
+.stat-ring .ring-track{stroke:rgba(73,135,164,.24)}
+[data-theme="dark"] .stat-ring .ring-track{stroke:rgba(211,235,249,.16)}
 .stat-ring .ring-val{stroke:var(--ring-color);stroke-linecap:round;transition:stroke-dashoffset .55s var(--ease)}
-
 .stat-ring-glyph{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-.stat-ring-glyph svg{width:26px;height:26px;transform:none;filter:drop-shadow(0 2px 4px rgba(26,67,90,.22))}
+.stat-ring-glyph svg{width:24px;height:24px;transform:none;filter:drop-shadow(0 2px 4px rgba(26,67,90,.24))}
 
 .stat-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.stat-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .stat-title{font-size:13.5px;font-weight:800;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-pct{font-size:11px;font-weight:900;color:var(--accent-deep);background:var(--surface-raised);border:1px solid var(--border-light);border-radius:999px;padding:1px 7px;font-variant-numeric:tabular-nums}
+[data-theme="dark"] .stat-pct{color:#D3EBF9}
 .stat-sub{font-size:12px;font-weight:700;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .main-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:start}
@@ -265,8 +271,15 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .card.section-pulse{animation:sectionFocus .9s var(--ease)}
 .card.section-transition{animation:cardArrive .44s var(--ease) both}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.card-head-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .card h2{font-size:16px;margin:0;display:flex;align-items:center;gap:10px;font-weight:800}
 .subtle{font-size:12px;color:var(--ink-soft)}
+
+.collapse-btn{
+ border:1px solid var(--border-light);background:var(--surface-raised);color:var(--ink);
+ border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:700;cursor:pointer;box-shadow:var(--neu-out-sm);
+}
+.files-collapsible.collapsed .files-body{display:none}
 
 .searchbox{
  display:flex;gap:10px;align-items:center;background:var(--surface-raised);
@@ -280,15 +293,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .recent-bar{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
 .recent-chip{
  border:1px solid var(--border-light);background:var(--surface-raised);color:var(--ink-soft);
- border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:700;cursor:pointer;
- box-shadow:var(--neu-out-sm);direction:ltr;
+ border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:700;cursor:pointer;box-shadow:var(--neu-out-sm);direction:ltr;
 }
 .recent-chip:hover{color:var(--accent-deep)}
 
 .btn{
  border:1px solid rgba(255,255,255,.36);border-radius:18px;background:var(--grad-cta);
- color:#FFFFFF;padding:11px 22px;font-size:13.5px;font-weight:700;cursor:pointer;
- display:inline-flex;align-items:center;justify-content:center;gap:9px;box-shadow:var(--shadow-cta);
+ color:#FFFFFF;padding:11px 20px;font-size:13.5px;font-weight:700;cursor:pointer;
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;box-shadow:var(--shadow-cta);text-decoration:none;
 }
 .btn:hover{filter:brightness(1.05)}
 .btn.secondary{background:var(--surface-raised);color:var(--ink);border:1px solid var(--border-light);box-shadow:var(--neu-out-sm)}
@@ -300,15 +312,26 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .notice{font-size:12.5px;color:var(--ink-soft);line-height:1.85;margin:0 0 14px}
 .file-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .fileinput{display:none}.filelabel{cursor:pointer}
-.tags{margin-top:14px;display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto;padding-inline-end:2px}
+.tags{margin-top:14px;display:flex;flex-direction:column;gap:9px;max-height:420px;overflow-y:auto;padding-inline-end:2px}
 .file-row{
- display:flex;align-items:center;justify-content:space-between;gap:10px;
+ display:flex;flex-direction:column;gap:8px;
  background:var(--surface-raised);border:1px solid var(--border-light);box-shadow:var(--neu-in);
- border-radius:18px;padding:10px 12px;animation:cardArrive .32s var(--ease) both;
+ border-radius:18px;padding:11px 13px;animation:cardArrive .32s var(--ease) both;
 }
+.file-row.muted{opacity:.62}
+.file-row-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .file-row-info{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
 .file-row-name{font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.file-row-count{font-size:11.5px;color:var(--ink-soft);white-space:nowrap}
+.file-ext{
+ font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;
+ background:var(--grad-cta);color:#FFFFFF;letter-spacing:.3px;flex-shrink:0;
+}
+.file-row-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--ink-soft)}
+.file-row-btns{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.mini-action{
+ border:1px solid var(--border-light);background:var(--surface);color:var(--ink);
+ border-radius:10px;padding:4px 8px;font-size:10.5px;font-weight:700;cursor:pointer;box-shadow:var(--neu-out-sm);
+}
 .file-del-btn{padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;flex-shrink:0;border-radius:12px}
 
 .result{display:none}.result.show-result{animation:resultIn .36s var(--ease)}
@@ -331,12 +354,25 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .field strong{font-size:15.5px;overflow-wrap:anywhere;direction:ltr;text-align:right;display:block}
 .field strong.missing{color:var(--ink-soft);font-weight:600}
 .field.full{grid-column:1/-1}
+
+.gps-panel{
+ margin-top:12px;padding:12px 14px;border-radius:18px;
+ background:var(--surface-raised);border:1px solid var(--border-light);box-shadow:var(--neu-in);
+ display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.gps-text{font-size:12px;font-weight:700;color:var(--ink)}
+.gps-badge{font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(73,135,164,.16);color:var(--accent-deep)}
+[data-theme="dark"] .gps-badge{color:#D3EBF9}
+.gps-badge.near{background:rgba(30,107,123,.18);color:var(--good)}
+.gps-badge.mid{background:rgba(154,103,0,.18);color:var(--warn)}
+
 .tag{
  display:inline-flex;align-items:center;gap:6px;background:var(--grad-cta);color:#FFFFFF;
  border-radius:999px;padding:6px 14px;font-size:11.5px;border:1px solid rgba(255,255,255,.36);
  font-weight:700;box-shadow:var(--shadow-cta);
 }
-.mapbtn{width:100%;margin-top:14px;text-decoration:none}
+.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.mapbtn{margin-top:0}
 .empty{text-align:center;color:var(--ink-soft);padding:32px 14px;font-size:13.5px;line-height:2;display:grid;place-items:center;gap:10px}
 
 .footer{display:flex;justify-content:center;margin-top:26px}
@@ -370,7 +406,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .hidden{display:none!important}
 
 @media (min-width:901px){body{padding-bottom:44px}.bottom{display:none}}
-@media (max-width:900px){body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}.desktop-jump{display:none}.col-search,.col-files{grid-column:1/-1}}
+@media (max-width:900px){
+ body{padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))}
+ .desktop-jump{display:none}
+ .main-grid{display:flex;flex-direction:column}
+ .col-search{order:1;width:100%}
+ .col-files{order:2;width:100%}
+ .result-actions{grid-template-columns:1fr}
+}
 
 .modal-backdrop{
  position:fixed;inset:0;background:rgba(26,67,90,.36);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
@@ -431,19 +474,30 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .progress-success{color:var(--good)!important}.progress-error{color:var(--danger)!important}.progress-check{display:none;color:var(--good);font-size:17px}
 
 @media (prefers-reduced-motion:reduce){
- .press-wave,.press-fx.is-down::after,.card.section-pulse,.card.section-transition,.result.show-result,.wrap.page-enter{animation:none!important}
+ .press-wave,.press-fx.is-down::after,.card.section-pulse,.card.section-transition,.result.show-result,.wrap.page-enter,.sticky-search{animation:none!important;transition:none!important}
  .press-fx,.press-fx.is-down,.modal,.modal-backdrop,.route-veil,.top-progress-bar,.stat-ring .ring-val{transform:none!important;transition:none!important}
 }
 @media(max-width:700px){
- .wrap{padding:14px 12px 24px}.top{padding:12px 14px;border-radius:24px}
- .brand-mark{width:64px;height:64px}.brand-mark svg{width:64px;height:64px}
- .brand p{font-size:11px}.pill{display:none}
- .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
- .stat{padding:10px 8px;flex-direction:column;align-items:center;text-align:center;gap:6px;border-radius:20px}
- .stat-ring{width:46px;height:46px}.stat-ring svg{width:46px;height:46px}.stat-ring-glyph svg{width:20px;height:20px}
- .stat-title{font-size:11px;max-width:100%}.stat-sub{font-size:10.5px;max-width:100%}
+ .wrap{padding:14px 12px 24px}
+ .top{flex-wrap:nowrap;gap:10px;padding:12px;border-radius:24px}
+ .brand{gap:10px}
+ .brand-mark{width:54px;height:54px}.brand-mark svg{width:54px;height:54px}
+ .brand h1{font-size:16px;white-space:nowrap}
+ .brand p{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .top-actions{gap:6px;flex-shrink:0}
+ .icon-btn .g-ico.sm{width:30px;height:30px}
+ .pill{display:none}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:hidden}
+ .stat{padding:10px 6px;flex-direction:column;align-items:center;text-align:center;gap:6px;border-radius:20px;min-width:0}
+ .stat-top{justify-content:center;width:100%;flex-wrap:wrap;gap:3px}
+ .stat-ring{width:46px;height:46px}.stat-ring svg{width:46px;height:46px}.stat-ring-glyph svg{width:19px;height:19px}
+ .stat-title{font-size:10.5px;max-width:100%;white-space:normal;line-height:1.25;overflow-wrap:anywhere}
+ .stat-sub{font-size:10px;max-width:100%;white-space:normal;line-height:1.25;overflow-wrap:anywhere}
  .card{padding:16px;border-radius:24px}.result-grid{grid-template-columns:1fr}
- .field.full{grid-column:auto}.search-action{width:100%}.actions .secondary{flex:1}
+ .field.full{grid-column:auto}
+ .actions{display:grid;grid-template-columns:1fr auto;gap:8px}
+ .search-action{width:100%;min-width:0}
+ .btn,.btn.secondary{padding:11px 14px;white-space:nowrap}
  .bottom{width:96%;padding:6px}.nav{padding:6px 4px;font-size:10px}
 }
 </style>
@@ -455,6 +509,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </div>
 <div class="top-progress" id="topProgress" aria-hidden="true"><div class="top-progress-bar" id="topProgressBar"></div></div>
 <div class="route-veil" id="routeVeil" aria-hidden="true"></div>
+
+<div class="sticky-search" id="stickySearch" aria-label="Quick search bar">
+ <span id="stickyGlassIcon"></span>
+ <input id="stickyInput" autocomplete="off" placeholder="بحث سريع برقم الاشتراك أو العداد...">
+ <button class="mini-btn" id="stickySearchBtn" type="button" data-ar="بحث" data-en="Search">بحث</button>
+ <button class="mini-btn ghost" id="stickyClearBtn" type="button" data-ar="مسح" data-en="Clear">مسح</button>
+</div>
+
 <div class="wrap page-enter" id="home">
 <header class="top">
  <div class="brand">
@@ -487,7 +549,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
    </svg>
    <span class="stat-ring-glyph" id="filesRingIcon" aria-hidden="true"></span>
   </div>
-  <div class="stat-body"><span class="stat-title" data-ar="ملفات مضافة" data-en="Files added">ملفات مضافة</span><span class="stat-sub" id="filesSub">0 / 10</span></div>
+  <div class="stat-body">
+   <div class="stat-top"><span class="stat-title" data-ar="ملفات مضافة" data-en="Files added">ملفات مضافة</span><span class="stat-pct" id="filesPct">0%</span></div>
+   <span class="stat-sub" id="filesSub">0 / 10</span>
+  </div>
  </div>
 
  <div class="stat s-records" id="recordsStat" role="button" tabindex="0" aria-label="Records loaded">
@@ -499,7 +564,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
    </svg>
    <span class="stat-ring-glyph" id="recordsRingIcon" aria-hidden="true"></span>
   </div>
-  <div class="stat-body"><span class="stat-title" data-ar="سجل محمّل" data-en="Records loaded">سجل محمّل</span><span class="stat-sub" id="recordsSub">0 سجل</span></div>
+  <div class="stat-body">
+   <div class="stat-top"><span class="stat-title" data-ar="سجل محمّل" data-en="Records loaded">سجل محمّل</span><span class="stat-pct" id="recordsPct">0%</span></div>
+   <span class="stat-sub" id="recordsSub">0 سجل</span>
+  </div>
  </div>
 
  <div class="stat s-searches" id="searchesStat" role="button" tabindex="0" aria-label="Searches">
@@ -511,7 +579,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
    </svg>
    <span class="stat-ring-glyph" id="searchesRingIcon" aria-hidden="true"></span>
   </div>
-  <div class="stat-body"><span class="stat-title" data-ar="عمليات البحث" data-en="Searches">عمليات البحث</span><span class="stat-sub" id="searchesSub">0 استعلام</span></div>
+  <div class="stat-body">
+   <div class="stat-top"><span class="stat-title" data-ar="عمليات البحث" data-en="Searches">عمليات البحث</span><span class="stat-pct" id="searchesPct">0%</span></div>
+   <span class="stat-sub" id="searchesSub">0 استعلام</span>
+  </div>
  </div>
 </section>
 
@@ -557,11 +628,23 @@ button:disabled{opacity:.5;cursor:not-allowed}
      <strong id="outCoords">—</strong>
     </div>
    </div>
-   <a class="btn mapbtn hidden" id="mapLink" href="#" target="_blank" rel="noopener noreferrer">
-    <span id="mapIcon"></span>
-    <span data-ar="فتح الموقع في Google Maps" data-en="Open location in Google Maps">فتح الموقع في Google Maps</span>
-    <span id="mapArrowIcon"></span>
-   </a>
+
+   <div class="gps-panel" id="gpsPanel">
+    <span class="gps-text" id="gpsStatus" data-ar="احسب المسافة بين موقعك الحالي والعداد لترتيب الأولوية الميدانية." data-en="Calculate distance between your GPS location and the meter for field priority.">احسب المسافة بين موقعك الحالي والعداد لترتيب الأولوية الميدانية.</span>
+    <span class="gps-badge hidden" id="gpsPriority"></span>
+   </div>
+
+   <div class="result-actions">
+    <button class="btn secondary" id="gpsBtn" type="button">
+     <span id="gpsIcon"></span>
+     <span data-ar="موقعي والمسافة" data-en="My GPS & distance">موقعي والمسافة</span>
+    </button>
+    <a class="btn mapbtn hidden" id="mapLink" href="#" target="_blank" rel="noopener noreferrer">
+     <span id="mapIcon"></span>
+     <span data-ar="فتح في Google Maps" data-en="Open in Google Maps">فتح في Google Maps</span>
+     <span id="mapArrowIcon"></span>
+    </a>
+   </div>
    <div class="notice" id="sourceInfo"></div>
   </section>
 
@@ -571,33 +654,38 @@ button:disabled{opacity:.5;cursor:not-allowed}
  </div>
 
  <div class="col-files">
-  <section class="card" id="filesArea">
+  <section class="card files-collapsible" id="filesArea">
    <div class="card-head">
     <h2><span id="folderIcon"></span><span data-ar="مصادر البيانات" data-en="Data sources">مصادر البيانات</span></h2>
-    <span class="subtle" data-ar="رفع أو سحب وإفلات" data-en="Pick or drag & drop">رفع أو سحب وإفلات</span>
-   </div>
-   <p class="notice"
-   data-ar="اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word (DOCX). تتم قراءة البيانات محلياً وتُحفظ على هذا الجهاز، ويمكنك حذف أي ملف بمفرده من القائمة بالأسفل."
-   data-en="Select or drop Excel, CSV, PDF or Word (DOCX) files. Data is processed locally and saved on this device. You can delete any individual file from the list below.">
-   اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word (DOCX). تتم قراءة البيانات محلياً وتُحفظ على هذا الجهاز، ويمكنك حذف أي ملف بمفرده من القائمة بالأسفل.
-   </p>
-   <div class="file-actions">
-    <label class="btn filelabel" for="excelFiles"><span id="uploadIcon"></span><span data-ar="اختيار ملفات" data-en="Choose files">اختيار ملفات</span></label>
-    <input class="fileinput" id="excelFiles" type="file" accept=".xlsx,.xls,.xlsm,.csv,.pdf,.docx" multiple>
-    <button class="btn secondary" id="forgetBtn"><span id="deleteIcon"></span><span data-ar="حذف الكل" data-en="Delete all">حذف الكل</span></button>
-   </div>
-   <div id="fileStatus" class="status">لم تتم إضافة ملفات بعد.</div>
-
-   <div class="import-progress" id="importProgress" aria-live="polite">
-    <div class="progress-head">
-     <div class="progress-title"><span class="progress-spinner" id="progressSpinner"></span><span class="progress-check" id="progressCheck">✓</span><span id="progressTitle">جاري تجهيز الملفات...</span></div>
-     <span class="progress-percent" id="progressPercent">0%</span>
+    <div class="card-head-tools">
+     <span class="subtle" data-ar="رفع أو سحب وإفلات" data-en="Pick or drag & drop">رفع أو سحب وإفلات</span>
+     <button class="collapse-btn" id="toggleFilesCardBtn" type="button" data-ar="طي" data-en="Collapse">طي</button>
     </div>
-    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-    <div class="progress-details"><span id="progressFileCount">الملفات: 0 / 0</span><span id="progressRecordCount">السجلات: 0</span></div>
-    <div class="progress-file"><span id="progressFileIcon"></span><span class="progress-file-name" id="progressFileName">بانتظار الملفات...</span><span class="progress-state" id="progressState">انتظار</span></div>
    </div>
-   <div id="fileTags" class="tags"></div>
+   <div class="files-body" id="filesBody">
+    <p class="notice"
+    data-ar="اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word (DOCX). تتم قراءة البيانات عبر Worker محلياً وتُحفظ على هذا الجهاز مع إمكانية إعادة التسمية أو الإخفاء المؤقت."
+    data-en="Select or drop Excel, CSV, PDF or Word (DOCX) files. Parsed locally via Worker and saved on this device with rename and temporary toggle.">
+    اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word (DOCX). تتم قراءة البيانات عبر Worker محلياً وتُحفظ على هذا الجهاز مع إمكانية إعادة التسمية أو الإخفاء المؤقت.
+    </p>
+    <div class="file-actions">
+     <label class="btn filelabel" for="excelFiles"><span id="uploadIcon"></span><span data-ar="اختيار ملفات" data-en="Choose files">اختيار ملفات</span></label>
+     <input class="fileinput" id="excelFiles" type="file" accept=".xlsx,.xls,.xlsm,.csv,.pdf,.docx" multiple>
+     <button class="btn secondary" id="forgetBtn"><span id="deleteIcon"></span><span data-ar="حذف الكل" data-en="Delete all">حذف الكل</span></button>
+    </div>
+    <div id="fileStatus" class="status">لم تتم إضافة ملفات بعد.</div>
+
+    <div class="import-progress" id="importProgress" aria-live="polite">
+     <div class="progress-head">
+      <div class="progress-title"><span class="progress-spinner" id="progressSpinner"></span><span class="progress-check" id="progressCheck">✓</span><span id="progressTitle">جاري تجهيز الملفات...</span></div>
+      <span class="progress-percent" id="progressPercent">0%</span>
+     </div>
+     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+     <div class="progress-details"><span id="progressFileCount">الملفات: 0 / 0</span><span id="progressRecordCount">السجلات: 0</span></div>
+     <div class="progress-file"><span id="progressFileIcon"></span><span class="progress-file-name" id="progressFileName">بانتظار الملفات...</span><span class="progress-state" id="progressState">انتظار</span></div>
+    </div>
+    <div id="fileTags" class="tags"></div>
+   </div>
   </section>
  </div>
 </div>
@@ -651,12 +739,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
    <button class="icon-btn" id="closeGuide" aria-label="Close"></button>
   </div>
   <div class="guide-list">
-   <div class="guide-step"><div class="guide-num">1</div><div><b data-ar="رفع ملفات البيانات" data-en="Upload data files">رفع ملفات البيانات</b><p data-ar="اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word. تُحفظ محلياً على جهازك فقط ويمكنك حذف أي ملف بمفرده عبر زر (×)." data-en="Pick or drop Excel, CSV, PDF or Word files. They stay local on your device and can be deleted individually via (×).">اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word. تُحفظ محلياً على جهازك فقط ويمكنك حذف أي ملف بمفرده عبر زر (×).</p></div></div>
-   <div class="guide-step"><div class="guide-num">2</div><div><b data-ar="البحث والنسخ السريع" data-en="Search & quick copy">البحث والنسخ السريع</b><p data-ar="ابحث برقم الاشتراك أو العداد، تنقّل بين النتائج المتعددة، انسخ أي حقل بنقرة، أو افتح الموقع في Google Maps." data-en="Search by subscription or meter number, cycle multiple matches, copy any field in one tap, or open Google Maps.">ابحث برقم الاشتراك أو العداد، تنقّل بين النتائج المتعددة، انسخ أي حقل بنقرة، أو افتح الموقع في Google Maps.</p></div></div>
-   <div class="guide-step"><div class="guide-num">3</div><div><b data-ar="تثبيت التطبيق على الشاشة الرئيسية" data-en="Install on Home Screen">تثبيت التطبيق على الشاشة الرئيسية</b><p data-ar="في أندرويد (Chrome): افتح القائمة (⋮) ← اختر «الإضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق». في آيفون (Safari): اضغط زر المشاركة ← «إضافة إلى الشاشة الرئيسية»." data-en="Android (Chrome): Tap menu (⋮) → Add to Home screen / Install app. iPhone (Safari): Tap Share → Add to Home Screen.">في أندرويد (Chrome): افتح القائمة (⋮) ← اختر «الإضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق». في آيفون (Safari): اضغط زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</p></div></div>
+   <div class="guide-step"><div class="guide-num">1</div><div><b data-ar="رفع ملفات البيانات" data-en="Upload data files">رفع ملفات البيانات</b><p data-ar="اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word. تُحفظ محلياً على جهازك ويمكنك إعادة تسميتها أو إخفاؤها مؤقتاً." data-en="Pick or drop Excel, CSV, PDF or Word files. Saved locally with rename and temporary toggle.">اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word. تُحفظ محلياً على جهازك ويمكنك إعادة تسميتها أو إخفاؤها مؤقتاً.</p></div></div>
+   <div class="guide-step"><div class="guide-num">2</div><div><b data-ar="البحث والنسخ السريع" data-en="Search & quick copy">البحث والنسخ السريع</b><p data-ar="ابحث برقم الاشتراك أو العداد، تنقّل بين النتائج المتعددة، احسب المسافة عبر GPS، أو افتح Google Maps." data-en="Search by subscription or meter, cycle matches, calculate GPS distance, or open Google Maps.">ابحث برقم الاشتراك أو العداد، تنقّل بين النتائج المتعددة، احسب المسافة عبر GPS، أو افتح Google Maps.</p></div></div>
+   <div class="guide-step"><div class="guide-num">3</div><div><b data-ar="تثبيت التطبيق على الشاشة الرئيسية" data-en="Install on Home Screen">تثبيت التطبيق على الشاشة الرئيسية</b><p data-ar="في أندرويد (Chrome): القائمة (⋮) ← «تثبيت التطبيق». في آيفون (Safari): المشاركة ← «إضافة إلى الشاشة الرئيسية»." data-en="Android (Chrome): Menu (⋮) → Install app. iPhone (Safari): Share → Add to Home Screen.">في أندرويد (Chrome): القائمة (⋮) ← «تثبيت التطبيق». في آيفون (Safari): المشاركة ← «إضافة إلى الشاشة الرئيسية».</p></div></div>
   </div>
   <button class="btn full" id="gotItGuideBtn"><span id="checkBtnIcon"></span><span data-ar="فهمت، ابدأ الاستخدام" data-en="Got it, start using">فهمت، ابدأ الاستخدام</span></button>
-  <p class="modal-note" data-ar="يمكنك الرجوع إلى هذا الدليل في أي وقت من قائمة الإعدادات." data-en="You can revisit this guide anytime from Settings.">يمكنك الرجوع إلى هذا الدليل في أي وقت من قائمة الإعدادات.</p>
  </div>
 </div>
 
@@ -666,13 +753,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 <script>
 'use strict';
-const DB_NAME='MeterExplorerDB',STORE='records',GUIDE_KEY='meterGuideSeen_v1',RECENT_KEY='meterRecentSearches_v1',RING_LEN=157.08;
-let records=[],subIndex=new Map(),meterIndex=new Map(),recentSearches=[];
-let currentMatches=[],currentMatchIndex=0,currentMatchMode='sub';
+const DB_NAME='MeterExplorerDB',STORE='records',META_STORE='fileMeta',GUIDE_KEY='meterGuideSeen_v1',RECENT_KEY='meterRecentSearches_v1',RING_LEN=157.08;
+let records=[],fileMeta=new Map(),subIndex=new Map(),meterIndex=new Map(),recentSearches=[];
+let currentMatches=[],currentMatchIndex=0,currentMatchMode='sub',userCoords=null;
 let searches=0,filesLoaded=0,importing=false,progressHideTimer=null,activeNavIndex=0,veilTimer=null,guideSwitchTimer=null,scrollRaf=null,scrollLockUntil=0,savedScrollY=0;
 let language=localStorage.getItem('meterLanguage')||'ar';
 let theme=localStorage.getItem('meterTheme')||'light';
 const $=id=>document.getElementById(id);
+const systemMedia=matchMedia('(prefers-color-scheme: dark)');
 
 try{recentSearches=JSON.parse(localStorage.getItem(RECENT_KEY)||'[]')||[];}catch(_){recentSearches=[];}
 
@@ -696,7 +784,6 @@ const brandLogoSvg=`<svg viewBox="0 0 84 84" fill="none" aria-hidden="true">
 const icoDefs=`<defs>
  <linearGradient id="duIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#D3EBF9"/></linearGradient>
  <linearGradient id="duMid" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7CB4CE"/><stop offset="100%" stop-color="#4987A4"/></linearGradient>
- <linearGradient id="duDeep" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4987A4"/><stop offset="100%" stop-color="#1A435A"/></linearGradient>
 </defs>`;
 
 const glyphs={
@@ -712,6 +799,7 @@ const glyphs={
  upload:`${icoDefs}<path d="M12 4v11.4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="m7.2 8.8 4.8-4.8 4.8 4.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="4.5" y="17.5" width="15" height="3" rx="1.5" fill="url(#duIce)" stroke="currentColor" stroke-width="1.4"/>`,
  trash:`${icoDefs}<path d="M4.5 7h15" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M9.2 7V4.8h5.6V7" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M6.8 7l.9 12.2a2 2 0 0 0 2 1.8h4.6a2 2 0 0 0 2-1.8L17.2 7" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10.5 11v6.2M13.5 11v6.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
  map:`${icoDefs}<path d="m3.6 7.2 5.6-2.5 5.6 2.5 5.6-2.5v13l-5.6 2.5-5.6-2.5-5.6 2.5v-13Z" fill="url(#duIce)" fill-opacity=".55" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.2 4.7v13m5.6-10.5v13" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="2.8" fill="#FFFFFF" stroke="currentColor" stroke-width="1.8"/>`,
+ gps:`${icoDefs}<circle cx="12" cy="12" r="6.5" fill="url(#duIce)" fill-opacity=".4" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2.8v2.7M12 18.5v2.7M2.8 12h2.7M18.5 12h2.7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>`,
  home:`${icoDefs}<path d="M12 3.8 3.6 10.8a1.1 1.1 0 0 0 .7 1.9H6v6.8a1.6 1.6 0 0 0 1.6 1.6h2.6v-5.3h3.6v5.3h2.6a1.6 1.6 0 0 0 1.6-1.6v-6.8h1.7a1.1 1.1 0 0 0 .7-1.9L12 3.8Z" fill="url(#duIce)" fill-opacity=".85" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>`,
  settings:`${icoDefs}<circle cx="12" cy="12" r="7.5" fill="url(#duMid)" fill-opacity=".45" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.1" fill="#FFFFFF" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`,
  moon:`${icoDefs}<path d="M19.6 15.2A7.9 7.9 0 0 1 8.8 4.4a7.9 7.9 0 1 0 10.8 10.8Z" fill="url(#duIce)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>`,
@@ -721,56 +809,39 @@ const glyphs={
  book:`${icoDefs}<path d="M4.5 5.6A2.2 2.2 0 0 1 6.7 3.6H12v16.8H6.7a2.2 2.2 0 0 1-2.2-2.2V5.6Z" fill="url(#duIce)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19.5 5.6a2.2 2.2 0 0 0-2.2-2.2H12v16.8h5.3a2.2 2.2 0 0 0 2.2-2.2V5.6Z" fill="url(#duMid)" fill-opacity=".55" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>`
 };
 
-function makeGlassIcon(key,extraClass=''){
- const g=glyphs[key]||glyphs.files;
- return `<span class="g-ico ${extraClass}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">${g}</svg></span>`;
-}
+function makeGlassIcon(key,extraClass=''){const g=glyphs[key]||glyphs.files;return `<span class="g-ico ${extraClass}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">${g}</svg></span>`;}
 function putIcon(id,key,extraClass=''){const el=$(id);if(el)el.innerHTML=makeGlassIcon(key,extraClass);}
 function putRingIcon(id,key){const el=$(id);if(el)el.innerHTML=`<svg viewBox="0 0 24 24" fill="none">${glyphs[key]||glyphs.files}</svg>`;}
 
 if($('brandIcon'))$('brandIcon').innerHTML=brandLogoSvg;
-putRingIcon('filesRingIcon','folder');
-putRingIcon('recordsRingIcon','files');
-putRingIcon('searchesRingIcon','search');
-['searchIcon:search:sm glow','glassIcon:search:sm','searchBtnIcon:search:sm',
- 'clearIcon:x:sm','folderIcon:folder:sm glow','uploadIcon:upload:sm',
- 'deleteIcon:trash:sm','resultIcon:files:sm glow','mapIcon:map:sm',
- 'mapArrowIcon:arrow:sm','emptyIcon:search:lg glow','homeNavIcon:home:sm',
- 'searchNavIcon:search:sm','filesNavIcon:files:sm','settingsNavIcon:settings:sm',
- 'settingsTitleIcon:settings:sm glow','closeSettings:x:sm','closeGuide:x:sm',
- 'guideBtnIcon:book:sm','guideTitleIcon:book:sm glow','progressFileIcon:files:sm glow',
+putRingIcon('filesRingIcon','folder');putRingIcon('recordsRingIcon','files');putRingIcon('searchesRingIcon','search');
+['searchIcon:search:sm glow','glassIcon:search:sm','stickyGlassIcon:search:sm','searchBtnIcon:search:sm',
+ 'clearIcon:x:sm','folderIcon:folder:sm glow','uploadIcon:upload:sm','deleteIcon:trash:sm',
+ 'resultIcon:files:sm glow','gpsIcon:gps:sm','mapIcon:map:sm','mapArrowIcon:arrow:sm',
+ 'emptyIcon:search:lg glow','homeNavIcon:home:sm','searchNavIcon:search:sm','filesNavIcon:files:sm',
+ 'settingsNavIcon:settings:sm','settingsTitleIcon:settings:sm glow','closeSettings:x:sm',
+ 'closeGuide:x:sm','guideBtnIcon:book:sm','guideTitleIcon:book:sm glow','progressFileIcon:files:sm glow',
  'lightModeIcon:sun:sm','darkModeIcon:moon:sm','systemModeIcon:auto:sm',
  'arabicModeIcon:globe:sm','englishModeIcon:globe:sm','checkBtnIcon:check:sm',
  'prevIcon:chevronRight:sm','nextIcon:chevronLeft:sm'
 ].forEach(x=>{const [id,key,cls]=x.split(':');putIcon(id,key,cls||'');});
-
 document.querySelectorAll('.copy-ico').forEach(el=>{el.innerHTML=makeGlassIcon('copy','sm');});
 
 function attachPressEffects(){
- const selector='.btn,.icon-btn,.nav,.stat,.segmented button,.file-del-btn,.jump-btn,.filelabel,.recent-chip,.pager-btn';
+ const selector='.btn,.icon-btn,.nav,.stat,.segmented button,.file-del-btn,.jump-btn,.filelabel,.recent-chip,.pager-btn,.collapse-btn,.mini-action';
  document.querySelectorAll(selector).forEach(el=>{
   if(el.dataset.pressBound)return;
   el.dataset.pressBound='1';
   el.classList.add('press-fx');
   el.addEventListener('pointerdown',e=>{
    if(el.disabled)return;
-   const r=el.getBoundingClientRect();
-   const x=e.clientX?e.clientX-r.left:r.width/2;
-   const y=e.clientY?e.clientY-r.top:r.height/2;
-   const sz=Math.max(r.width,r.height,64);
-   el.style.setProperty('--px',x+'px');
-   el.style.setProperty('--py',y+'px');
-   el.style.setProperty('--ps',sz+'px');
+   const r=el.getBoundingClientRect(),x=e.clientX?e.clientX-r.left:r.width/2,y=e.clientY?e.clientY-r.top:r.height/2,sz=Math.max(r.width,r.height,64);
+   el.style.setProperty('--px',x+'px');el.style.setProperty('--py',y+'px');el.style.setProperty('--ps',sz+'px');
    el.classList.remove('is-down');void el.offsetWidth;el.classList.add('is-down');
-   const wave=document.createElement('span');
-   wave.className='press-wave';
-   el.appendChild(wave);
-   wave.addEventListener('animationend',()=>wave.remove(),{once:true});
+   const wave=document.createElement('span');wave.className='press-wave';el.appendChild(wave);wave.addEventListener('animationend',()=>wave.remove(),{once:true});
   });
   const end=()=>el.classList.remove('is-down');
-  el.addEventListener('pointerup',end);
-  el.addEventListener('pointerleave',end);
-  el.addEventListener('pointercancel',end);
+  el.addEventListener('pointerup',end);el.addEventListener('pointerleave',end);el.addEventListener('pointercancel',end);
  });
 }
 
@@ -780,66 +851,42 @@ function setTopProgress(pct,active){
  wrap.classList.toggle('active',Boolean(active));
  bar.style.width=Math.max(0,Math.min(100,pct||0))+'%';
 }
-
 function triggerRouteVeil(originEl){
  const veil=$('routeVeil');
  if(!veil||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- if(originEl){
-  const r=originEl.getBoundingClientRect();
-  veil.style.setProperty('--vx',((r.left+r.width/2)/window.innerWidth*100).toFixed(1)+'%');
-  veil.style.setProperty('--vy',((r.top+r.height/2)/window.innerHeight*100).toFixed(1)+'%');
- }
- clearTimeout(veilTimer);
- veil.classList.add('active');
- veilTimer=setTimeout(()=>veil.classList.remove('active'),260);
+ if(originEl){const r=originEl.getBoundingClientRect();veil.style.setProperty('--vx',((r.left+r.width/2)/window.innerWidth*100).toFixed(1)+'%');veil.style.setProperty('--vy',((r.top+r.height/2)/window.innerHeight*100).toFixed(1)+'%');}
+ clearTimeout(veilTimer);veil.classList.add('active');veilTimer=setTimeout(()=>veil.classList.remove('active'),260);
 }
-
 function easeInOutCubic(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
-
 function smoothScrollToY(targetY,duration=540){
  if(scrollRaf)cancelAnimationFrame(scrollRaf);
- const startY=window.scrollY;
- const delta=targetY-startY;
- if(matchMedia('(prefers-reduced-motion:reduce)').matches||Math.abs(delta)<2){
-  window.scrollTo(0,targetY);
-  return;
- }
+ const startY=window.scrollY,delta=targetY-startY;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches||Math.abs(delta)<2){window.scrollTo(0,targetY);return;}
  scrollLockUntil=performance.now()+duration+140;
  const startTime=performance.now();
  function step(now){
-  const elapsed=now-startTime;
-  const p=Math.min(1,elapsed/duration);
+  const p=Math.min(1,(now-startTime)/duration);
   window.scrollTo(0,startY+delta*easeInOutCubic(p));
-  if(p<1){scrollRaf=requestAnimationFrame(step);}
-  else{scrollRaf=null;}
+  if(p<1)scrollRaf=requestAnimationFrame(step);else scrollRaf=null;
  }
  scrollRaf=requestAnimationFrame(step);
 }
-
 function animateSectionTransition(id,originEl,focusInput=false){
- const el=$(id);
- if(!el)return;
+ const el=$(id);if(!el)return;
  triggerRouteVeil(originEl);
- const offset=window.innerWidth<=900?18:24;
- const targetY=id==='home'?0:Math.max(0,el.getBoundingClientRect().top+window.scrollY-offset);
+ const targetY=id==='home'?0:Math.max(0,el.getBoundingClientRect().top+window.scrollY-(window.innerWidth<=900?18:24));
  smoothScrollToY(targetY,520);
- el.classList.remove('section-transition','section-pulse');
- void el.offsetWidth;
- el.classList.add('section-transition','section-pulse');
+ el.classList.remove('section-transition','section-pulse');void el.offsetWidth;el.classList.add('section-transition','section-pulse');
  setTimeout(()=>el.classList.remove('section-transition','section-pulse'),960);
- if(focusInput){setTimeout(()=>$('subscription').focus({preventScroll:true}),420);}
+ if(focusInput)setTimeout(()=>$('subscription').focus({preventScroll:true}),420);
 }
-
 function syncNavIndicator(index=activeNavIndex){
  const nav=$('navIndicator'),bar=document.querySelector('.bottom');
  if(!nav||!bar||getComputedStyle(bar).display==='none')return;
- const buttons=Array.from(bar.querySelectorAll('.nav'));
- const target=buttons[index]||buttons[0];
+ const buttons=Array.from(bar.querySelectorAll('.nav')),target=buttons[index]||buttons[0];
  if(!target)return;
- nav.style.width=`${target.offsetWidth}px`;
- nav.style.transform=`translate3d(${target.offsetLeft}px,0,0)`;
+ nav.style.width=`${target.offsetWidth}px`;nav.style.transform=`translate3d(${target.offsetLeft}px,0,0)`;
 }
-
 function setRingProgress(ringEl,ratio){
  const p=Math.max(0,Math.min(1,Number(ratio)||0));
  if(ringEl)ringEl.style.strokeDashoffset=(RING_LEN*(1-p)).toFixed(2);
@@ -867,26 +914,25 @@ function appendItems(target,source){for(let i=0;i<source.length;i++)target.push(
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 function rebuildIndex(){
- subIndex=new Map();
- meterIndex=new Map();
+ subIndex=new Map();meterIndex=new Map();
  for(const r of records){
+  const meta=fileMeta.get(r._file);
+  if(meta&&meta.hidden)continue;
   const sk=digits(r.subscription).trim();
-  if(sk){
-   if(!subIndex.has(sk))subIndex.set(sk,[]);
-   subIndex.get(sk).push(r);
-  }
+  if(sk){if(!subIndex.has(sk))subIndex.set(sk,[]);subIndex.get(sk).push(r);}
   const mk=digits(r.meter).trim();
-  if(mk){
-   if(!meterIndex.has(mk))meterIndex.set(mk,[]);
-   meterIndex.get(mk).push(r);
-  }
+  if(mk){if(!meterIndex.has(mk))meterIndex.set(mk,[]);meterIndex.get(mk).push(r);}
  }
 }
 
 function openDB(){
  return new Promise((resolve,reject)=>{
-  const r=indexedDB.open(DB_NAME,1);
-  r.onupgradeneeded=()=>{const db=r.result;if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE,{keyPath:'_key'});};
+  const r=indexedDB.open(DB_NAME,2);
+  r.onupgradeneeded=()=>{
+   const db=r.result;
+   if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE,{keyPath:'_key'});
+   if(!db.objectStoreNames.contains(META_STORE))db.createObjectStore(META_STORE,{keyPath:'file'});
+  };
   r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);
  });
 }
@@ -894,8 +940,11 @@ async function saveRecords(){
  const db=await openDB();
  try{
   await new Promise((resolve,reject)=>{
-   const tx=db.transaction(STORE,'readwrite');const s=tx.objectStore(STORE);s.clear();
+   const tx=db.transaction([STORE,META_STORE],'readwrite');
+   const s=tx.objectStore(STORE);s.clear();
    for(let i=0;i<records.length;i++)s.put({...records[i],_key:String(i)});
+   const m=tx.objectStore(META_STORE);
+   fileMeta.forEach((val,key)=>m.put({file:key,...val}));
    tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Abort'));
   });
  }finally{db.close();}
@@ -903,56 +952,85 @@ async function saveRecords(){
 async function loadRecords(){
  try{
   const db=await openDB();
-  try{records=await new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error);});}
-  finally{db.close();}
+  try{
+   records=await new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error);});
+   const metas=await new Promise((resolve,reject)=>{const r=db.transaction(META_STORE).objectStore(META_STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error);});
+   fileMeta=new Map(metas.map(x=>[x.file,{alias:x.alias||'',hidden:Boolean(x.hidden),updatedAt:x.updatedAt||''}]));
+  }finally{db.close();}
   records.forEach(r=>delete r._key);
-  rebuildIndex();
-  updateStatsAndFiles();
-  $('fileStatus').textContent=records.length
-   ?tr('تم استرجاع البيانات المحفوظة من هذا الجهاز.','Saved records restored from this device.')
-   :tr('لم تتم إضافة ملفات بعد.','No files have been added yet.');
+  rebuildIndex();updateStatsAndFiles();
+  $('fileStatus').textContent=records.length?tr('تم استرجاع البيانات المحفوظة من هذا الجهاز.','Saved records restored from this device.'):tr('لم تتم إضافة ملفات بعد.','No files have been added yet.');
  }catch(e){console.error(e);}
 }
+
 function updateStatsAndFiles(){
  const counts=new Map();
  records.forEach(r=>{if(r._file)counts.set(r._file,(counts.get(r._file)||0)+1);});
  filesLoaded=counts.size;
-
- const fileCap=10;
- const recCap=Math.max(1000,Math.pow(10,Math.ceil(Math.log10(Math.max(records.length,1000)))));
- const searchCap=25;
-
- setRingProgress($('filesRing'),filesLoaded?Math.max(0.08,filesLoaded/fileCap):0);
- setRingProgress($('recordsRing'),records.length?Math.max(0.08,records.length/recCap):0);
- setRingProgress($('searchesRing'),searches?Math.max(0.08,searches/searchCap):0);
-
+ const fileCap=10,recCap=Math.max(1000,Math.pow(10,Math.ceil(Math.log10(Math.max(records.length,1000))))),searchCap=25;
+ const fRatio=filesLoaded?Math.max(0.08,filesLoaded/fileCap):0;
+ const rRatio=records.length?Math.max(0.08,records.length/recCap):0;
+ const sRatio=searches?Math.max(0.08,searches/searchCap):0;
+ setRingProgress($('filesRing'),fRatio);setRingProgress($('recordsRing'),rRatio);setRingProgress($('searchesRing'),sRatio);
+ $('filesPct').textContent=Math.min(100,Math.round((filesLoaded/fileCap)*100))+'%';
+ $('recordsPct').textContent=Math.min(100,Math.round((records.length/recCap)*100))+'%';
+ $('searchesPct').textContent=Math.min(100,Math.round((searches/searchCap)*100))+'%';
  const numLocale=language==='ar'?'ar':'en-US';
- $('filesSub').textContent=`${filesLoaded.toLocaleString(numLocale)} / ${fileCap}`;
- $('recordsSub').textContent=`${records.length.toLocaleString(numLocale)} ${tr('سجل','rec')}`;
- $('searchesSub').textContent=`${searches.toLocaleString(numLocale)} ${tr('استعلام','queries')}`;
-
+ $('filesSub').innerHTML=`<span class="num-ltr">${filesLoaded.toLocaleString(numLocale)} / ${fileCap}</span>`;
+ $('recordsSub').innerHTML=`<span class="num-ltr">${records.length.toLocaleString(numLocale)}</span> ${tr('سجل','rec')}`;
+ $('searchesSub').innerHTML=`<span class="num-ltr">${searches.toLocaleString(numLocale)}</span> ${tr('استعلام','queries')}`;
  renderFileList(counts);
 }
+function getFileExt(name){const m=String(name||'').split('.').pop();return (m||'FILE').toUpperCase();}
+
 function renderFileList(counts){
  const box=$('fileTags');
  if(!counts.size){box.innerHTML='';return;}
- box.innerHTML=Array.from(counts.entries()).map(([name,cnt])=>`
-  <div class="file-row">
-   <div class="file-row-info">${makeGlassIcon('files','sm glow')}<span class="file-row-name" title="${escapeHtml(name)}">${escapeHtml(name)}</span></div>
-   <span class="file-row-count">${cnt.toLocaleString(language==='ar'?'ar':'en-US')} ${tr('سجل','rec')}</span>
-   <button class="file-del-btn" type="button" data-file="${escapeHtml(name)}" title="${tr('حذف هذا الملف','Delete this file')}" aria-label="${tr('حذف هذا الملف','Delete this file')}">${makeGlassIcon('trash','sm danger')}</button>
-  </div>
- `).join('');
+ box.innerHTML=Array.from(counts.entries()).map(([name,cnt])=>{
+  const meta=fileMeta.get(name)||{alias:'',hidden:false,updatedAt:''};
+  const label=meta.alias||name;
+  const ext=getFileExt(name);
+  const dt=meta.updatedAt?new Date(meta.updatedAt).toLocaleString(language==='ar'?'ar-SA':'en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+  return `
+  <div class="file-row ${meta.hidden?'muted':''}">
+   <div class="file-row-top">
+    <div class="file-row-info">${makeGlassIcon('files','sm glow')}<span class="file-ext">${escapeHtml(ext)}</span><span class="file-row-name" title="${escapeHtml(name)}">${escapeHtml(label)}</span></div>
+    <button class="file-del-btn" type="button" data-file="${escapeHtml(name)}" title="${tr('حذف هذا الملف','Delete this file')}">${makeGlassIcon('trash','sm danger')}</button>
+   </div>
+   <div class="file-row-meta">
+    <span><span class="num-ltr">${cnt.toLocaleString(language==='ar'?'ar':'en-US')}</span> ${tr('سجل','rec')} · <span class="num-ltr">${escapeHtml(dt)}</span></span>
+    <div class="file-row-btns">
+     <button class="mini-action" type="button" data-rename="${escapeHtml(name)}">${tr('إعادة تسمية','Rename')}</button>
+     <button class="mini-action" type="button" data-toggle="${escapeHtml(name)}">${meta.hidden?tr('إظهار','Show'):tr('إخفاء','Hide')}</button>
+    </div>
+   </div>
+  </div>`;
+ }).join('');
  box.querySelectorAll('.file-del-btn').forEach(btn=>btn.addEventListener('click',()=>deleteSingleFile(btn.dataset.file)));
+ box.querySelectorAll('[data-rename]').forEach(btn=>btn.addEventListener('click',()=>renameFile(btn.dataset.rename)));
+ box.querySelectorAll('[data-toggle]').forEach(btn=>btn.addEventListener('click',()=>toggleFileHidden(btn.dataset.toggle)));
  attachPressEffects();
+}
+
+async function renameFile(fileName){
+ const cur=fileMeta.get(fileName)||{alias:'',hidden:false,updatedAt:new Date().toISOString()};
+ const next=prompt(tr('أدخل اسم العرض الجديد للملف:','Enter display name:'),cur.alias||fileName);
+ if(next===null)return;
+ fileMeta.set(fileName,{...cur,alias:next.trim()});
+ await saveRecords();updateStatsAndFiles();
+}
+async function toggleFileHidden(fileName){
+ const cur=fileMeta.get(fileName)||{alias:'',hidden:false,updatedAt:new Date().toISOString()};
+ fileMeta.set(fileName,{...cur,hidden:!cur.hidden});
+ rebuildIndex();await saveRecords();updateStatsAndFiles();
 }
 async function deleteSingleFile(fileName){
  if(importing||!fileName)return;
  if(!confirm(tr('هل تريد حذف الملف: ','Delete file: ')+fileName+' ؟'))return;
  try{
   records=records.filter(r=>r._file!==fileName);
-  rebuildIndex();
-  await saveRecords();updateStatsAndFiles();
+  fileMeta.delete(fileName);
+  rebuildIndex();await saveRecords();updateStatsAndFiles();
   $('fileStatus').textContent=tr('تم حذف الملف: ','Deleted file: ')+fileName;
   $('resultCard').style.display='none';$('emptyCard').style.display='block';
  }catch(err){console.error(err);$('fileStatus').textContent=tr('تعذر حذف الملف.','Could not delete file.');}
@@ -993,6 +1071,57 @@ function rowsToRecords(rows,fileName,sheetName){
 }
 function textToRows(text){return text.split(/\r?\n/).map(line=>line.split(/\t+|\s{2,}|[|;]/).map(x=>x.trim()).filter(Boolean)).filter(r=>r.length);}
 
+function parseSheetInWorker(rows,fileName,sheetName){
+ return new Promise(resolve=>{
+  if(typeof Worker==='undefined'){resolve(rowsToRecords(rows,fileName,sheetName));return;}
+  const code=`
+   self.onmessage=function(e){
+    const {rows,fileName,sheetName}=e.data;
+    const norm=v=>String(v??'').trim().toLowerCase().replace(/[\\s_\\-ـ:：()（）{}.,]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
+    const findCol=(headers,kind)=>{
+     const n=headers.map(norm);
+     if(kind==='meter'){
+      for(const k of ['newmeternumber','newmeterno','newmeterid','newmeter','meternumber','meterno','meterid','رقمالعداد','العداد']){const i=n.findIndex(h=>h.includes(k));if(i>=0)return i;}
+      return -1;
+     }
+     const keys=kind==='sub'?['subscriptionnumber','subscriptionno','subscriptionid','accountnumber','accountno','رقمالاشتراك','الاشتراك','رقمالحساب','servicepoint']:['coordinates','coordinate','gps','latlong','الاحداثيات','احداثيات','الموقع'];
+     for(const k of keys){const i=n.findIndex(h=>h.includes(k));if(i>=0)return i;}
+     return -1;
+    };
+    let headerIndex=0,best=-1;
+    for(let i=0;i<Math.min(rows.length,25);i++){
+     const hs=(rows[i]||[]).map(norm);
+     const s=['subno','lat','longt','meternumber'].filter(k=>hs.includes(k)).length*3+(findCol(hs,'sub')>=0?1:0)+(findCol(hs,'meter')>=0?1:0);
+     if(s>best){best=s;headerIndex=i;}
+    }
+    const headers=rows[headerIndex]||[];
+    const nSub=headers.findIndex(h=>norm(h)==='subno'),nLat=headers.findIndex(h=>norm(h)==='lat'),nLon=headers.findIndex(h=>norm(h)==='longt'),nMeter=headers.findIndex(h=>norm(h)==='meternumber');
+    const out=[];
+    if(nSub>=0&&nLat>=0&&nLon>=0&&nMeter>=0){
+     for(let i=headerIndex+1;i<rows.length;i++){
+      const r=rows[i]||[],sub=String(r[nSub]??'').trim();if(!sub)continue;
+      const lat=String(r[nLat]??'').trim(),lon=String(r[nLon]??'').trim(),meter=String(r[nMeter]??'').trim();
+      out.push({subscription:sub,meter,coordinates:lat&&lon?lat+', '+lon:'',_file:fileName,_sheet:sheetName});
+     }
+     self.postMessage(out);return;
+    }
+    const si=findCol(headers,'sub'),mi=findCol(headers,'meter'),ci=findCol(headers,'coord');
+    if(si<0){self.postMessage([]);return;}
+    for(let i=headerIndex+1;i<rows.length;i++){
+     const r=rows[i]||[],sub=String(r[si]??'').trim();if(!sub)continue;
+     out.push({subscription:sub,meter:mi>=0?String(r[mi]??'').trim():'',coordinates:ci>=0?String(r[ci]??'').trim():'',_file:fileName,_sheet:sheetName});
+    }
+    self.postMessage(out);
+   };`;
+  const url=URL.createObjectURL(new Blob([code],{type:'application/javascript'}));
+  const w=new Worker(url);
+  const done=res=>{w.terminate();URL.revokeObjectURL(url);resolve(res);};
+  w.onmessage=e=>done(e.data||[]);
+  w.onerror=()=>done(rowsToRecords(rows,fileName,sheetName));
+  w.postMessage({rows,fileName,sheetName});
+ });
+}
+
 async function parseFile(file){
  const data=await file.arrayBuffer(),name=file.name.toLowerCase(),added=[];
  if(/\.(xlsx|xls|xlsm|csv)$/.test(name)){
@@ -1000,7 +1129,7 @@ async function parseFile(file){
   const wb=XLSX.read(data,{type:'array',raw:false,cellText:true,cellNF:true});
   for(const sheetName of wb.SheetNames){
    const rows=XLSX.utils.sheet_to_json(wb.Sheets[sheetName],{header:1,defval:'',raw:false,blankrows:false});
-   appendItems(added,rowsToRecords(rows,file.name,sheetName));
+   appendItems(added,await parseSheetInWorker(rows,file.name,sheetName));
   }
   return added;
  }
@@ -1011,11 +1140,11 @@ async function parseFile(file){
   const tables=Array.from(doc.querySelectorAll('table'));
   for(let i=0;i<tables.length;i++){
    const rows=Array.from(tables[i].querySelectorAll('tr')).map(tr=>Array.from(tr.querySelectorAll('th,td')).map(c=>c.textContent.trim()));
-   appendItems(added,rowsToRecords(rows,file.name,'Table '+(i+1)));
+   appendItems(added,await parseSheetInWorker(rows,file.name,'Table '+(i+1)));
   }
   if(!added.length){
    const lines=doc.body.innerText.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-   appendItems(added,rowsToRecords(textToRows(lines.join('\n')),file.name,'Document text'));
+   appendItems(added,await parseSheetInWorker(textToRows(lines.join('\n')),file.name,'Document text'));
   }
   return added;
  }
@@ -1027,7 +1156,7 @@ async function parseFile(file){
    const page=await pdf.getPage(pageNo),content=await page.getTextContent(),lines={};
    content.items.forEach(item=>{if(!item.str||!item.str.trim())return;const y=Math.round(item.transform[5]/3)*3;(lines[y]||(lines[y]=[])).push({x:item.transform[4],text:item.str.trim()});});
    const rows=Object.keys(lines).sort((a,b)=>Number(b)-Number(a)).map(y=>lines[y].sort((a,b)=>a.x-b.x).map(v=>v.text));
-   appendItems(added,rowsToRecords(rows,file.name,'Page '+pageNo));
+   appendItems(added,await parseSheetInWorker(rows,file.name,'Page '+pageNo));
   }
   return added;
  }
@@ -1043,8 +1172,7 @@ function setImportProgress(percent,completed,total,count,fileName,title,state){
  $('progressPercent').textContent=Math.round(p)+'%';$('progressFill').style.width=p+'%';
  $('progressFileCount').textContent=tr('الملفات: ','Files: ')+completed+' / '+total;
  $('progressRecordCount').textContent=tr('السجلات: ','Records: ')+Number(count||0).toLocaleString('en-US');
- $('progressFileName').textContent=fileName||'—';
- $('progressTitle').textContent=title||tr('جاري معالجة الملفات...','Processing files...');
+ $('progressFileName').textContent=fileName||'—';$('progressTitle').textContent=title||tr('جاري معالجة الملفات...','Processing files...');
  $('progressState').textContent=state||tr('جاري العمل','Working');
  $('progressSpinner').style.display=p>=100?'none':'block';$('progressCheck').style.display='none';
  $('progressTitle').classList.remove('progress-success','progress-error');
@@ -1054,8 +1182,7 @@ function finishImportProgress(success,message,count,total){
  const box=$('importProgress');box.classList.remove('leaving');box.classList.add('show');
  $('progressSpinner').style.display='none';$('progressCheck').style.display=success?'inline':'none';
  $('progressTitle').textContent=message;
- $('progressTitle').classList.toggle('progress-success',success);
- $('progressTitle').classList.toggle('progress-error',!success);
+ $('progressTitle').classList.toggle('progress-success',success);$('progressTitle').classList.toggle('progress-error',!success);
  $('progressPercent').textContent=success?'100%':'!';
  $('progressState').textContent=success?tr('اكتمل','Completed'):tr('تعذر الإكمال','Failed');
  $('progressRecordCount').textContent=tr('السجلات: ','Records: ')+Number(count||0).toLocaleString('en-US');
@@ -1064,11 +1191,17 @@ function finishImportProgress(success,message,count,total){
  setTopProgress(success?100:0,success);
  if(success){
   progressHideTimer=setTimeout(()=>{
-   setTopProgress(0,false);
-   box.classList.add('leaving');box.classList.remove('show');
+   setTopProgress(0,false);box.classList.add('leaving');box.classList.remove('show');
    progressHideTimer=setTimeout(()=>box.classList.remove('leaving'),460);
   },1300);
  }
+}
+
+function setFilesCollapsed(collapsed){
+ const area=$('filesArea'),btn=$('toggleFilesCardBtn');
+ if(!area||!btn)return;
+ area.classList.toggle('collapsed',collapsed);
+ btn.textContent=collapsed?tr('توسيع','Expand'):tr('طي','Collapse');
 }
 
 async function handleIncomingFiles(files){
@@ -1083,17 +1216,19 @@ async function handleIncomingFiles(files){
    try{const a=await parseFile(f);if(a.length){appendItems(all,a);ok.push(f.name);}else failed.push(f.name);}
    catch(err){failed.push(f.name+' — '+(err.message||'Read error'));}
    setImportProgress(Math.min(88,((i+1)/files.length)*88),i+1,files.length,all.length,f.name,tr('تمت معالجة الملف ','Processed file ')+(i+1)+' / '+files.length,tr('تمت المعالجة','Processed'));
-   await new Promise(r=>setTimeout(r,30));
+   await new Promise(r=>setTimeout(r,20));
   }
   if(all.length){
    const names=new Set(ok),replacedCount=records.filter(r=>names.has(r._file)).length;
    const candidate=records.filter(r=>!names.has(r._file));
    appendItems(candidate,all);records=candidate;
-   rebuildIndex();
-   await saveRecords();updateStatsAndFiles();
+   const now=new Date().toISOString();
+   ok.forEach(n=>{const prev=fileMeta.get(n)||{alias:'',hidden:false};fileMeta.set(n,{...prev,updatedAt:now});});
+   rebuildIndex();await saveRecords();updateStatsAndFiles();
    const replaceNote=replacedCount?tr(' (تم تحديث '+replacedCount.toLocaleString('en-US')+' سجل سابق)',' (replaced '+replacedCount.toLocaleString('en-US')+' previous)'):'';
    $('fileStatus').textContent=tr('تم تحميل ','Loaded ')+ok.length+tr(' ملف. الإجمالي: ',' file(s). Total: ')+records.length.toLocaleString('en-US')+replaceNote;
    finishImportProgress(true,tr('اكتمل الرفع والحفظ بنجاح','Upload completed'),all.length,files.length);
+   if(window.innerWidth<=900)setTimeout(()=>setFilesCollapsed(true),1400);
   }else{
    finishImportProgress(false,tr('لم يتم استخراج أي سجلات','No records extracted'),0,files.length);
    $('fileStatus').textContent=failed.join(' | ');
@@ -1105,22 +1240,12 @@ async function handleIncomingFiles(files){
 }
 
 $('excelFiles').addEventListener('change',e=>handleIncomingFiles(Array.from(e.target.files||[])));
+$('toggleFilesCardBtn').addEventListener('click',()=>setFilesCollapsed(!$('filesArea').classList.contains('collapsed')));
 
 const filesArea=$('filesArea');
-['dragenter','dragover'].forEach(ev=>filesArea.addEventListener(ev,e=>{
- if(importing)return;
- e.preventDefault();
- filesArea.classList.add('drag-over');
-}));
-['dragleave','drop'].forEach(ev=>filesArea.addEventListener(ev,e=>{
- e.preventDefault();
- filesArea.classList.remove('drag-over');
-}));
-filesArea.addEventListener('drop',e=>{
- if(importing)return;
- const dropped=Array.from(e.dataTransfer?.files||[]);
- if(dropped.length)handleIncomingFiles(dropped);
-});
+['dragenter','dragover'].forEach(ev=>filesArea.addEventListener(ev,e=>{if(importing)return;e.preventDefault();filesArea.classList.add('drag-over');}));
+['dragleave','drop'].forEach(ev=>filesArea.addEventListener(ev,e=>{e.preventDefault();filesArea.classList.remove('drag-over');}));
+filesArea.addEventListener('drop',e=>{if(importing)return;const dropped=Array.from(e.dataTransfer?.files||[]);if(dropped.length)handleIncomingFiles(dropped);});
 
 function findCoordinate(text){
  const s=String(text||'').replace(/[،;]/g,',');
@@ -1128,6 +1253,49 @@ function findCoordinate(text){
  if(m){const lat=Number(m[1]),lon=Number(m[2]);if(Math.abs(lat)<=90&&Math.abs(lon)<=180)return [lat,lon];}
  return null;
 }
+
+function haversineKm(a,b){
+ const R=6371,dLat=(b[0]-a[0])*Math.PI/180,dLon=(b[1]-a[1])*Math.PI/180;
+ const x=Math.sin(dLat/2)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLon/2)**2;
+ return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
+}
+
+function updateGpsUi(pair){
+ const statusEl=$('gpsStatus'),badgeEl=$('gpsPriority');
+ if(!pair){
+  statusEl.textContent=tr('لا توجد إحداثيات صالحة لحساب المسافة.','No valid coordinates for distance calculation.');
+  badgeEl.classList.add('hidden');return;
+ }
+ if(!userCoords){
+  statusEl.textContent=tr('احسب المسافة بين موقعك الحالي والعداد لترتيب الأولوية الميدانية.','Calculate distance between your GPS location and the meter for field priority.');
+  badgeEl.classList.add('hidden');return;
+ }
+ const km=haversineKm(userCoords,pair);
+ const distText=km<1?Math.round(km*1000)+' '+tr('متر','m'):km.toFixed(2)+' '+tr('كم','km');
+ statusEl.textContent=tr('المسافة التقريبية: ','Approx. distance: ')+distText;
+ badgeEl.classList.remove('hidden','near','mid');
+ if(km<=1){badgeEl.classList.add('near');badgeEl.textContent=tr('أولوية قصوى (قريب)','High priority (nearby)');}
+ else if(km<=5){badgeEl.classList.add('mid');badgeEl.textContent=tr('أولوية متوسطة','Medium priority');}
+ else{badgeEl.textContent=tr('بعيد نسبياً','Far');}
+}
+
+$('gpsBtn').addEventListener('click',()=>{
+ if(!navigator.geolocation){$('gpsStatus').textContent=tr('المتصفح لا يدعم GPS.','Geolocation unsupported.');return;}
+ $('gpsStatus').textContent=tr('جاري تحديد موقعك...','Detecting GPS location...');
+ navigator.geolocation.getCurrentPosition(pos=>{
+  userCoords=[pos.coords.latitude,pos.coords.longitude];
+  if(currentMatches.length>1){
+   currentMatches.sort((a,b)=>{
+    const ca=findCoordinate(a.coordinates),cb=findCoordinate(b.coordinates);
+    return (ca?haversineKm(userCoords,ca):1e9)-(cb?haversineKm(userCoords,cb):1e9);
+   });
+   currentMatchIndex=0;renderMatch();
+  }else{
+   const found=currentMatches[currentMatchIndex];
+   updateGpsUi(found?findCoordinate(found.coordinates):null);
+  }
+ },()=>{$('gpsStatus').textContent=tr('تعذر الحصول على إذن الموقع.','GPS permission denied.');},{enableHighAccuracy:true,timeout:10000});
+});
 
 function saveRecentSearch(q){
  if(!q)return;
@@ -1140,18 +1308,13 @@ function renderRecentSearches(){
  if(!box)return;
  if(!recentSearches.length){box.innerHTML='';return;}
  box.innerHTML=recentSearches.map(q=>`<button class="recent-chip" type="button" data-q="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join('');
- box.querySelectorAll('.recent-chip').forEach(btn=>btn.addEventListener('click',()=>{
-  $('subscription').value=btn.dataset.q;
-  doSearch();
- }));
+ box.querySelectorAll('.recent-chip').forEach(btn=>btn.addEventListener('click',()=>{$('subscription').value=btn.dataset.q;$('stickyInput').value=btn.dataset.q;doSearch();}));
  attachPressEffects();
 }
 
 function renderMatch(){
- const found=currentMatches[currentMatchIndex];
- if(!found)return;
- const hasMeter=Boolean(found.meter);
- const hasCoords=Boolean(found.coordinates);
+ const found=currentMatches[currentMatchIndex];if(!found)return;
+ const hasMeter=Boolean(found.meter),hasCoords=Boolean(found.coordinates);
  $('outSub').textContent=found.subscription||'—';
  $('outMeter').textContent=found.meter||tr('غير متوفر','Not available');
  $('outMeter').classList.toggle('missing',!hasMeter);
@@ -1161,78 +1324,63 @@ function renderMatch(){
  const pair=findCoordinate(found.coordinates),link=$('mapLink');
  if(pair){link.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(pair[0]+','+pair[1]);link.classList.remove('hidden');}
  else{link.href='#';link.classList.add('hidden');}
+ updateGpsUi(pair);
 
  const modeLabel=currentMatchMode==='meter'?tr('مطابقة برقم العداد','Meter match'):tr('مطابقة برقم الاشتراك','Subscription match');
  const total=currentMatches.length;
- $('matchBadge').textContent=total>1
-  ?`${modeLabel} (${currentMatchIndex+1}/${total})`
-  :modeLabel;
- $('prevMatchBtn').classList.toggle('hidden',total<=1);
- $('nextMatchBtn').classList.toggle('hidden',total<=1);
- $('prevMatchBtn').disabled=total<=1;
- $('nextMatchBtn').disabled=total<=1;
-
- $('sourceInfo').textContent=tr('مصدر البيانات: ','Source: ')+(found._file||'—')+' · '+tr('الورقة: ','Sheet: ')+(found._sheet||'—');
+ $('matchBadge').textContent=total>1?`${modeLabel} (${currentMatchIndex+1}/${total})`:modeLabel;
+ $('prevMatchBtn').classList.toggle('hidden',total<=1);$('nextMatchBtn').classList.toggle('hidden',total<=1);
+ $('prevMatchBtn').disabled=total<=1;$('nextMatchBtn').disabled=total<=1;
+ const meta=fileMeta.get(found._file);
+ const displayFile=(meta&&meta.alias)||found._file||'—';
+ $('sourceInfo').textContent=tr('مصدر البيانات: ','Source: ')+displayFile+' · '+tr('الورقة: ','Sheet: ')+(found._sheet||'—');
 }
 
 function doSearch(){
  const q=digits($('subscription').value).trim();
+ $('stickyInput').value=$('subscription').value;
  searches++;updateStatsAndFiles();
  $('resultCard').style.display='none';$('resultCard').classList.remove('show-result');$('emptyCard').style.display='block';
  if(!q){$('searchStatus').textContent=tr('اكتب رقم الاشتراك أو العداد أولاً.','Enter a subscription or meter number first.');$('subscription').focus();return;}
- const subList=subIndex.get(q);
- const meterList=!subList?.length?meterIndex.get(q):null;
- if(subList&&subList.length){currentMatches=subList;currentMatchMode='sub';}
- else if(meterList&&meterList.length){currentMatches=meterList;currentMatchMode='meter';}
- else{
-  currentMatches=[];
-  $('searchStatus').textContent=tr('لم يتم العثور على رقم الاشتراك أو العداد.','Subscription or meter not found.');
-  return;
+ const subList=subIndex.get(q),meterList=!subList?.length?meterIndex.get(q):null;
+ if(subList&&subList.length){currentMatches=[...subList];currentMatchMode='sub';}
+ else if(meterList&&meterList.length){currentMatches=[...meterList];currentMatchMode='meter';}
+ else{currentMatches=[];$('searchStatus').textContent=tr('لم يتم العثور على رقم الاشتراك أو العداد.','Subscription or meter not found.');return;}
+ if(userCoords){
+  currentMatches.sort((a,b)=>{
+   const ca=findCoordinate(a.coordinates),cb=findCoordinate(b.coordinates);
+   return (ca?haversineKm(userCoords,ca):1e9)-(cb?haversineKm(userCoords,cb):1e9);
+  });
  }
- currentMatchIndex=0;
- saveRecentSearch(q);
- renderMatch();
+ currentMatchIndex=0;saveRecentSearch(q);renderMatch();
  $('resultCard').style.display='block';$('emptyCard').style.display='none';
  $('searchStatus').textContent=tr('اكتمل البحث.','Search completed.');
  void $('resultCard').offsetWidth;$('resultCard').classList.add('show-result');
  setTimeout(()=>animateSectionTransition('resultCard',$('searchBtn'),false),70);
 }
 
-$('prevMatchBtn').addEventListener('click',()=>{
- if(currentMatches.length<2)return;
- currentMatchIndex=(currentMatchIndex-1+currentMatches.length)%currentMatches.length;
- renderMatch();
-});
-$('nextMatchBtn').addEventListener('click',()=>{
- if(currentMatches.length<2)return;
- currentMatchIndex=(currentMatchIndex+1)%currentMatches.length;
- renderMatch();
-});
+$('prevMatchBtn').addEventListener('click',()=>{if(currentMatches.length<2)return;currentMatchIndex=(currentMatchIndex-1+currentMatches.length)%currentMatches.length;renderMatch();});
+$('nextMatchBtn').addEventListener('click',()=>{if(currentMatches.length<2)return;currentMatchIndex=(currentMatchIndex+1)%currentMatches.length;renderMatch();});
 
 document.querySelectorAll('.copy-mini').forEach(btn=>btn.addEventListener('click',async()=>{
- const target=$(btn.dataset.copy);
- const val=target?target.textContent.trim():'';
+ const target=$(btn.dataset.copy),val=target?target.textContent.trim():'';
  if(!val||val==='—')return;
  try{
   await navigator.clipboard.writeText(val);
-  const txt=btn.querySelector('.copy-txt');
-  const ico=btn.querySelector('.copy-ico');
-  const orig=txt?txt.textContent:btn.textContent;
-  if(txt)txt.textContent=tr('تم النسخ','Copied');
-  if(ico)ico.innerHTML=makeGlassIcon('check','sm glow');
-  btn.classList.add('copied');
-  setTimeout(()=>{
-   if(txt)txt.textContent=orig;
-   if(ico)ico.innerHTML=makeGlassIcon('copy','sm');
-   btn.classList.remove('copied');
-  },1200);
+  const txt=btn.querySelector('.copy-txt'),ico=btn.querySelector('.copy-ico'),orig=txt?txt.textContent:btn.textContent;
+  if(txt)txt.textContent=tr('تم النسخ','Copied');if(ico)ico.innerHTML=makeGlassIcon('check','sm glow');btn.classList.add('copied');
+  setTimeout(()=>{if(txt)txt.textContent=orig;if(ico)ico.innerHTML=makeGlassIcon('copy','sm');btn.classList.remove('copied');},1200);
  }catch(_){}
 }));
 
 $('searchBtn').addEventListener('click',doSearch);
 $('subscription').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
+$('stickyInput').addEventListener('input',()=>{$('subscription').value=$('stickyInput').value;});
+$('stickyInput').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
+$('stickySearchBtn').addEventListener('click',()=>{$('subscription').value=$('stickyInput').value;doSearch();});
+$('stickyClearBtn').addEventListener('click',()=>{$('stickyInput').value='';$('clearBtn').click();});
 $('clearBtn').addEventListener('click',()=>{
- $('subscription').value='';$('resultCard').style.display='none';$('resultCard').classList.remove('show-result');
+ $('subscription').value='';$('stickyInput').value='';$('resultCard').style.display='none';$('resultCard').classList.remove('show-result');
  $('emptyCard').style.display='block';$('searchStatus').textContent=tr('تم مسح البحث.','Search cleared.');$('subscription').focus();
 });
 
@@ -1241,12 +1389,11 @@ $('forgetBtn').addEventListener('click',async()=>{
  if(!confirm(tr('هل تريد حذف جميع البيانات المحفوظة من هذا الجهاز؟','Delete all saved data?')))return;
  clearProgressTimer();setTopProgress(0,false);
  const db=await openDB();
- await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).clear();tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
+ await new Promise((resolve,reject)=>{const tx=db.transaction([STORE,META_STORE],'readwrite');tx.objectStore(STORE).clear();tx.objectStore(META_STORE).clear();tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
  db.close();
- records=[];subIndex.clear();meterIndex.clear();updateStatsAndFiles();
+ records=[];fileMeta.clear();subIndex.clear();meterIndex.clear();updateStatsAndFiles();
  $('fileStatus').textContent=tr('تم حذف البيانات المحفوظة.','Saved data deleted.');
- $('resultCard').style.display='none';$('emptyCard').style.display='block';
- $('importProgress').classList.remove('show','leaving');
+ $('resultCard').style.display='none';$('emptyCard').style.display='block';$('importProgress').classList.remove('show','leaving');
 });
 
 function tr(ar,en){return language==='ar'?ar:en;}
@@ -1254,26 +1401,24 @@ function applyLanguage(){
  document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';
  document.querySelectorAll('[data-ar]').forEach(el=>{const v=el.getAttribute('data-'+language);if(v!==null)el.textContent=v;});
  $('subscription').placeholder=tr('أدخل رقم الاشتراك أو العداد','Enter subscription or meter number');
+ $('stickyInput').placeholder=tr('بحث سريع برقم الاشتراك أو العداد...','Quick search subscription or meter...');
  $('localPill').textContent=tr('● بحث محلي','● Local search');
  $('languageQuick').innerHTML=makeGlassIcon('globe','sm');
- $('lightMode').classList.toggle('selected',theme==='light');
- $('darkMode').classList.toggle('selected',theme==='dark');
- $('systemMode').classList.toggle('selected',theme==='system');
- $('arabicMode').classList.toggle('selected',language==='ar');
- $('englishMode').classList.toggle('selected',language==='en');
- updateStatsAndFiles();
- renderRecentSearches();
- attachPressEffects();
+ $('lightMode').classList.toggle('selected',theme==='light');$('darkMode').classList.toggle('selected',theme==='dark');$('systemMode').classList.toggle('selected',theme==='system');
+ $('arabicMode').classList.toggle('selected',language==='ar');$('englishMode').classList.toggle('selected',language==='en');
+ setFilesCollapsed($('filesArea').classList.contains('collapsed'));
+ updateStatsAndFiles();renderRecentSearches();attachPressEffects();
  requestAnimationFrame(()=>syncNavIndicator(activeNavIndex));
 }
 function applyTheme(){
  let actual=theme;
- if(theme==='system')actual=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+ if(theme==='system')actual=systemMedia.matches?'dark':'light';
  document.documentElement.dataset.theme=actual;
  $('themeQuick').innerHTML=makeGlassIcon(actual==='dark'?'sun':'moon','sm');
  document.querySelector('meta[name="theme-color"]').content=actual==='dark'?'#0D2432':'#D3EBF9';
  localStorage.setItem('meterTheme',theme);
 }
+systemMedia.addEventListener('change',()=>{if(theme==='system')applyTheme();});
 
 function setActiveNav(idx){
  activeNavIndex=idx;
@@ -1282,114 +1427,49 @@ function setActiveNav(idx){
  syncNavIndicator(idx);
 }
 
-function lockScroll(){
- if(document.body.classList.contains('modal-locked'))return;
- savedScrollY=window.scrollY;
- document.body.classList.add('modal-locked');
- document.body.style.top=`-${savedScrollY}px`;
- document.body.style.position='fixed';
- document.body.style.width='100%';
-}
-function unlockScroll(){
- if(!document.body.classList.contains('modal-locked'))return;
- document.body.classList.remove('modal-locked');
- document.body.style.position='';
- document.body.style.top='';
- document.body.style.width='';
- window.scrollTo(0,savedScrollY);
-}
+function lockScroll(){if(document.body.classList.contains('modal-locked'))return;savedScrollY=window.scrollY;document.body.classList.add('modal-locked');document.body.style.top=`-${savedScrollY}px`;document.body.style.position='fixed';document.body.style.width='100%';}
+function unlockScroll(){if(!document.body.classList.contains('modal-locked'))return;document.body.classList.remove('modal-locked');document.body.style.position='';document.body.style.top='';document.body.style.width='';window.scrollTo(0,savedScrollY);}
 
-function openSettings(){
- clearTimeout(guideSwitchTimer);
- $('guideModal').classList.remove('open');
- lockScroll();
- const m=$('settingsModal');
- m.classList.add('open');
- requestAnimationFrame(()=>setTimeout(()=>$('closeSettings').focus({preventScroll:true}),120));
-}
-function closeSettings(){
- $('settingsModal').classList.remove('open');
- unlockScroll();
- $('settingsBtn').focus({preventScroll:true});
-}
-function openGuide(){
- clearTimeout(guideSwitchTimer);
- const wasSettingsOpen=$('settingsModal').classList.contains('open');
- $('settingsModal').classList.remove('open');
- lockScroll();
- const show=()=>{
-  const m=$('guideModal');
-  m.classList.add('open');
-  requestAnimationFrame(()=>setTimeout(()=>$('closeGuide').focus({preventScroll:true}),120));
- };
- if(wasSettingsOpen){guideSwitchTimer=setTimeout(show,170);}
- else{show();}
-}
-function closeGuide(){
- clearTimeout(guideSwitchTimer);
- $('guideModal').classList.remove('open');
- unlockScroll();
- localStorage.setItem(GUIDE_KEY,'1');
-}
+function openSettings(){clearTimeout(guideSwitchTimer);$('guideModal').classList.remove('open');lockScroll();const m=$('settingsModal');m.classList.add('open');requestAnimationFrame(()=>setTimeout(()=>$('closeSettings').focus({preventScroll:true}),120));}
+function closeSettings(){$('settingsModal').classList.remove('open');unlockScroll();$('settingsBtn').focus({preventScroll:true});}
+function openGuide(){clearTimeout(guideSwitchTimer);const was=$('settingsModal').classList.contains('open');$('settingsModal').classList.remove('open');lockScroll();const show=()=>{const m=$('guideModal');m.classList.add('open');requestAnimationFrame(()=>setTimeout(()=>$('closeGuide').focus({preventScroll:true}),120));};if(was)guideSwitchTimer=setTimeout(show,170);else show();}
+function closeGuide(){clearTimeout(guideSwitchTimer);$('guideModal').classList.remove('open');unlockScroll();localStorage.setItem(GUIDE_KEY,'1');}
 
 $('settingsBtn').innerHTML=makeGlassIcon('settings','sm');
-$('closeSettings').addEventListener('click',closeSettings);
-$('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))closeSettings();});
-$('openGuideBtn').addEventListener('click',openGuide);
-$('closeGuide').addEventListener('click',closeGuide);
-$('gotItGuideBtn').addEventListener('click',closeGuide);
-$('guideModal').addEventListener('click',e=>{if(e.target===$('guideModal'))closeGuide();});
+$('closeSettings').addEventListener('click',closeSettings);$('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))closeSettings();});
+$('openGuideBtn').addEventListener('click',openGuide);$('closeGuide').addEventListener('click',closeGuide);$('gotItGuideBtn').addEventListener('click',closeGuide);$('guideModal').addEventListener('click',e=>{if(e.target===$('guideModal'))closeGuide();});
 
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){
-  if($('guideModal').classList.contains('open'))closeGuide();
-  else if($('settingsModal').classList.contains('open'))closeSettings();
- }
-});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('guideModal').classList.contains('open'))closeGuide();else if($('settingsModal').classList.contains('open'))closeSettings();}});
 
 $('settingsBtn').addEventListener('click',openSettings);
-$('themeQuick').addEventListener('click',e=>{
- triggerRouteVeil(e.currentTarget);
- let actual=theme==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):theme;
- theme=actual==='dark'?'light':'dark';applyTheme();
-});
-$('languageQuick').addEventListener('click',e=>{
- triggerRouteVeil(e.currentTarget);
- language=language==='ar'?'en':'ar';localStorage.setItem('meterLanguage',language);applyLanguage();
-});
-$('lightMode').addEventListener('click',()=>{theme='light';applyTheme();});
-$('darkMode').addEventListener('click',()=>{theme='dark';applyTheme();});
-$('systemMode').addEventListener('click',()=>{theme='system';applyTheme();});
-$('arabicMode').addEventListener('click',()=>{language='ar';localStorage.setItem('meterLanguage',language);applyLanguage();});
-$('englishMode').addEventListener('click',()=>{language='en';localStorage.setItem('meterLanguage',language);applyLanguage();});
+$('themeQuick').addEventListener('click',e=>{triggerRouteVeil(e.currentTarget);let actual=theme==='system'?(systemMedia.matches?'dark':'light'):theme;theme=actual==='dark'?'light':'dark';applyTheme();});
+$('languageQuick').addEventListener('click',e=>{triggerRouteVeil(e.currentTarget);language=language==='ar'?'en':'ar';localStorage.setItem('meterLanguage',language);applyLanguage();});
+$('lightMode').addEventListener('click',()=>{theme='light';applyTheme();});$('darkMode').addEventListener('click',()=>{theme='dark';applyTheme();});$('systemMode').addEventListener('click',()=>{theme='system';applyTheme();});
+$('arabicMode').addEventListener('click',()=>{language='ar';localStorage.setItem('meterLanguage',language);applyLanguage();});$('englishMode').addEventListener('click',()=>{language='en';localStorage.setItem('meterLanguage',language);applyLanguage();});
 
 ['filesStat','recordsStat','searchesStat'].forEach(id=>{
  const el=$(id);if(!el)return;
- el.addEventListener('click',()=>{
-  if(id==='searchesStat'){setActiveNav(1);animateSectionTransition('searchArea',el,true);}
-  else{setActiveNav(2);animateSectionTransition('filesArea',el,false);}
- });
+ el.addEventListener('click',()=>{if(id==='searchesStat'){setActiveNav(1);animateSectionTransition('searchArea',el,true);}else{setFilesCollapsed(false);setActiveNav(2);animateSectionTransition('filesArea',el,false);}});
 });
 
 function handleNavTarget(target,idx,originEl){
  setActiveNav(idx);
  if(target==='settings'){openSettings();return;}
  if(target==='searchArea')animateSectionTransition('searchArea',originEl,true);
- else if(target==='filesArea')animateSectionTransition('filesArea',originEl,false);
+ else if(target==='filesArea'){setFilesCollapsed(false);animateSectionTransition('filesArea',originEl,false);}
  else animateSectionTransition('home',originEl,false);
 }
 document.querySelectorAll('.nav,.jump-btn').forEach(b=>b.addEventListener('click',e=>handleNavTarget(b.dataset.target,Number(b.dataset.index||0),e.currentTarget)));
 
 window.addEventListener('resize',()=>syncNavIndicator(activeNavIndex),{passive:true});
-if(typeof ResizeObserver!=='undefined'&&document.querySelector('.bottom')){
- new ResizeObserver(()=>syncNavIndicator(activeNavIndex)).observe(document.querySelector('.bottom'));
-}
+if(typeof ResizeObserver!=='undefined'&&document.querySelector('.bottom')){new ResizeObserver(()=>syncNavIndicator(activeNavIndex)).observe(document.querySelector('.bottom'));}
 window.addEventListener('scroll',()=>{
  if(document.body.classList.contains('modal-locked')||performance.now()<scrollLockUntil||scrollRaf||$('settingsModal').classList.contains('open')||$('guideModal').classList.contains('open'))return;
  scrollRaf=requestAnimationFrame(()=>{
   const y=window.scrollY;
-  const filesTop=$('filesArea').getBoundingClientRect().top;
-  const searchTop=$('searchArea').getBoundingClientRect().top;
+  const searchRect=$('searchArea').getBoundingClientRect();
+  $('stickySearch').classList.toggle('visible',y>220&&searchRect.bottom<70);
+  const filesTop=$('filesArea').getBoundingClientRect().top,searchTop=$('searchArea').getBoundingClientRect().top;
   let nextIdx=0;
   if(y<180)nextIdx=0;
   else if(window.innerWidth<=900&&filesTop<window.innerHeight*0.42)nextIdx=2;
@@ -1406,9 +1486,7 @@ loadRecords();
 if(!localStorage.getItem(GUIDE_KEY))setTimeout(()=>openGuide(),450);
 </script>
 <script>
-if('serviceWorker' in navigator){
- window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});
-}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}
 </script>
 </body>
 </html>
