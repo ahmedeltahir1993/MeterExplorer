@@ -1,10 +1,9 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#edf2f9">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d8c3f2">
 <meta name="description" content="Meter Explorer - Smart subscription records explorer">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
@@ -16,748 +15,454 @@
 <style>
 :root{
  color-scheme:light;
- --bg:#edf2f9;
- --surface:#f5f8fd;
- --surface2:#e8eff9;
- --ink:#20334d;
- --muted:#77879d;
- --blue:#2878e8;
- --blue2:#155fc4;
- --line:#d9e2ee;
- --soft:#e3ebf5;
- --good:#15966b;
- --danger:#d34d5c;
- --shadow:8px 8px 20px #cbd4e0,-8px -8px 20px #fff;
- --inset:inset 4px 4px 9px #cbd4e0,inset -4px -4px 9px #fff;
- --gradient:linear-gradient(120deg,#2878e8,#7b55dc,#18b9bd,#2878e8);
- --glass:rgba(255,255,255,.78);
- --glow:rgba(40,120,232,.13);
+ --bg-1:#c7d8ff;
+ --bg-2:#e5c9f5;
+ --bg-3:#ffd2be;
+ --bg-4:#b8d4ff;
+ --panel:rgba(255,255,255,.56);
+ --panel-strong:rgba(255,255,255,.84);
+ --panel-soft:rgba(255,255,255,.38);
+ --ink:#1d1836;
+ --muted:#584d78;
+ --border:rgba(255,255,255,.82);
+ --border-soft:rgba(123,108,246,.28);
+ --shadow:0 20px 46px rgba(74,56,136,.15),inset 0 1.5px 0 rgba(255,255,255,.92);
+ --inset:inset 0 2px 8px rgba(74,56,136,.09),inset 0 1px 0 rgba(255,255,255,.78);
+ --grad-files:linear-gradient(135deg,#5299ff 0%,#7b6cf6 54%,#9e6bf5 100%);
+ --grad-records:linear-gradient(135deg,#43a9ff 0%,#6389ff 55%,#8a72f8 100%);
+ --grad-searches:linear-gradient(135deg,#e26eb8 0%,#f28f97 52%,#f7b68a 100%);
+ --grad-cta:linear-gradient(135deg,#5594ff 0%,#8366f7 48%,#e06eb8 100%);
+ --grad-nav-pill:linear-gradient(135deg,rgba(85,148,255,.94) 0%,rgba(131,102,247,.94) 52%,rgba(224,110,184,.94) 100%);
+ --good:#15803d;
+ --danger:#dc2626;
+ --nav-glass:rgba(248,243,255,.86);
+ --ease:cubic-bezier(.22,1,.36,1);
 }
 [data-theme="dark"]{
  color-scheme:dark;
- --bg:#101827;
- --surface:#1b2638;
- --surface2:#202e43;
- --ink:#e6edf7;
- --muted:#9aa9bc;
- --blue:#65a5ff;
- --blue2:#347fe9;
- --line:#2b3a4f;
- --soft:#202c3e;
- --good:#43c99a;
- --danger:#ff7885;
- --shadow:8px 8px 20px #0c121d,-8px -8px 20px #253348;
- --inset:inset 4px 4px 9px #111925,inset -4px -4px 9px #253348;
- --gradient:linear-gradient(120deg,#397de5,#9660df,#12aeb5,#397de5);
- --glass:rgba(27,38,56,.84);
- --glow:rgba(101,165,255,.12);
+ --bg-1:#12132e;
+ --bg-2:#281947;
+ --bg-3:#3d1d46;
+ --bg-4:#18264d;
+ --panel:rgba(30,22,58,.68);
+ --panel-strong:rgba(46,34,82,.86);
+ --panel-soft:rgba(21,15,42,.58);
+ --ink:#f5f1ff;
+ --muted:#c8bae8;
+ --border:rgba(255,255,255,.21);
+ --border-soft:rgba(182,154,255,.32);
+ --shadow:0 22px 50px rgba(7,4,18,.55),inset 0 1.5px 0 rgba(255,255,255,.2);
+ --inset:inset 0 2px 8px rgba(7,4,18,.54),inset 0 1px 0 rgba(255,255,255,.1);
+ --grad-files:linear-gradient(135deg,#3e7cf0 0%,#6756e6 55%,#8857df 100%);
+ --grad-records:linear-gradient(135deg,#2e8ce6 0%,#5272eb 55%,#7561e3 100%);
+ --grad-searches:linear-gradient(135deg,#c95ea6 0%,#db7c86 52%,#e49d78 100%);
+ --grad-cta:linear-gradient(135deg,#4782f2 0%,#7b59e8 50%,#cf5ca8 100%);
+ --grad-nav-pill:linear-gradient(135deg,rgba(71,130,242,.95) 0%,rgba(123,89,232,.95) 52%,rgba(207,92,168,.95) 100%);
+ --good:#4ade80;
+ --danger:#fb7185;
+ --nav-glass:rgba(23,16,45,.88);
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:22px}
+html{scroll-behavior:smooth;scroll-padding-top:28px}
 body{
+ position:relative;
  margin:0;
- min-height:100vh;
- padding-bottom:110px;
- background:var(--bg);
+ min-height:100dvh;
+ padding-bottom:44px;
  color:var(--ink);
  font-family:Inter,Tahoma,Arial,sans-serif;
- transition:background .35s,color .35s;
- overflow-x:hidden;
+ background:linear-gradient(140deg,var(--bg-1) 0%,var(--bg-2) 44%,var(--bg-3) 78%,var(--bg-4) 100%);
+ overflow-x:clip;
 }
+body::before,body::after{
+ content:"";
+ position:fixed;
+ inset:-28%;
+ pointer-events:none;
+ z-index:-1;
+ will-change:transform;
+}
+body::before{
+ background:
+  radial-gradient(circle at 18% 22%,rgba(85,148,255,.46),transparent 42%),
+  radial-gradient(circle at 82% 28%,rgba(247,182,138,.48),transparent 44%),
+  radial-gradient(circle at 52% 86%,rgba(224,110,184,.36),transparent 46%);
+ animation:meshDriftA 18s ease-in-out infinite alternate;
+}
+body::after{
+ background:
+  radial-gradient(circle at 72% 76%,rgba(131,102,247,.34),transparent 44%),
+  radial-gradient(circle at 26% 74%,rgba(67,169,255,.30),transparent 42%);
+ animation:meshDriftB 24s ease-in-out infinite alternate;
+}
+[data-theme="dark"] body::before{
+ background:
+  radial-gradient(circle at 18% 22%,rgba(71,130,242,.34),transparent 44%),
+  radial-gradient(circle at 82% 28%,rgba(228,157,120,.24),transparent 44%),
+  radial-gradient(circle at 52% 86%,rgba(207,92,168,.28),transparent 46%);
+}
+[data-theme="dark"] body::after{
+ background:
+  radial-gradient(circle at 72% 76%,rgba(123,89,232,.30),transparent 45%),
+  radial-gradient(circle at 26% 74%,rgba(46,140,230,.22),transparent 44%);
+}
+
+@keyframes meshDriftA{
+ 0%{transform:translate3d(-3%,-2%,0) scale(1)}
+ 50%{transform:translate3d(4%,3%,0) scale(1.06)}
+ 100%{transform:translate3d(-2%,4%,0) scale(1.02)}
+}
+@keyframes meshDriftB{
+ 0%{transform:translate3d(3%,2%,0) scale(1.04)}
+ 50%{transform:translate3d(-4%,-3%,0) scale(1)}
+ 100%{transform:translate3d(2%,-4%,0) scale(1.07)}
+}
+
 button,input{font:inherit}
 button{-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible,input:focus-visible{
- outline:3px solid color-mix(in srgb,var(--blue),transparent 40%);
+ outline:2px solid #7b6cf6;
  outline-offset:3px;
 }
-button:disabled{opacity:.55;cursor:not-allowed}
+button:disabled{opacity:.5;cursor:not-allowed}
 
-/* الخلفية المتحركة */
-.ambient-bg{
- position:fixed;
- inset:-25%;
- z-index:-3;
- pointer-events:none;
- overflow:hidden;
- background:
- radial-gradient(ellipse at 15% 20%,rgba(40,120,232,.13),transparent 35%),
- radial-gradient(ellipse at 85% 30%,rgba(123,85,220,.12),transparent 35%),
- radial-gradient(ellipse at 55% 85%,rgba(24,185,189,.12),transparent 38%);
- animation:ambientMove 20s ease-in-out infinite alternate;
-}
-.ambient-bg:before,.ambient-bg:after{
- content:"";
- position:absolute;
- width:42vw;
- height:42vw;
- min-width:250px;
- min-height:250px;
- border-radius:50%;
- filter:blur(65px);
- opacity:.19;
-}
-.ambient-bg:before{
- top:10%;
- right:10%;
- background:linear-gradient(135deg,#2589ff,#9a5ce8);
- animation:floatGlow 18s ease-in-out infinite alternate;
-}
-.ambient-bg:after{
- bottom:5%;
- left:8%;
- background:linear-gradient(135deg,#13c9b4,#397de5);
- animation:floatGlow 20s ease-in-out infinite alternate-reverse;
-}
-body:before,body:after{
- content:"";
- position:fixed;
- z-index:-2;
- pointer-events:none;
- width:320px;
- height:320px;
- border-radius:50%;
- filter:blur(90px);
- opacity:.10;
-}
-body:before{top:20%;left:-220px;background:#2878e8}
-body:after{bottom:10%;right:-220px;background:#8955dc}
-
-@keyframes ambientMove{
- 0%{transform:translate3d(-2%,0,0) scale(1)}
- 50%{transform:translate3d(2%,2%,0) scale(1.08)}
- 100%{transform:translate3d(0,-2%,0) scale(1.03)}
-}
-@keyframes floatGlow{
- 0%{transform:translate(0,0) scale(.9)}
- 50%{transform:translate(55px,45px) scale(1.13)}
- 100%{transform:translate(-35px,75px) scale(1)}
-}
-@keyframes gradientMove{
- 0%{background-position:0% 50%}
- 50%{background-position:100% 50%}
- 100%{background-position:0% 50%}
-}
-@keyframes iconFloat{
- 0%,100%{transform:translateY(0) rotate(0)}
- 50%{transform:translateY(-3px) rotate(-3deg)}
-}
-@keyframes modalIn{
- from{opacity:0;transform:translateY(15px) scale(.97)}
- to{opacity:1;transform:none}
-}
-@keyframes progressAppear{
- from{opacity:0;transform:translateY(9px)}
- to{opacity:1;transform:none}
-}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.975)}to{opacity:1;transform:none}}
+@keyframes resultIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes shine{
- from{transform:translateX(-100%)}
- to{transform:translateX(100%)}
+@keyframes sectionFocus{
+ 0%{box-shadow:var(--shadow),0 0 0 0 rgba(123,108,246,.38)}
+ 55%{box-shadow:var(--shadow),0 0 0 7px rgba(123,108,246,.14)}
+ 100%{box-shadow:var(--shadow),0 0 0 0 rgba(123,108,246,0)}
 }
-@keyframes progressGradient{
- from{background-position:0 0}
- to{background-position:200% 0}
+@keyframes rippleExpand{
+ 0%{transform:translate(-50%,-50%) scale(.15);opacity:.62}
+ 100%{transform:translate(-50%,-50%) scale(2.85);opacity:0}
 }
-@keyframes countPop{
- 0%{transform:scale(.94);opacity:.65}
- 100%{transform:scale(1);opacity:1}
-}
-@keyframes resultIn{
- 0%{opacity:0;transform:translateY(22px) scale(.98)}
- 70%{opacity:1;transform:translateY(-3px) scale(1.005)}
- 100%{opacity:1;transform:translateY(0) scale(1)}
-}
-@keyframes buttonPulse{
- 0%,100%{box-shadow:0 7px 20px rgba(40,120,232,.16)}
- 50%{box-shadow:0 9px 27px rgba(123,85,220,.27)}
-}
-@keyframes iconPop{
- 0%{transform:scale(.75) rotate(-12deg);opacity:.5}
- 70%{transform:scale(1.12) rotate(4deg)}
- 100%{transform:scale(1);opacity:1}
-}
-@keyframes shimmer{
- 0%{background-position:150% 0}
- 100%{background-position:-150% 0}
+@keyframes pressFlash{
+ 0%{opacity:.42;transform:scale(.95)}
+ 100%{opacity:0;transform:scale(1.06)}
 }
 
-.wrap{
- max-width:1100px;
- margin:auto;
- padding:25px 18px 35px;
+.wrap{width:min(100%,1220px);margin:auto;padding:24px 20px 36px}
+
+.press-target{position:relative;overflow:hidden;isolation:isolate}
+.press-ripple{
+ position:absolute;left:var(--rx,50%);top:var(--ry,50%);width:var(--rs,120px);height:var(--rs,120px);
+ border-radius:999px;
+ background:radial-gradient(circle,rgba(255,255,255,.68) 0%,rgba(255,255,255,.18) 55%,transparent 72%);
+ pointer-events:none;z-index:2;animation:rippleExpand .58s var(--ease) forwards;
+}
+.press-target::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;
+ background:linear-gradient(120deg,rgba(255,255,255,.32),transparent 65%);
+ opacity:0;pointer-events:none;z-index:1;
+}
+.press-target.is-pressed{transform:scale(.965);transition:transform .11s var(--ease)}
+.press-target.is-pressed::after{animation:pressFlash .36s var(--ease)}
+
+.g-ico{
+ display:inline-grid;place-items:center;width:42px;height:42px;border-radius:14px;flex:none;
+ color:#fff;background:var(--grad-files);
+ border:1px solid rgba(255,255,255,.55);
+ box-shadow:0 8px 18px rgba(76,66,184,.22),inset 0 1.5px 0 rgba(255,255,255,.55);
+}
+.g-ico svg{width:21px;height:21px;display:block;flex-shrink:0}
+.g-ico.sky{background:var(--grad-records);box-shadow:0 8px 18px rgba(64,122,214,.22),inset 0 1.5px 0 rgba(255,255,255,.55)}
+.g-ico.peach{background:var(--grad-searches);box-shadow:0 8px 18px rgba(214,124,126,.22),inset 0 1.5px 0 rgba(255,255,255,.55)}
+.g-ico.violet{background:var(--grad-cta);box-shadow:0 8px 18px rgba(114,82,208,.22),inset 0 1.5px 0 rgba(255,255,255,.55)}
+.g-ico.glass{
+ background:var(--panel-strong);color:var(--ink);border-color:var(--border);
+ box-shadow:0 6px 14px rgba(68,46,124,.1),inset 0 1px 0 rgba(255,255,255,.75);
+}
+.g-ico.danger{
+ background:linear-gradient(135deg,#e11d48 0%,#db2777 100%);
+ box-shadow:0 7px 15px rgba(225,29,72,.24),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.g-ico.sm{width:34px;height:34px;border-radius:11px}
+.g-ico.sm svg{width:17px;height:17px}
+.g-ico.lg{width:56px;height:56px;border-radius:18px}
+.g-ico.lg svg{width:34px;height:34px}
+
+.brand-mark{
+ position:relative;width:68px;height:68px;border-radius:22px;flex:none;
+ display:grid;place-items:center;background:var(--panel-strong);
+ border:1.5px solid rgba(255,255,255,.92);
+ box-shadow:0 0 0 5px rgba(131,102,247,.16),0 16px 34px rgba(96,86,214,.32),inset 0 2px 0 rgba(255,255,255,.95);
+}
+.brand-mark svg{width:50px;height:50px;display:block;filter:drop-shadow(0 6px 12px rgba(123,108,246,.28))}
+[data-theme="dark"] .brand-mark{
+ background:rgba(48,34,88,.92);border-color:rgba(255,255,255,.32);
+ box-shadow:0 0 0 5px rgba(131,102,247,.22),0 18px 36px rgba(6,3,18,.68),inset 0 2px 0 rgba(255,255,255,.28);
 }
 
-/* الرأس */
+/* الشريط العلوي */
 .top{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:14px;
- margin:5px 2px 26px;
+ display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+ margin:0 0 18px;padding:15px 20px;border-radius:24px;
+ background:var(--panel);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+ border:1px solid var(--border);box-shadow:var(--shadow);
 }
-.brand{display:flex;align-items:center;gap:14px;min-width:0}
-.logo{
- width:57px;
- height:57px;
- display:grid;
- place-items:center;
- flex:none;
- border-radius:19px;
- color:white;
- background:var(--gradient);
- background-size:250% 250%;
- box-shadow:0 9px 22px rgba(40,120,232,.25),inset 0 1px 1px #ffffff70;
- animation:gradientMove 8s ease infinite;
- transition:transform .3s;
+.brand{display:flex;align-items:center;gap:15px;min-width:0;flex:1}
+.brand h1{font-size:clamp(18px,2.2vw,23px);margin:0 0 3px;font-weight:800;letter-spacing:-.2px}
+.brand p{margin:0;color:var(--muted);font-size:12.5px}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.desktop-jump{display:inline-flex;gap:6px;align-items:center;margin-inline-end:4px}
+.jump-btn{
+ border:1px solid var(--border);background:var(--panel-soft);color:var(--ink);
+ border-radius:13px;padding:8px 13px;font-size:12px;font-weight:700;cursor:pointer;
+ transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease);
 }
-.logo:hover{transform:rotate(-7deg) scale(1.06)}
-.logo svg{width:29px;height:29px;filter:drop-shadow(0 2px 3px #0003)}
-.brand h1{font-size:22px;margin:0 0 5px;letter-spacing:-.4px}
-.brand p{margin:0;color:var(--muted);font-size:12px}
-.top-actions{display:flex;gap:10px;align-items:center}
-.icon-btn,.pill{
- border:1px solid var(--line);
- border-radius:16px;
- background:var(--surface);
- box-shadow:var(--shadow);
- color:var(--ink);
- padding:11px 13px;
- cursor:pointer;
- display:inline-flex;
- align-items:center;
- justify-content:center;
- gap:8px;
- transition:transform .25s,background .25s,color .25s,box-shadow .25s;
-}
-.icon-btn:hover{
- transform:translateY(-3px);
- color:var(--blue);
- box-shadow:0 10px 20px color-mix(in srgb,var(--blue),transparent 85%);
-}
-.icon-btn:active{transform:scale(.9)}
-.icon-btn svg{width:20px;height:20px;transition:transform .4s}
-#themeQuick:hover svg{transform:rotate(35deg) scale(1.12)}
-#languageQuick:hover svg{transform:rotate(-12deg) scale(1.12)}
-#settingsBtn:hover svg{transform:rotate(55deg)}
-.pill{font-size:12px;color:var(--good);cursor:default}
+.jump-btn:hover,.jump-btn.active{background:var(--grad-cta);color:#fff;border-color:transparent}
 
-/* البطاقات */
-.card{
- position:relative;
- overflow:hidden;
- background:var(--surface);
- border:1px solid color-mix(in srgb,var(--line),transparent 25%);
- border-radius:25px;
- padding:22px;
- margin:17px 0;
- box-shadow:var(--shadow);
- transition:background .3s,border .3s,transform .3s,box-shadow .3s;
+.pill{
+ padding:8px 13px;border-radius:999px;font-size:11.5px;font-weight:700;
+ color:var(--ink);background:var(--panel-strong);border:1px solid var(--border);
 }
-.card:before{
- content:"";
- position:absolute;
- top:0;
- left:12%;
- right:12%;
- height:2px;
- background:var(--gradient);
- background-size:250% 250%;
- animation:gradientMove 8s ease infinite;
- opacity:.75;
+.icon-btn{
+ padding:3px;border-radius:14px;border:1px solid var(--border);
+ background:var(--panel-soft);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+ transition:background .22s var(--ease),border-color .22s var(--ease),transform .18s var(--ease);
 }
-.card-head{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:12px;
- margin-bottom:17px;
-}
-.card h2{
- font-size:16px;
- margin:0;
- display:flex;
- align-items:center;
- gap:10px;
-}
-.card h2 svg{width:21px;height:21px;color:var(--blue)}
-.subtle{font-size:12px;color:var(--muted)}
-
-/* البحث */
-.searchbox{
- display:flex;
- gap:10px;
- align-items:center;
- background:var(--surface);
- box-shadow:var(--inset);
- border-radius:18px;
- padding:5px 14px;
- border:1px solid transparent;
- transition:border .2s,box-shadow .2s,transform .2s;
-}
-.searchbox:focus-within{
- border-color:var(--blue);
- box-shadow:0 0 0 3px color-mix(in srgb,var(--blue),transparent 85%);
- transform:translateY(-1px);
-}
-.searchbox svg{width:20px;height:20px;color:var(--muted);flex:none}
-.searchbox input{
- border:0;
- outline:0;
- background:transparent;
- min-width:0;
- flex:1;
- padding:14px 2px;
- font-size:16px;
- color:var(--ink);
-}
-.searchbox input::placeholder{color:var(--muted);opacity:.8}
-.btn{
- border:0;
- border-radius:16px;
- background:linear-gradient(115deg,#2878e8,#7255d9,#13aeb9);
- background-size:220% 220%;
- box-shadow:5px 5px 12px color-mix(in srgb,var(--ink),transparent 88%),-4px -4px 10px color-mix(in srgb,#fff,transparent 12%);
- color:white;
- padding:13px 18px;
- font-size:13px;
- font-weight:700;
- cursor:pointer;
- display:inline-flex;
- align-items:center;
- justify-content:center;
- gap:9px;
- transition:transform .2s,filter .2s,box-shadow .2s;
- animation:gradientMove 9s ease infinite;
-}
-.btn:hover{
- filter:brightness(1.1);
- transform:translateY(-3px);
- box-shadow:0 10px 20px rgba(40,120,232,.22);
-}
-.btn:active{transform:scale(.96)}
-.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
-.btn svg{width:19px;height:19px;flex:none;transition:transform .25s}
-.btn:hover svg{transform:scale(1.12)}
-.btn.secondary{
- background:var(--surface);
- color:var(--blue);
- box-shadow:var(--shadow);
- animation:none;
- border:1px solid var(--line);
-}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.status{
- font-size:12px;
- color:var(--muted);
- margin-top:12px;
- line-height:1.8;
- overflow-wrap:anywhere;
-}
+.icon-btn:hover{background:var(--panel-strong);border-color:var(--border-soft)}
 
 /* الإحصائيات */
-.stats{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:14px;
- margin:18px 0;
-}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px}
 .stat{
- position:relative;
- overflow:hidden;
- padding:19px;
- border-radius:22px;
- border:1px solid color-mix(in srgb,var(--line),transparent 25%);
- box-shadow:var(--shadow);
- min-width:0;
- display:flex;
- align-items:center;
- gap:14px;
- background:var(--surface);
- cursor:pointer;
- transition:transform .25s,box-shadow .25s,border-color .25s;
+ padding:18px;border-radius:22px;border:1px solid rgba(255,255,255,.52);
+ color:#fff;cursor:pointer;display:flex;align-items:center;gap:14px;
+ box-shadow:0 14px 28px rgba(68,46,124,.18),inset 0 1.5px 0 rgba(255,255,255,.45);
+ transition:filter .2s var(--ease),box-shadow .22s var(--ease),transform .16s var(--ease);
 }
-.stat:after{
- content:"";
- position:absolute;
- width:110px;
- height:110px;
- border-radius:50%;
- background:var(--gradient);
- opacity:.055;
- top:-45px;
- left:-30px;
- pointer-events:none;
-}
-.stat:hover{
- transform:translateY(-5px);
- border-color:color-mix(in srgb,var(--blue),var(--line) 55%);
- box-shadow:0 14px 28px color-mix(in srgb,var(--blue),transparent 88%);
-}
-.stat:active{transform:scale(.97)}
-.stat-icon{
- width:49px;
- height:49px;
- border-radius:17px;
- display:grid;
- place-items:center;
- background:linear-gradient(145deg,var(--surface2),var(--soft));
- color:var(--blue);
- box-shadow:5px 5px 10px color-mix(in srgb,var(--ink),transparent 92%),-4px -4px 10px color-mix(in srgb,#fff,transparent 15%);
- flex:none;
- transition:transform .3s;
-}
-.stat:hover .stat-icon{transform:rotate(-8deg) scale(1.08)}
-.stat-icon svg{width:24px;height:24px;filter:drop-shadow(0 2px 3px color-mix(in srgb,var(--blue),transparent 75%))}
-.stat b{
- font-size:25px;
- display:block;
- margin-bottom:5px;
- color:var(--blue);
- font-weight:900;
- font-variant-numeric:tabular-nums;
- direction:ltr;
- text-align:right;
-}
-.stat b.count-animate{animation:countPop .2s ease}
-.stat span{font-size:11px;color:var(--muted);line-height:1.5}
+.stat:hover{filter:brightness(1.05)}
+.stat.s-files{background:var(--grad-files)}
+.stat.s-records{background:var(--grad-records)}
+.stat.s-searches{background:var(--grad-searches)}
+.stat .g-ico{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.45);box-shadow:none}
+.stat b{font-size:clamp(20px,2.4vw,25px);display:block;font-weight:900;font-variant-numeric:tabular-nums;direction:ltr;text-align:right;line-height:1.15}
+.stat span{font-size:12px;opacity:.92}
 
-/* الملفات */
-.notice{font-size:12px;color:var(--muted);line-height:1.9;margin:0 0 16px}
+/* الشبكة الرئيسية المتجاوبة */
+.main-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:start}
+.col-search{grid-column:span 7;display:flex;flex-direction:column;gap:18px;min-width:0}
+.col-files{grid-column:span 5;display:flex;flex-direction:column;gap:18px;min-width:0}
+
+.card{
+ scroll-margin-top:28px;
+ background:var(--panel);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+ border:1px solid var(--border);border-radius:24px;padding:22px;
+ box-shadow:var(--shadow);transition:box-shadow .3s var(--ease);
+}
+.card.section-pulse{animation:sectionFocus .9s var(--ease)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.card h2{font-size:16px;margin:0;display:flex;align-items:center;gap:10px;font-weight:800}
+.subtle{font-size:12px;color:var(--muted)}
+
+.searchbox{
+ display:flex;gap:10px;align-items:center;
+ background:var(--panel-strong);box-shadow:var(--inset);
+ border-radius:16px;padding:6px 12px;border:1px solid var(--border);
+}
+.searchbox input{
+ border:0;outline:0;background:transparent;min-width:0;flex:1;
+ padding:11px 6px;font-size:15.5px;color:var(--ink);
+}
+.searchbox input::placeholder{color:var(--muted)}
+
+.btn{
+ border:1px solid rgba(255,255,255,.45);border-radius:15px;
+ background:var(--grad-cta);color:#fff;padding:11px 20px;font-size:13.5px;font-weight:700;
+ cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ box-shadow:0 10px 22px rgba(96,86,214,.26),inset 0 1.5px 0 rgba(255,255,255,.45);
+ transition:filter .2s var(--ease),box-shadow .22s var(--ease),transform .16s var(--ease);
+}
+.btn:hover{filter:brightness(1.05);box-shadow:0 14px 26px rgba(96,86,214,.34)}
+.btn.secondary{
+ background:var(--panel-strong);color:var(--ink);
+ border:1px solid var(--border);box-shadow:0 6px 14px rgba(68,46,124,.09),inset 0 1px 0 rgba(255,255,255,.75);
+}
+.btn.secondary:hover{border-color:var(--border-soft)}
+.btn.full{width:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.status{font-size:12.5px;color:var(--muted);margin-top:11px;line-height:1.8;overflow-wrap:anywhere}
+
+.notice{font-size:12.5px;color:var(--muted);line-height:1.85;margin:0 0 14px}
 .file-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .fileinput{display:none}
 .filelabel{cursor:pointer}
-.filelabel:focus-within{outline:3px solid var(--blue)}
-.tags{margin-top:12px;display:flex;gap:7px;flex-wrap:wrap}
-.tag{
- display:inline-flex;
- align-items:center;
- gap:6px;
- background:var(--soft);
- color:var(--blue);
- border-radius:30px;
- padding:7px 11px;
- font-size:11px;
- max-width:100%;
- overflow-wrap:anywhere;
- border:1px solid color-mix(in srgb,var(--blue),transparent 90%);
+.tags{margin-top:14px;display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto;padding-inline-end:2px}
+.file-row{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ background:var(--panel-strong);border:1px solid var(--border);border-radius:16px;padding:10px 12px;
 }
+.file-row-info{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.file-row-name{font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-row-count{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.file-del-btn{padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;flex-shrink:0;border-radius:10px}
 
-/* النتائج */
 .result{display:none}
-.result.show-result{animation:resultIn .48s cubic-bezier(.2,.8,.2,1)}
-.result-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:13px;
-}
+.result.show-result{animation:resultIn .32s var(--ease)}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .field{
- border-radius:18px;
- padding:16px;
- box-shadow:var(--inset);
- min-width:0;
- transition:transform .2s,border .2s;
- border:1px solid transparent;
+ border-radius:16px;padding:15px;background:var(--panel-strong);
+ box-shadow:var(--inset);border:1px solid var(--border);
 }
-.field:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--blue),transparent 75%)}
-.field small{display:block;color:var(--muted);margin-bottom:9px;font-size:11px}
-.field strong{
- font-size:15px;
- overflow-wrap:anywhere;
- direction:ltr;
- text-align:right;
- display:block;
-}
+.field small{display:block;color:var(--muted);margin-bottom:6px;font-size:11.5px}
+.field strong{font-size:15.5px;overflow-wrap:anywhere;direction:ltr;text-align:right;display:block}
 .field.full{grid-column:1/-1}
-.mapbtn{
- width:100%;
- margin-top:15px;
- text-decoration:none;
- animation:buttonPulse 3s ease-in-out infinite;
+.tag{
+ display:inline-flex;align-items:center;gap:6px;background:var(--panel-strong);color:var(--ink);
+ border-radius:999px;padding:6px 12px;font-size:11.5px;border:1px solid var(--border);font-weight:700;
 }
-.mapbtn:hover{animation:none}
-.mapbtn svg{transition:transform .3s}
-.mapbtn:hover svg{transform:translateY(-3px) rotate(-8deg)}
-.empty{text-align:center;color:var(--muted);padding:27px 8px;font-size:13px;line-height:2}
-.empty svg{
- width:42px;
- height:42px;
- color:var(--blue);
- display:block;
- margin:0 auto 10px;
- filter:drop-shadow(0 4px 5px color-mix(in srgb,var(--blue),transparent 75%));
- animation:iconFloat 3s ease-in-out infinite;
-}
-.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:26px;opacity:.85}
+.mapbtn{width:100%;margin-top:14px;text-decoration:none}
+.empty{text-align:center;color:var(--muted);padding:32px 14px;font-size:13.5px;line-height:2;display:grid;place-items:center;gap:10px}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;font-weight:600}
 
-/* شريط التنقل */
+/* شريط التنقل السفلي للهاتف والتابلت فقط */
 .bottom{
  position:fixed;
- bottom:12px;
- left:50%;
- transform:translateX(-50%);
- width:min(94%,630px);
- display:flex;
- justify-content:space-around;
- gap:5px;
- padding:10px;
- background:var(--glass);
- border:1px solid var(--line);
- border-radius:24px;
- box-shadow:0 10px 30px color-mix(in srgb,var(--ink),transparent 85%);
- backdrop-filter:blur(20px);
- -webkit-backdrop-filter:blur(20px);
- z-index:5;
+ bottom:calc(12px + env(safe-area-inset-bottom,0px));
+ left:50%;transform:translateX(-50%);
+ width:min(95%,580px);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:7px;
+ background:var(--nav-glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+ border:1px solid var(--border);border-radius:23px;box-shadow:var(--shadow);z-index:5;
+}
+.nav-indicator{
+ position:absolute;top:7px;bottom:7px;left:0;width:0;border-radius:16px;
+ background:var(--grad-nav-pill);
+ border:1px solid rgba(255,255,255,.42);
+ box-shadow:0 8px 20px rgba(96,86,214,.28),inset 0 1px 0 rgba(255,255,255,.45);
+ transition:transform .42s var(--ease),width .32s var(--ease);
+ pointer-events:none;z-index:0;
 }
 .nav{
- border:0;
- background:transparent;
- color:var(--muted);
- padding:9px 15px;
- border-radius:16px;
- cursor:pointer;
- font-size:11px;
- display:flex;
- flex-direction:column;
- align-items:center;
- gap:5px;
- min-width:68px;
- transition:.25s;
+ position:relative;z-index:1;border:0;background:transparent;color:var(--muted);
+ padding:6px 8px;border-radius:16px;cursor:pointer;font-size:11px;font-weight:700;
+ display:flex;flex-direction:column;align-items:center;gap:4px;
+ transition:color .22s var(--ease),transform .16s var(--ease);
 }
-.nav svg{width:21px;height:21px;transition:transform .25s}
-.nav:hover svg{transform:translateY(-3px) scale(1.08)}
-.nav.active{
- background:var(--surface);
- color:var(--blue);
- box-shadow:var(--shadow);
-}
-.nav.active svg{animation:iconPop .3s ease}
+.nav.active{color:#fff}
+.nav.active .g-ico{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.55);box-shadow:none}
 .hidden{display:none!important}
 
-/* نافذة الإعدادات */
-.modal-backdrop{
- position:fixed;
- inset:0;
- background:#0b1424b5;
- display:none;
- align-items:center;
- justify-content:center;
- padding:18px;
- z-index:20;
- backdrop-filter:blur(7px);
+@media (min-width:901px){
+ body{padding-bottom:44px}
+ .bottom{display:none}
 }
-.modal-backdrop.open{display:flex}
-.modal{
- width:min(100%,440px);
- background:var(--surface);
- border:1px solid var(--line);
- border-radius:25px;
- padding:23px;
- box-shadow:var(--shadow);
- animation:modalIn .25s ease;
+@media (max-width:900px){
+ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+ .desktop-jump{display:none}
+ .col-search,.col-files{grid-column:1/-1}
 }
-.modal-title{
- display:flex;
- align-items:center;
- justify-content:space-between;
- margin-bottom:18px;
-}
-.modal-title h2{font-size:17px;margin:0}
-.setting{padding:15px 0;border-bottom:1px solid var(--line)}
-.setting:last-child{border:0}
-.setting label{display:block;font-size:13px;font-weight:700;margin-bottom:12px}
-.segmented{display:flex;gap:8px}
-.segmented button{
- flex:1;
- border:1px solid var(--line);
- border-radius:13px;
- background:var(--surface);
- box-shadow:var(--shadow);
- color:var(--muted);
- padding:11px 7px;
- cursor:pointer;
- transition:.2s;
- font-size:12px;
-}
-.segmented button:hover{transform:translateY(-2px);color:var(--blue)}
-.segmented button.selected{
- color:white;
- background:var(--gradient);
- background-size:200% 200%;
- animation:gradientMove 8s ease infinite;
- outline:0;
- border-color:transparent;
-}
-.modal-note{font-size:11px;color:var(--muted);line-height:1.9;margin-top:15px}
 
-/* تقدم الاستيراد */
+/* النوافذ المنبثقة */
+.modal-backdrop{
+ position:fixed;inset:0;background:rgba(18,12,34,.54);backdrop-filter:blur(7px);
+ opacity:0;visibility:hidden;pointer-events:none;
+ display:flex;align-items:center;justify-content:center;padding:16px;z-index:20;
+ transition:opacity .26s var(--ease),visibility .26s ease;
+}
+.modal-backdrop.open{opacity:1;visibility:visible;pointer-events:auto}
+.modal{
+ width:min(100%,460px);max-height:88dvh;overflow-y:auto;
+ background:var(--nav-glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+ border:1px solid var(--border);border-radius:24px;padding:22px;box-shadow:var(--shadow);
+ animation:modalIn .24s var(--ease);
+}
+.modal-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}
+.modal-title h2{font-size:16px;margin:0;display:flex;align-items:center;gap:9px}
+.setting{padding:13px 0;border-bottom:1px solid var(--border)}
+.setting:last-child{border:0}
+.setting label{display:block;font-size:13px;font-weight:700;margin-bottom:10px}
+.segmented{display:flex;gap:8px;flex-wrap:wrap}
+.segmented button{
+ flex:1 1 90px;border:1px solid var(--border);border-radius:12px;background:var(--panel-strong);
+ color:var(--muted);padding:9px 8px;cursor:pointer;font-size:12px;font-weight:700;
+ transition:transform .16s var(--ease),background .2s var(--ease);
+}
+.segmented button.selected{color:#fff;border-color:transparent;background:var(--grad-cta)}
+.modal-note{font-size:11.5px;color:var(--muted);line-height:1.85;margin-top:12px}
+
+.guide-list{display:flex;flex-direction:column;gap:10px;margin:10px 0 16px}
+.guide-step{
+ display:flex;gap:11px;align-items:flex-start;
+ background:var(--panel-strong);border:1px solid var(--border);border-radius:16px;padding:12px;
+}
+.guide-num{
+ width:28px;height:28px;border-radius:10px;background:var(--grad-cta);color:#fff;
+ display:grid;place-items:center;font-size:12px;font-weight:800;flex-shrink:0;
+}
+.guide-step b{display:block;font-size:13px;margin-bottom:3px}
+.guide-step p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.7}
+
 .import-progress{
- display:none;
- margin-top:17px;
- padding:18px;
- border-radius:21px;
- background:var(--soft);
- border:1px solid var(--line);
- animation:progressAppear .3s ease;
+ margin-top:0;max-height:0;padding:0 15px;opacity:0;overflow:hidden;
+ transform:translateY(8px) scale(.97);border-radius:18px;background:var(--panel-strong);border:1px solid transparent;
+ pointer-events:none;
+ transition:max-height .42s var(--ease),padding .42s var(--ease),margin-top .42s var(--ease),opacity .3s ease,transform .42s var(--ease),border-color .3s ease;
 }
-.import-progress.show{display:block}
-.progress-head{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- margin-bottom:14px;
+.import-progress.show{
+ margin-top:14px;max-height:260px;padding:15px;opacity:1;
+ transform:translateY(0) scale(1);border-color:var(--border);pointer-events:auto;
 }
-.progress-title{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:800}
-.progress-spinner{
- width:19px;
- height:19px;
- border:2px solid var(--line);
- border-top-color:var(--blue);
- border-radius:50%;
- animation:spin .8s linear infinite;
- flex:none;
+.import-progress.leaving{
+ opacity:0;transform:translateY(-12px) scale(.94);max-height:0;padding:0 15px;margin-top:0;
+ border-color:rgba(21,128,61,.35);
 }
-.progress-percent{
- font-size:25px;
- font-weight:900;
- direction:ltr;
- background:var(--gradient);
- background-size:200% 200%;
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
- animation:gradientMove 5s ease infinite;
- font-variant-numeric:tabular-nums;
-}
-.progress-track{
- height:12px;
- border-radius:20px;
- overflow:hidden;
- background:var(--surface);
- box-shadow:var(--inset);
-}
-.progress-fill{
- width:0%;
- height:100%;
- border-radius:20px;
- background:linear-gradient(90deg,#2878e8,#8955dc,#19b9ae);
- background-size:200% 100%;
- animation:progressGradient 3s linear infinite;
- transition:width .35s ease;
- position:relative;
-}
-.progress-fill:after{
- content:"";
- position:absolute;
- inset:0;
- background:linear-gradient(110deg,transparent 25%,#ffffff75 50%,transparent 75%);
- animation:shine 1.3s linear infinite;
-}
-.progress-details{
- display:flex;
- justify-content:space-between;
- flex-wrap:wrap;
- gap:8px;
- margin-top:12px;
- color:var(--muted);
- font-size:11px;
-}
-.progress-file{
- margin-top:13px;
- padding:12px;
- border-radius:14px;
- background:var(--surface);
- display:flex;
- align-items:center;
- gap:9px;
- font-size:12px;
- overflow-wrap:anywhere;
-}
-.progress-file svg{width:20px;height:20px;color:var(--blue);flex:none}
+.progress-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.progress-title{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700}
+.progress-spinner{width:17px;height:17px;border:2px solid var(--border);border-top-color:#7b6cf6;border-radius:50%;animation:spin .8s linear infinite}
+.progress-percent{font-size:20px;font-weight:900;direction:ltr;color:#6d5cf5;font-variant-numeric:tabular-nums}
+.progress-track{height:9px;border-radius:999px;overflow:hidden;background:var(--panel-soft)}
+.progress-fill{width:0%;height:100%;border-radius:999px;background:var(--grad-cta);transition:width .25s ease}
+.progress-details{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:9px;color:var(--muted);font-size:11px}
+.progress-file{margin-top:10px;padding:9px 11px;border-radius:13px;background:var(--panel);border:1px solid var(--border);display:flex;align-items:center;gap:9px;font-size:11.5px}
 .progress-file-name{min-width:0;overflow-wrap:anywhere;flex:1}
-.progress-state{font-size:10px;color:var(--blue);font-weight:700;white-space:nowrap}
+.progress-state{font-size:10.5px;color:#6d5cf5;font-weight:700}
 .progress-success{color:var(--good)!important}
 .progress-error{color:var(--danger)!important}
-.progress-check{display:none;color:var(--good);font-size:19px}
+.progress-check{display:none;color:var(--good);font-size:17px}
 
-@media(hover:hover) and (min-width:700px){
- .card:hover{border-color:color-mix(in srgb,var(--blue),var(--line) 85%)}
+@media(prefers-reduced-motion:reduce){
+ body::before,body::after,.press-ripple,.press-target.is-pressed::after,.card.section-pulse,.result.show-result,.modal{animation:none!important}
+ .press-target.is-pressed{transform:none!important}
 }
 @media(max-width:700px){
- .wrap{max-width:100%;padding:17px 12px 28px}
- .top{align-items:flex-start;margin-bottom:21px}
- .brand{gap:10px}
- .brand h1{font-size:18px}
- .brand p{font-size:10px}
- .logo{width:46px;height:46px;border-radius:16px}
- .top-actions{gap:6px}
- .icon-btn{padding:9px;border-radius:13px}
- .icon-btn svg{width:18px;height:18px}
+ .wrap{padding:14px 12px 24px}
+ .top{padding:12px 14px;border-radius:20px}
+ .brand-mark{width:56px;height:56px;border-radius:18px}
+ .brand-mark svg{width:40px;height:40px}
+ .brand p{font-size:11px}
  .pill{display:none}
- .card{padding:16px;border-radius:21px;margin:14px 0}
- .card-head{align-items:flex-start}
- .card h2{font-size:14px}
- .subtle{font-size:10px;text-align:left}
- .stats{gap:8px;margin:14px 0}
- .stat{
-  padding:13px 9px;
-  gap:7px;
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  border-radius:18px;
- }
- .stat-icon{width:35px;height:35px;border-radius:12px}
- .stat-icon svg{width:18px;height:18px}
- .stat b{font-size:20px}
- .stat span{font-size:10px}
+ .stats{gap:8px}
+ .stat{padding:12px 10px;flex-direction:column;align-items:flex-start;gap:8px;border-radius:18px}
+ .card{padding:16px;border-radius:20px}
  .result-grid{grid-template-columns:1fr}
  .field.full{grid-column:auto}
  .search-action{width:100%}
  .actions .secondary{flex:1}
- .bottom{bottom:8px;padding:8px;width:96%}
- .nav{padding:8px 7px;min-width:55px;font-size:10px}
- .nav svg{width:18px;height:18px}
- .progress-percent{font-size:22px}
- .segmented{gap:5px}
- .segmented button{font-size:11px;padding:10px 4px}
-}
-@media(max-width:360px){
- .brand h1{font-size:16px}
- .brand p{font-size:9px}
- .top-actions{gap:4px}
- .icon-btn{padding:8px}
- .stat{padding:10px 6px}
- .stat b{font-size:18px}
- .stat span{font-size:9px}
- .nav{min-width:48px;padding:7px 4px}
-}
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{
-  animation-duration:.01ms!important;
-  animation-iteration-count:1!important;
-  scroll-behavior:auto!important;
-  transition-duration:.01ms!important;
- }
+ .bottom{width:96%;padding:6px}
+ .nav{padding:6px 4px;font-size:10px}
 }
 </style>
 </head>
 
 <body>
-<div class="ambient-bg" aria-hidden="true"></div>
-
 <div class="wrap" id="home">
-
 <header class="top">
  <div class="brand">
-  <div class="logo" id="brandIcon"></div>
+  <div class="brand-mark" id="brandIcon" title="Meter Explorer"></div>
   <div>
    <h1 data-ar="مستكشف العدادات" data-en="Meter Explorer">مستكشف العدادات</h1>
    <p data-ar="منصة ذكية للبحث عن بيانات الاشتراكات" data-en="Smart subscription records explorer">منصة ذكية للبحث عن بيانات الاشتراكات</p>
   </div>
  </div>
  <div class="top-actions">
+  <div class="desktop-jump" aria-label="Section navigation">
+   <button class="jump-btn active" data-target="home" data-index="0" data-ar="الرئيسية" data-en="Home">الرئيسية</button>
+   <button class="jump-btn" data-target="searchArea" data-index="1" data-ar="البحث" data-en="Search">البحث</button>
+   <button class="jump-btn" data-target="filesArea" data-index="2" data-ar="الملفات" data-en="Files">الملفات</button>
+  </div>
   <div class="pill" id="localPill">● بحث محلي</div>
   <button class="icon-btn" id="themeQuick" title="تغيير المظهر" aria-label="Theme"></button>
   <button class="icon-btn" id="languageQuick" title="تغيير اللغة" aria-label="Language"></button>
@@ -765,155 +470,160 @@ body:after{bottom:10%;right:-220px;background:#8955dc}
  </div>
 </header>
 
-<section class="card" id="searchArea">
- <div class="card-head">
-  <h2><span id="searchIcon"></span><span data-ar="البحث عن اشتراك" data-en="Search subscription">البحث عن اشتراك</span></h2>
-  <span class="subtle" data-ar="بحث فوري داخل الملفات" data-en="Instant local search">بحث فوري داخل الملفات</span>
- </div>
- <div class="searchbox">
-  <span id="glassIcon"></span>
-  <input id="subscription" autocomplete="off" placeholder="أدخل رقم الاشتراك هنا" aria-label="Subscription number">
- </div>
- <div class="actions">
-  <button class="btn search-action" id="searchBtn">
-   <span id="searchBtnIcon"></span>
-   <span data-ar="بحث عن الاشتراك" data-en="Search subscription">بحث عن الاشتراك</span>
-  </button>
-  <button class="btn secondary" id="clearBtn">
-   <span id="clearIcon"></span>
-   <span data-ar="مسح" data-en="Clear">مسح</span>
-  </button>
- </div>
- <div class="status" id="searchStatus">ارفع ملفات البيانات أولاً، ثم ابحث برقم الاشتراك.</div>
-</section>
-
 <section class="stats" aria-label="Statistics">
- <div class="stat" id="filesStat" role="button" tabindex="0" aria-label="Files added">
-  <div class="stat-icon" id="filesStatIcon"></div>
+ <div class="stat s-files" id="filesStat" role="button" tabindex="0" aria-label="Files added">
+  <div id="filesStatIcon"></div>
   <div>
    <b id="fileCount">0</b>
    <span data-ar="ملفات مضافة" data-en="Files added">ملفات مضافة</span>
   </div>
  </div>
- <div class="stat" id="recordsStat" role="button" tabindex="0" aria-label="Records loaded">
-  <div class="stat-icon" id="recordsStatIcon"></div>
+ <div class="stat s-records" id="recordsStat" role="button" tabindex="0" aria-label="Records loaded">
+  <div id="recordsStatIcon"></div>
   <div>
    <b id="recordCount">0</b>
-   <span data-ar="سجل محمّل" data-en="Records loaded">Records loaded</span>
+   <span data-ar="سجل محمّل" data-en="Records loaded">سجل محمّل</span>
   </div>
  </div>
- <div class="stat" id="searchesStat" role="button" tabindex="0" aria-label="Searches">
-  <div class="stat-icon" id="searchesStatIcon"></div>
+ <div class="stat s-searches" id="searchesStat" role="button" tabindex="0" aria-label="Searches">
+  <div id="searchesStatIcon"></div>
   <div>
    <b id="searchCount">0</b>
-   <span data-ar="عمليات البحث" data-en="Searches">Searches</span>
+   <span data-ar="عمليات البحث" data-en="Searches">عمليات البحث</span>
   </div>
  </div>
 </section>
 
-<section class="card" id="filesArea">
- <div class="card-head">
-  <h2><span id="folderIcon"></span><span data-ar="مصادر البيانات" data-en="Data sources">مصادر البيانات</span></h2>
-  <span class="subtle" data-ar="إدارة ملفاتك" data-en="Manage your files">إدارة ملفاتك</span>
- </div>
- <p class="notice"
- data-ar="اختر ملفات Excel أو CSV أو PDF أو Word (DOCX). تتم قراءة البيانات داخل متصفحك ولا يتم إرسالها إلى أي خادم. تُحفظ السجلات على هذا الجهاز للزيارات القادمة. للحصول على أفضل نتيجة، اجعل عناوين الأعمدة واضحة في صف واحد."
- data-en="Select Excel, CSV, PDF or Word (DOCX) files. Data is processed locally in your browser and is not uploaded to a server. Records are saved on this device for future visits. For best results, keep clear column headers in one row.">
- اختر ملفات Excel أو CSV أو PDF أو Word (DOCX). تتم قراءة البيانات داخل متصفحك ولا يتم إرسالها إلى أي خادم. تُحفظ السجلات على هذا الجهاز للزيارات القادمة. للحصول على أفضل نتيجة، اجعل عناوين الأعمدة واضحة في صف واحد.
- </p>
- <div class="file-actions">
-  <label class="btn filelabel" for="excelFiles">
-   <span id="uploadIcon"></span>
-   <span data-ar="اختيار ملفات" data-en="Choose files">اختيار ملفات</span>
-  </label>
-  <input class="fileinput" id="excelFiles" type="file" accept=".xlsx,.xls,.xlsm,.csv,.pdf,.docx" multiple>
-  <button class="btn secondary" id="forgetBtn">
-   <span id="deleteIcon"></span>
-   <span data-ar="حذف البيانات" data-en="Delete saved data">حذف البيانات</span>
-  </button>
- </div>
- <div id="fileStatus" class="status">لم تتم إضافة ملفات بعد.</div>
-
- <div class="import-progress" id="importProgress" aria-live="polite">
-  <div class="progress-head">
-   <div class="progress-title">
-    <span class="progress-spinner" id="progressSpinner"></span>
-    <span class="progress-check" id="progressCheck">✓</span>
-    <span id="progressTitle">جاري تجهيز الملفات...</span>
+<div class="main-grid">
+ <div class="col-search">
+  <section class="card" id="searchArea">
+   <div class="card-head">
+    <h2><span id="searchIcon"></span><span data-ar="البحث عن اشتراك" data-en="Search subscription">البحث عن اشتراك</span></h2>
+    <span class="subtle" data-ar="بحث فوري داخل الملفات" data-en="Instant local search">بحث فوري داخل الملفات</span>
    </div>
-   <span class="progress-percent" id="progressPercent">0%</span>
-  </div>
-  <div class="progress-track">
-   <div class="progress-fill" id="progressFill"></div>
-  </div>
-  <div class="progress-details">
-   <span id="progressFileCount">الملفات: 0 / 0</span>
-   <span id="progressRecordCount">السجلات: 0</span>
-  </div>
-  <div class="progress-file">
-   <span id="progressFileIcon"></span>
-   <span class="progress-file-name" id="progressFileName">بانتظار الملفات...</span>
-   <span class="progress-state" id="progressState">انتظار</span>
-  </div>
- </div>
- <div id="fileTags" class="tags"></div>
-</section>
+   <div class="searchbox">
+    <span id="glassIcon"></span>
+    <input id="subscription" autocomplete="off" placeholder="أدخل رقم الاشتراك هنا" aria-label="Subscription number">
+   </div>
+   <div class="actions">
+    <button class="btn search-action" id="searchBtn">
+     <span id="searchBtnIcon"></span>
+     <span data-ar="بحث عن الاشتراك" data-en="Search subscription">بحث عن الاشتراك</span>
+    </button>
+    <button class="btn secondary" id="clearBtn">
+     <span id="clearIcon"></span>
+     <span data-ar="مسح" data-en="Clear">مسح</span>
+    </button>
+   </div>
+   <div class="status" id="searchStatus">ارفع ملفات البيانات أولاً، ثم ابحث برقم الاشتراك.</div>
+  </section>
 
-<section class="card result" id="resultCard">
- <div class="card-head">
-  <h2><span id="resultIcon"></span><span data-ar="نتيجة البحث" data-en="Search result">Search result</span></h2>
-  <span class="tag" data-ar="تم العثور على الاشتراك" data-en="Subscription found">تم العثور على الاشتراك</span>
- </div>
- <div class="result-grid">
-  <div class="field">
-   <small data-ar="رقم الاشتراك" data-en="Subscription number">رقم الاشتراك</small>
-   <strong id="outSub">—</strong>
-  </div>
-  <div class="field">
-   <small data-ar="رقم العداد الجديد" data-en="New meter number">رقم العداد الجديد</small>
-   <strong id="outMeter">—</strong>
-  </div>
-  <div class="field full">
-   <small data-ar="الإحداثيات" data-en="Coordinates">الإحداثيات</small>
-   <strong id="outCoords">—</strong>
-  </div>
- </div>
- <a class="btn mapbtn hidden" id="mapLink" href="#" target="_blank" rel="noopener noreferrer">
-  <span id="mapIcon"></span>
-  <span data-ar="فتح الموقع في Google Maps" data-en="Open location in Google Maps">فتح الموقع في Google Maps</span>
-  <span id="mapArrowIcon"></span>
- </a>
- <div class="notice" id="sourceInfo"></div>
-</section>
+  <section class="card result" id="resultCard">
+   <div class="card-head">
+    <h2><span id="resultIcon"></span><span data-ar="نتيجة البحث" data-en="Search result">نتيجة البحث</span></h2>
+    <span class="tag" data-ar="تم العثور على الاشتراك" data-en="Subscription found">تم العثور على الاشتراك</span>
+   </div>
+   <div class="result-grid">
+    <div class="field">
+     <small data-ar="رقم الاشتراك" data-en="Subscription number">رقم الاشتراك</small>
+     <strong id="outSub">—</strong>
+    </div>
+    <div class="field">
+     <small data-ar="رقم العداد الجديد" data-en="New meter number">رقم العداد الجديد</small>
+     <strong id="outMeter">—</strong>
+    </div>
+    <div class="field full">
+     <small data-ar="الإحداثيات" data-en="Coordinates">الإحداثيات</small>
+     <strong id="outCoords">—</strong>
+    </div>
+   </div>
+   <a class="btn mapbtn hidden" id="mapLink" href="#" target="_blank" rel="noopener noreferrer">
+    <span id="mapIcon"></span>
+    <span data-ar="فتح الموقع في Google Maps" data-en="Open location in Google Maps">فتح الموقع في Google Maps</span>
+    <span id="mapArrowIcon"></span>
+   </a>
+   <div class="notice" id="sourceInfo"></div>
+  </section>
 
-<section class="card" id="emptyCard">
- <div class="empty">
-  <span id="emptyIcon"></span>
-  <span data-ar="ستظهر تفاصيل الاشتراك هنا بعد البحث." data-en="Subscription details will appear here after searching.">ستظهر تفاصيل الاشتراك هنا بعد البحث.</span>
+  <section class="card" id="emptyCard">
+   <div class="empty">
+    <span id="emptyIcon"></span>
+    <span data-ar="ستظهر تفاصيل الاشتراك هنا بعد البحث." data-en="Subscription details will appear here after searching.">ستظهر تفاصيل الاشتراك هنا بعد البحث.</span>
+   </div>
+  </section>
  </div>
-</section>
 
-<div class="footer"
- data-ar="مستكشف العدادات · معالجة محلية داخل المتصفح"
- data-en="Meter Explorer · Processed locally in your browser">
+ <div class="col-files">
+  <section class="card" id="filesArea">
+   <div class="card-head">
+    <h2><span id="folderIcon"></span><span data-ar="مصادر البيانات" data-en="Data sources">مصادر البيانات</span></h2>
+    <span class="subtle" data-ar="إدارة ملفاتك" data-en="Manage your files">إدارة ملفاتك</span>
+   </div>
+   <p class="notice"
+   data-ar="اختر ملفات Excel أو CSV أو PDF أو Word (DOCX). تتم قراءة البيانات محلياً وتُحفظ على هذا الجهاز، ويمكنك حذف أي ملف بمفرده من القائمة بالأسفل."
+   data-en="Select Excel, CSV, PDF or Word (DOCX) files. Data is processed locally and saved on this device. You can delete any individual file from the list below.">
+   اختر ملفات Excel أو CSV أو PDF أو Word (DOCX). تتم قراءة البيانات محلياً وتُحفظ على هذا الجهاز، ويمكنك حذف أي ملف بمفرده من القائمة بالأسفل.
+   </p>
+   <div class="file-actions">
+    <label class="btn filelabel" for="excelFiles">
+     <span id="uploadIcon"></span>
+     <span data-ar="اختيار ملفات" data-en="Choose files">اختيار ملفات</span>
+    </label>
+    <input class="fileinput" id="excelFiles" type="file" accept=".xlsx,.xls,.xlsm,.csv,.pdf,.docx" multiple>
+    <button class="btn secondary" id="forgetBtn">
+     <span id="deleteIcon"></span>
+     <span data-ar="حذف الكل" data-en="Delete all">حذف الكل</span>
+    </button>
+   </div>
+   <div id="fileStatus" class="status">لم تتم إضافة ملفات بعد.</div>
+
+   <div class="import-progress" id="importProgress" aria-live="polite">
+    <div class="progress-head">
+     <div class="progress-title">
+      <span class="progress-spinner" id="progressSpinner"></span>
+      <span class="progress-check" id="progressCheck">✓</span>
+      <span id="progressTitle">جاري تجهيز الملفات...</span>
+     </div>
+     <span class="progress-percent" id="progressPercent">0%</span>
+    </div>
+    <div class="progress-track">
+     <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-details">
+     <span id="progressFileCount">الملفات: 0 / 0</span>
+     <span id="progressRecordCount">السجلات: 0</span>
+    </div>
+    <div class="progress-file">
+     <span id="progressFileIcon"></span>
+     <span class="progress-file-name" id="progressFileName">بانتظار الملفات...</span>
+     <span class="progress-state" id="progressState">انتظار</span>
+    </div>
+   </div>
+   <div id="fileTags" class="tags"></div>
+  </section>
+ </div>
+</div>
+
+<div class="footer" data-ar="مستكشف العدادات · معالجة محلية داخل المتصفح" data-en="Meter Explorer · Processed locally in your browser">
  مستكشف العدادات · معالجة محلية داخل المتصفح
 </div>
 </div>
 
 <nav class="bottom" aria-label="Main navigation">
- <button class="nav active" data-target="home">
+ <div class="nav-indicator" id="navIndicator" aria-hidden="true"></div>
+ <button class="nav active" data-target="home" data-index="0">
   <span id="homeNavIcon"></span>
   <span data-ar="الرئيسية" data-en="Home">الرئيسية</span>
  </button>
- <button class="nav" data-target="searchArea">
+ <button class="nav" data-target="searchArea" data-index="1">
   <span id="searchNavIcon"></span>
   <span data-ar="البحث" data-en="Search">البحث</span>
  </button>
- <button class="nav" data-target="filesArea">
+ <button class="nav" data-target="filesArea" data-index="2">
   <span id="filesNavIcon"></span>
   <span data-ar="الملفات" data-en="Files">الملفات</span>
  </button>
- <button class="nav" data-target="settings">
+ <button class="nav" data-target="settings" data-index="3">
   <span id="settingsNavIcon"></span>
   <span data-ar="الإعدادات" data-en="Settings">الإعدادات</span>
  </button>
@@ -940,11 +650,50 @@ body:after{bottom:10%;right:-220px;background:#8955dc}
     <button id="englishMode">English</button>
    </div>
   </div>
-  <p class="modal-note"
-  data-ar="تُحفظ تفضيلات اللغة والمظهر على جهازك. ملفاتك وسجلاتك تبقى محلية داخل المتصفح."
-  data-en="Language and appearance preferences are saved on this device. Your files and records remain local in the browser.">
-  تُحفظ تفضيلات اللغة والمظهر على جهازك. ملفاتك وسجلاتك تبقى محلية داخل المتصفح.
+  <div class="setting">
+   <label data-ar="المساعدة والتثبيت" data-en="Help & installation">المساعدة والتثبيت</label>
+   <button class="btn secondary full" id="openGuideBtn">
+    <span id="guideBtnIcon"></span>
+    <span data-ar="دليل المستخدم وطريقة التثبيت" data-en="User guide & install steps">دليل المستخدم وطريقة التثبيت</span>
+   </button>
+  </div>
+  <p class="modal-note" data-ar="تُحفظ تفضيلات اللغة والمظهر على جهازك. ملفاتك وسجلاتك تبقى محلية داخل المتصفح." data-en="Language and appearance preferences are saved on this device. Your files and records remain local in the browser.">
+   تُحفظ تفضيلات اللغة والمظهر على جهازك. ملفاتك وسجلاتك تبقى محلية داخل المتصفح.
   </p>
+ </div>
+</div>
+
+<div class="modal-backdrop" id="guideModal">
+ <div class="modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="modal-title">
+   <h2><span id="guideTitleIcon"></span><span id="guideTitle" data-ar="دليل المستخدم والتثبيت" data-en="User Guide & Install">دليل المستخدم والتثبيت</span></h2>
+   <button class="icon-btn" id="closeGuide" aria-label="Close"></button>
+  </div>
+  <div class="guide-list">
+   <div class="guide-step">
+    <div class="guide-num">1</div>
+    <div>
+     <b data-ar="رفع ملفات البيانات" data-en="Upload data files">رفع ملفات البيانات</b>
+     <p data-ar="اضغط «اختيار ملفات» وأضف ملفات Excel أو CSV أو PDF أو Word. تُحفظ محلياً على جهازك فقط ويمكنك حذف أي ملف بمفرده عبر زر (×)." data-en="Tap Choose files to add Excel, CSV, PDF or Word files. They stay local on your device and can be deleted individually via (×).">اضغط «اختيار ملفات» وأضف ملفات Excel أو CSV أو PDF أو Word. تُحفظ محلياً على جهازك فقط ويمكنك حذف أي ملف بمفرده عبر زر (×).</p>
+    </div>
+   </div>
+   <div class="guide-step">
+    <div class="guide-num">2</div>
+    <div>
+     <b data-ar="البحث وفتح الموقع" data-en="Search & open location">البحث وفتح الموقع</b>
+     <p data-ar="اكتب رقم الاشتراك واضغط بحث. سيظهر رقم العداد الجديد والإحداثيات مع زر مباشر لفتح الموقع في Google Maps." data-en="Enter a subscription number and search. The new meter number and coordinates will appear with a direct Google Maps button.">اكتب رقم الاشتراك واضغط بحث. سيظهر رقم العداد الجديد والإحداثيات مع زر مباشر لفتح الموقع في Google Maps.</p>
+    </div>
+   </div>
+   <div class="guide-step">
+    <div class="guide-num">3</div>
+    <div>
+     <b data-ar="تثبيت التطبيق على الشاشة الرئيسية" data-en="Install on Home Screen">تثبيت التطبيق على الشاشة الرئيسية</b>
+     <p data-ar="في أندرويد (Chrome): افتح القائمة (⋮) ← اختر «الإضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق». في آيفون (Safari): اضغط زر المشاركة ← «إضافة إلى الشاشة الرئيسية»." data-en="Android (Chrome): Tap menu (⋮) → Add to Home screen / Install app. iPhone (Safari): Tap Share → Add to Home Screen.">في أندرويد (Chrome): افتح القائمة (⋮) ← اختر «الإضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق». في آيفون (Safari): اضغط زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</p>
+    </div>
+   </div>
+  </div>
+  <button class="btn full" id="gotItGuideBtn" data-ar="فهمت، ابدأ الاستخدام" data-en="Got it, start using">فهمت، ابدأ الاستخدام</button>
+  <p class="modal-note" data-ar="يمكنك الرجوع إلى هذا الدليل في أي وقت من قائمة الإعدادات." data-en="You can revisit this guide anytime from Settings.">يمكنك الرجوع إلى هذا الدليل في أي وقت من قائمة الإعدادات.</p>
  </div>
 </div>
 
@@ -954,370 +703,262 @@ body:after{bottom:10%;right:-220px;background:#8955dc}
 
 <script>
 'use strict';
-
-/* الإعدادات الأساسية */
-const DB_NAME='MeterExplorerDB';
-const STORE='records';
-
-let records=[];
-let searches=0;
-let filesLoaded=0;
-let importing=false;
-
+const DB_NAME='MeterExplorerDB',STORE='records',GUIDE_KEY='meterGuideSeen_v1';
+let records=[],searches=0,filesLoaded=0,importing=false,progressHideTimer=null,activeNavIndex=0;
 let language=localStorage.getItem('meterLanguage')||'ar';
 let theme=localStorage.getItem('meterTheme')||'light';
-
 const $=id=>document.getElementById(id);
 
-/* جميع أيقونات التطبيق */
-const icons={
- logo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/><path d="M12 2v2"/></svg>',
- search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
- arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
- x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>',
- files:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>',
- database:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>',
- chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V5M4 19h17M8 15l4-4 3 2 5-6"/></svg>',
- folder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>',
- upload:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v4h16v-4"/></svg>',
- trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg>',
- map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15m6-12v15"/></svg>',
- home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1Z"/></svg>',
- settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.8 1l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"/></svg>',
- moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>',
- sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
- globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>',
- close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>',
- empty:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M8 10h5m-2.5-2.5v5"/></svg>'
+const brandLogoSvg=`<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+ <defs>
+  <linearGradient id="pinGrad" x1="14" y1="6" x2="50" y2="46" gradientUnits="userSpaceOnUse">
+   <stop offset="0%" stop-color="#5594ff"/>
+   <stop offset="52%" stop-color="#8366f7"/>
+   <stop offset="100%" stop-color="#e06eb8"/>
+  </linearGradient>
+  <linearGradient id="mapGrad" x1="10" y1="44" x2="54" y2="57" gradientUnits="userSpaceOnUse">
+   <stop offset="0%" stop-color="#43a9ff"/>
+   <stop offset="55%" stop-color="#8366f7"/>
+   <stop offset="100%" stop-color="#f7b68a"/>
+  </linearGradient>
+ </defs>
+ <path fill-rule="evenodd" clip-rule="evenodd" d="M32 6.5C21.6 6.5 13.5 14.4 13.5 24.4c0 10.7 13.8 22.8 17.5 25.8a1.6 1.6 0 0 0 2 0c3.7-3 17.5-15.1 17.5-25.8 0-10-8.1-17.9-18.5-17.9Zm0 26.8a8.9 8.9 0 1 1 0-17.8 8.9 8.9 0 0 1 0 17.8Z" fill="url(#pinGrad)"/>
+ <path d="M21 15.2a15.2 15.2 0 0 1 11-4.8" stroke="#ffffff" stroke-opacity=".62" stroke-width="2.3" stroke-linecap="round"/>
+ <path d="M24.2 47.4 10.5 55.6h12.6l5.8-3.8-4.7-4.4Z" fill="url(#mapGrad)" fill-opacity=".88"/>
+ <path d="M24.5 55.6h29.8L44.2 47l-8.1 4.9 4.5 3.7H24.5Z" fill="url(#mapGrad)"/>
+ <path d="m27.3 45.7-9.6 4.7 6.8 3.6 5.4-3.7-2.6-4.6Z" fill="url(#mapGrad)" fill-opacity=".72"/>
+</svg>`;
+
+const glyphs={
+ search:'<circle cx="10.8" cy="10.8" r="6.6" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="2"/><path d="M7.6 8.3a3.6 3.6 0 0 1 3.3-1.8" stroke="#fff" stroke-opacity=".75" stroke-width="1.4" stroke-linecap="round"/><path d="m15.8 15.8 4.4 4.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+ arrow:'<path d="M4.5 12h13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="m13.5 7.2 4.8 4.8-4.8 4.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+ x:'<rect x="4" y="4" width="16" height="16" rx="5" fill="currentColor" fill-opacity=".14"/><path d="m8.8 8.8 6.4 6.4M15.2 8.8l-6.4 6.4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>',
+ files:'<path d="M6.8 3.2h6.8l5 5V19a2 2 0 0 1-2 2H6.8a2 2 0 0 1-2-2V5.2a2 2 0 0 1 2-2Z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.5 3.3V8.3h5" fill="currentColor" fill-opacity=".45" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.3 12.8h7.4M8.3 16.3h4.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+ database:'<ellipse cx="12" cy="6.2" rx="7.2" ry="2.9" fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="1.7"/><path d="M4.8 6.2v11.6c0 1.6 3.2 2.9 7.2 2.9s7.2-1.3 7.2-2.9V6.2" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.7"/><path d="M4.8 12c0 1.6 3.2 2.9 7.2 2.9s7.2-1.3 7.2-2.9" stroke="currentColor" stroke-width="1.7"/><circle cx="16.5" cy="12" r="1" fill="#fff"/>',
+ chart:'<rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.5"/><path d="M7.2 15.6 10.6 12l2.6 2.2 3.8-4.9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="9.3" r="1.7" fill="currentColor"/>',
+ folder:'<path d="M4.2 6.4A2.2 2.2 0 0 1 6.4 4.2h4l1.9 2h5.3a2.2 2.2 0 0 1 2.2 2.2v1.1H4.2V6.4Z" fill="currentColor" fill-opacity=".55"/><path d="M3.6 9.5h16.8l-1.1 8.4a2.2 2.2 0 0 1-2.2 1.9H6.9a2.2 2.2 0 0 1-2.2-1.9L3.6 9.5Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+ upload:'<path d="M12 4.3v10.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="m7.8 8.5 4.2-4.2 4.2 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 16.2v2.1a1.9 1.9 0 0 0 1.9 1.9h11.2a1.9 1.9 0 0 0 1.9-1.9v-2.1" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+ trash:'<path d="M4.8 6.8h14.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.4 6.8V4.8h5.2v2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.4 6.8 7.3 19a2 2 0 0 0 2 1.8h5.4a2 2 0 0 0 2-1.8l.9-12.2" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.7"/><path d="M10.3 10.6v6.2M13.7 10.6v6.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+ map:'<path d="m3.5 6.8 5.4-2.6 6.2 2.6 5.4-2.6v13.6l-5.4 2.6-6.2-2.6-5.4 2.6V6.8Z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.9 4.2v13.6m6.2-11v13.6" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2" fill="#fff"/>',
+ home:'<path d="M12 3.4 3.6 10.4a1.2 1.2 0 0 0 .8 2.1H5.6v6.7a1.8 1.8 0 0 0 1.8 1.8h2.6v-5.3h4v5.3h2.6a1.8 1.8 0 0 0 1.8-1.8v-6.7h1.2a1.2 1.2 0 0 0 .8-2.1L12 3.4Z" fill="currentColor" fill-opacity=".88"/><path d="M9.8 21.1v-5.5h4.4v5.5" fill="rgba(255,255,255,.32)"/>',
+ settings:'<circle cx="12" cy="12" r="3.1" fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="1.9"/><path d="M19.3 14.9a1.5 1.5 0 0 0 .3 1.7l.1.1a1.8 1.8 0 1 1-2.6 2.6l-.1-.1a1.5 1.5 0 0 0-1.7-.3 1.5 1.5 0 0 0-.9 1.4V20.5a1.8 1.8 0 1 1-3.6 0v-.1a1.5 1.5 0 0 0-1-1.4 1.5 1.5 0 0 0-1.7.3l-.1.1a1.8 1.8 0 1 1-2.6-2.6l.1-.1a1.5 1.5 0 0 0 .3-1.7 1.5 1.5 0 0 0-1.4-.9H3.5a1.8 1.8 0 1 1 0-3.6h.1a1.5 1.5 0 0 0 1.4-1 1.5 1.5 0 0 0-.3-1.7l-.1-.1a1.8 1.8 0 1 1 2.6-2.6l.1.1a1.5 1.5 0 0 0 1.7.3 1.5 1.5 0 0 0 .9-1.4V3.5a1.8 1.8 0 1 1 3.6 0v.1a1.5 1.5 0 0 0 1 1.4 1.5 1.5 0 0 0 1.7-.3l.1-.1a1.8 1.8 0 1 1 2.6 2.6l-.1.1a1.5 1.5 0 0 0-.3 1.7 1.5 1.5 0 0 0 1.4.9h.1a1.8 1.8 0 1 1 0 3.6h-.1a1.5 1.5 0 0 0-1.4 1Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7"/>',
+ moon:'<path d="M19.8 15.1A8.1 8.1 0 0 1 8.9 4.2a8.1 8.1 0 1 0 10.9 10.9Z" fill="currentColor" fill-opacity=".92"/><circle cx="16.5" cy="7.5" r="1.1" fill="currentColor" fill-opacity=".55"/>',
+ sun:'<circle cx="12" cy="12" r="4.3" fill="currentColor" fill-opacity=".88"/><circle cx="10.5" cy="10.5" r="1.4" fill="#fff" fill-opacity=".45"/><path d="M12 2.8v2m0 14.4v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2.8 12h2m14.4 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ globe:'<circle cx="12" cy="12" r="8.6" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="4.2" ry="8.6" stroke="currentColor" stroke-width="1.6"/><path d="M3.6 12h16.8M5.4 7.6h13.2M5.4 16.4h13.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+ book:'<path d="M5.6 3.6h10.8a2.4 2.4 0 0 1 2.4 2.4v13.8a1 1 0 0 1-1 1H6.6A2.4 2.4 0 0 1 4.2 18.4V5a1.4 1.4 0 0 1 1.4-1.4Z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.6 7.8h7.2M7.6 11.4h7.2M7.6 15h4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
 };
 
-function putIcon(id,key){
- const el=$(id);
- if(el)el.innerHTML=icons[key]||'';
+function makeGlassIcon(key,extraClass=''){
+ const g=glyphs[key]||glyphs.files;
+ return `<span class="g-ico ${extraClass}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">${g}</svg></span>`;
+}
+function putIcon(id,key,extraClass=''){const el=$(id);if(el)el.innerHTML=makeGlassIcon(key,extraClass);}
+
+if($('brandIcon'))$('brandIcon').innerHTML=brandLogoSvg;
+['searchIcon:search:sm violet','glassIcon:search:sm glass','searchBtnIcon:search:sm glass',
+ 'clearIcon:x:sm glass','filesStatIcon:files:','recordsStatIcon:database:','searchesStatIcon:chart:',
+ 'folderIcon:folder:sm sky','uploadIcon:upload:sm glass','deleteIcon:trash:sm glass','resultIcon:database:sm violet',
+ 'mapIcon:map:sm glass','mapArrowIcon:arrow:sm glass','emptyIcon:search:lg violet','homeNavIcon:home:sm glass',
+ 'searchNavIcon:search:sm glass','filesNavIcon:files:sm glass','settingsNavIcon:settings:sm glass',
+ 'closeSettings:x:sm glass','closeGuide:x:sm glass','guideBtnIcon:book:sm glass','guideTitleIcon:book:sm violet',
+ 'progressFileIcon:files:sm sky'
+].forEach(x=>{const [id,key,cls]=x.split(':');putIcon(id,key,cls||'');});
+
+function attachPressEffects(){
+ const selector='.btn,.icon-btn,.nav,.stat,.segmented button,.file-del-btn,.jump-btn';
+ document.querySelectorAll(selector).forEach(el=>{
+  if(el.dataset.pressBound)return;
+  el.dataset.pressBound='1';
+  el.classList.add('press-target');
+  el.addEventListener('pointerdown',e=>{
+   if(el.disabled)return;
+   const rect=el.getBoundingClientRect();
+   const x=e.clientX?e.clientX-rect.left:rect.width/2;
+   const y=e.clientY?e.clientY-rect.top:rect.height/2;
+   const size=Math.max(rect.width,rect.height,64);
+   el.style.setProperty('--rx',x+'px');
+   el.style.setProperty('--ry',y+'px');
+   el.style.setProperty('--rs',size+'px');
+   el.classList.remove('is-pressed');void el.offsetWidth;el.classList.add('is-pressed');
+   const ripple=document.createElement('span');ripple.className='press-ripple';
+   el.appendChild(ripple);ripple.addEventListener('animationend',()=>ripple.remove(),{once:true});
+  });
+  const release=()=>el.classList.remove('is-pressed');
+  el.addEventListener('pointerup',release);el.addEventListener('pointerleave',release);el.addEventListener('pointercancel',release);
+ });
 }
 
-[
- 'brandIcon:logo','searchIcon:search','glassIcon:search',
- 'searchBtnIcon:search','clearIcon:x',
- 'filesStatIcon:files','recordsStatIcon:database',
- 'searchesStatIcon:chart','folderIcon:folder',
- 'uploadIcon:upload','deleteIcon:trash',
- 'resultIcon:database','mapIcon:map','mapArrowIcon:arrow',
- 'emptyIcon:empty','homeNavIcon:home',
- 'searchNavIcon:search','filesNavIcon:files',
- 'settingsNavIcon:settings','closeSettings:close',
- 'progressFileIcon:files'
-].forEach(x=>{
- const [id,key]=x.split(':');
- putIcon(id,key);
-});
+function syncNavIndicator(index=activeNavIndex){
+ const nav=$('navIndicator'),bar=document.querySelector('.bottom');
+ if(!nav||!bar||getComputedStyle(bar).display==='none')return;
+ const buttons=Array.from(bar.querySelectorAll('.nav'));
+ const target=buttons[index]||buttons[0];
+ if(!target)return;
+ nav.style.width=`${target.offsetWidth}px`;
+ nav.style.transform=`translate3d(${target.offsetLeft}px,0,0)`;
+}
 
-/* العدادات التصاعدية */
-const counterFrames=new WeakMap();
-
-function animateCounter(el,target){
+function pulseSection(id){
+ const el=$(id);if(!el)return;
+ el.classList.remove('section-pulse');void el.offsetWidth;el.classList.add('section-pulse');
+ setTimeout(()=>el.classList.remove('section-pulse'),950);
+}
+function setCounter(el,target){
  if(!el)return;
- target=Math.max(0,Number(target)||0);
- const old=counterFrames.get(el);
- if(old)cancelAnimationFrame(old);
- const current=Number(el.dataset.current||0);
- const duration=650;
- const start=performance.now();
-
- function frame(now){
-  const progress=Math.min(1,(now-start)/duration);
-  const eased=1-Math.pow(1-progress,3);
-  const value=Math.round(current+(target-current)*eased);
-  el.textContent=value.toLocaleString(language==='ar'?'ar':'en-US');
-  if(progress<1){
-   counterFrames.set(el,requestAnimationFrame(frame));
-  }else{
-   el.dataset.current=String(target);
-   el.textContent=target.toLocaleString(language==='ar'?'ar':'en-US');
-   counterFrames.delete(el);
-  }
- }
- el.classList.remove('count-animate');
- void el.offsetWidth;
- el.classList.add('count-animate');
- counterFrames.set(el,requestAnimationFrame(frame));
+ el.textContent=Math.max(0,Number(target)||0).toLocaleString(language==='ar'?'ar':'en-US');
 }
-
-/* قراءة البيانات */
-function norm(v){
- return String(v??'').trim().toLowerCase()
- .replace(/[\s_\-ـ:：()（）{}.,]/g,'')
- .replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
-}
-function digits(v){
- return String(v??'').trim()
- .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
- .replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
-}
+function norm(v){return String(v??'').trim().toLowerCase().replace(/[\s_\-ـ:：()（）{}.,]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');}
+function digits(v){return String(v??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));}
 function findCol(headers,kind){
  const normalized=headers.map(norm);
  if(kind==='meter'){
   const preferred=['newmeternumber','newmeterno','newmeterid','newmeter'];
-  for(const k of preferred){
-   const i=normalized.findIndex(h=>h===k);
-   if(i>=0)return i;
-  }
-  for(const k of preferred){
-   const i=normalized.findIndex(h=>h.includes(k));
-   if(i>=0)return i;
-  }
+  for(const k of preferred){const i=normalized.findIndex(h=>h===k);if(i>=0)return i;}
+  for(const k of preferred){const i=normalized.findIndex(h=>h.includes(k));if(i>=0)return i;}
   const fallback=['meternumber','meterno','meterid','serialnumber','serialno','رقمالعداد','العداد'];
-  for(const k of fallback){
-   const i=normalized.findIndex(h=>h===k);
-   if(i>=0)return i;
-  }
-  for(const k of fallback){
-   const i=normalized.findIndex(h=>h.includes(k));
-   if(i>=0)return i;
-  }
+  for(const k of fallback){const i=normalized.findIndex(h=>h===k);if(i>=0)return i;}
+  for(const k of fallback){const i=normalized.findIndex(h=>h.includes(k));if(i>=0)return i;}
   return -1;
  }
- const keys={
-  sub:['subscriptionnumber','subscriptionno','subscriptionid','accountnumber','accountno','رقمالاشتراك','الاشتراك','رقمالحساب','رقمالخدمه','servicepoint'],
-  coord:['coordinates','coordinate','gps','latlong','الاحداثيات','احداثيات','الموقع','location']
- }[kind]||[];
- for(const k of keys){
-  const i=normalized.findIndex(h=>h===k);
-  if(i>=0)return i;
- }
- for(const k of keys){
-  const i=normalized.findIndex(h=>h.includes(k));
-  if(i>=0)return i;
- }
+ const keys={sub:['subscriptionnumber','subscriptionno','subscriptionid','accountnumber','accountno','رقمالاشتراك','الاشتراك','رقمالحساب','رقمالخدمه','servicepoint'],coord:['coordinates','coordinate','gps','latlong','الاحداثيات','احداثيات','الموقع','location']}[kind]||[];
+ for(const k of keys){const i=normalized.findIndex(h=>h===k);if(i>=0)return i;}
+ for(const k of keys){const i=normalized.findIndex(h=>h.includes(k));if(i>=0)return i;}
  return -1;
 }
-function appendItems(target,source){
- for(let i=0;i<source.length;i++)target.push(source[i]);
-}
+function appendItems(target,source){for(let i=0;i<source.length;i++)target.push(source[i]);}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
-/* IndexedDB - نفس اسم قاعدة البيانات والمخزن */
 function openDB(){
  return new Promise((resolve,reject)=>{
   const r=indexedDB.open(DB_NAME,1);
-  r.onupgradeneeded=()=>{
-   const db=r.result;
-   if(!db.objectStoreNames.contains(STORE)){
-    db.createObjectStore(STORE,{keyPath:'_key'});
-   }
-  };
-  r.onsuccess=()=>resolve(r.result);
-  r.onerror=()=>reject(r.error);
+  r.onupgradeneeded=()=>{const db=r.result;if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE,{keyPath:'_key'});};
+  r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);
  });
 }
 async function saveRecords(){
  const db=await openDB();
  try{
   await new Promise((resolve,reject)=>{
-   const tx=db.transaction(STORE,'readwrite');
-   const s=tx.objectStore(STORE);
-   s.clear();
-   for(let i=0;i<records.length;i++){
-    s.put({...records[i],_key:String(i)});
-   }
-   tx.oncomplete=resolve;
-   tx.onerror=()=>reject(tx.error);
-   tx.onabort=()=>reject(tx.error||new Error('Database transaction aborted'));
+   const tx=db.transaction(STORE,'readwrite');const s=tx.objectStore(STORE);s.clear();
+   for(let i=0;i<records.length;i++)s.put({...records[i],_key:String(i)});
+   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Abort'));
   });
  }finally{db.close();}
 }
 async function loadRecords(){
  try{
   const db=await openDB();
-  try{
-   records=await new Promise((resolve,reject)=>{
-    const r=db.transaction(STORE).objectStore(STORE).getAll();
-    r.onsuccess=()=>resolve(r.result||[]);
-    r.onerror=()=>reject(r.error);
-   });
-  }finally{db.close();}
+  try{records=await new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error);});}
+  finally{db.close();}
   records.forEach(r=>delete r._key);
-  filesLoaded=new Set(records.map(r=>r._file).filter(Boolean)).size;
-  updateStats();
-  if(records.length){
-   $('fileStatus').textContent=tr(
-    'تم استرجاع البيانات المحفوظة من هذا الجهاز.',
-    'Saved records restored from this device.'
-   );
-   renderTags([...new Set(records.map(r=>r._file).filter(Boolean))]);
-  }else{
-   $('fileStatus').textContent=tr(
-    'لم تتم إضافة ملفات بعد.',
-    'No files have been added yet.'
-   );
-  }
- }catch(e){
-  console.error(e);
-  $('fileStatus').textContent=tr(
-   'تعذر استرجاع البيانات المحفوظة.',
-   'Could not restore saved records.'
-  );
- }
+  updateStatsAndFiles();
+  $('fileStatus').textContent=records.length
+   ?tr('تم استرجاع البيانات المحفوظة من هذا الجهاز.','Saved records restored from this device.')
+   :tr('لم تتم إضافة ملفات بعد.','No files have been added yet.');
+ }catch(e){console.error(e);}
 }
-function updateStats(){
- animateCounter($('fileCount'),filesLoaded);
- animateCounter($('recordCount'),records.length);
- animateCounter($('searchCount'),searches);
+function updateStatsAndFiles(){
+ const counts=new Map();
+ records.forEach(r=>{if(r._file)counts.set(r._file,(counts.get(r._file)||0)+1);});
+ filesLoaded=counts.size;
+ setCounter($('fileCount'),filesLoaded);
+ setCounter($('recordCount'),records.length);
+ setCounter($('searchCount'),searches);
+ renderFileList(counts);
 }
-function renderTags(names){
- $('fileTags').innerHTML=names.map(n=>
-  `<span class="tag">${escapeHtml(n)}</span>`
- ).join('');
+function renderFileList(counts){
+ const box=$('fileTags');
+ if(!counts.size){box.innerHTML='';return;}
+ box.innerHTML=Array.from(counts.entries()).map(([name,cnt])=>`
+  <div class="file-row">
+   <div class="file-row-info">${makeGlassIcon('files','sm violet')}<span class="file-row-name" title="${escapeHtml(name)}">${escapeHtml(name)}</span></div>
+   <span class="file-row-count">${cnt.toLocaleString(language==='ar'?'ar':'en-US')} ${tr('سجل','rec')}</span>
+   <button class="file-del-btn" type="button" data-file="${escapeHtml(name)}" title="${tr('حذف هذا الملف','Delete this file')}" aria-label="${tr('حذف هذا الملف','Delete this file')}">${makeGlassIcon('trash','sm danger')}</button>
+  </div>
+ `).join('');
+ box.querySelectorAll('.file-del-btn').forEach(btn=>btn.addEventListener('click',()=>deleteSingleFile(btn.dataset.file)));
+ attachPressEffects();
 }
-function escapeHtml(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
+async function deleteSingleFile(fileName){
+ if(importing||!fileName)return;
+ if(!confirm(tr('هل تريد حذف الملف: ','Delete file: ')+fileName+' ؟'))return;
+ try{
+  records=records.filter(r=>r._file!==fileName);
+  await saveRecords();updateStatsAndFiles();
+  $('fileStatus').textContent=tr('تم حذف الملف: ','Deleted file: ')+fileName;
+  $('resultCard').style.display='none';$('emptyCard').style.display='block';
+ }catch(err){console.error(err);$('fileStatus').textContent=tr('تعذر حذف الملف.','Could not delete file.');}
 }
 
-/* استخراج الصفوف والسجلات */
 function rowsToRecords(rows,fileName,sheetName){
- const added=[];
- if(!rows||!rows.length)return added;
- let headerIndex=0;
- let best=-1;
-
+ const added=[];if(!rows||!rows.length)return added;
+ let headerIndex=0,best=-1;
  for(let i=0;i<Math.min(rows.length,25);i++){
   const hs=(rows[i]||[]).map(norm);
-  const newScore=['subno','lat','longt','meternumber']
-   .filter(k=>hs.includes(k)).length*3;
-  const oldScore=
-   (findCol(hs,'sub')>=0?1:0)+
-   (findCol(hs,'meter')>=0?1:0)+
-   (hs.some(h=>h.includes('latitude')||h==='lat')?1:0)+
-   (hs.some(h=>h.includes('longitude')||h==='lon')?1:0);
-  const score=Math.max(newScore,oldScore);
-  if(score>best){best=score;headerIndex=i;}
+  const newScore=['subno','lat','longt','meternumber'].filter(k=>hs.includes(k)).length*3;
+  const oldScore=(findCol(hs,'sub')>=0?1:0)+(findCol(hs,'meter')>=0?1:0)+(hs.some(h=>h.includes('latitude')||h==='lat')?1:0)+(hs.some(h=>h.includes('longitude')||h==='lon')?1:0);
+  const score=Math.max(newScore,oldScore);if(score>best){best=score;headerIndex=i;}
  }
-
  const headers=rows[headerIndex]||[];
- const newSub=headers.findIndex(h=>norm(h)==='subno');
- const newLat=headers.findIndex(h=>norm(h)==='lat');
- const newLon=headers.findIndex(h=>norm(h)==='longt');
- const newMeter=headers.findIndex(h=>norm(h)==='meternumber');
-
+ const newSub=headers.findIndex(h=>norm(h)==='subno'),newLat=headers.findIndex(h=>norm(h)==='lat'),newLon=headers.findIndex(h=>norm(h)==='longt'),newMeter=headers.findIndex(h=>norm(h)==='meternumber');
  if(newSub>=0&&newLat>=0&&newLon>=0&&newMeter>=0){
   for(let i=headerIndex+1;i<rows.length;i++){
-   const row=rows[i]||[];
-   const sub=String(row[newSub]??'').trim();
-   if(!sub)continue;
-   const lat=String(row[newLat]??'').trim();
-   const lon=String(row[newLon]??'').trim();
-   const meter=String(row[newMeter]??'').trim();
-   added.push({
-    subscription:sub,meter,
-    coordinates:lat&&lon?lat+', '+lon:'',
-    _file:fileName,_sheet:sheetName
-   });
+   const row=rows[i]||[],sub=String(row[newSub]??'').trim();if(!sub)continue;
+   const lat=String(row[newLat]??'').trim(),lon=String(row[newLon]??'').trim(),meter=String(row[newMeter]??'').trim();
+   added.push({subscription:sub,meter,coordinates:lat&&lon?lat+', '+lon:'',_file:fileName,_sheet:sheetName});
   }
   return added;
  }
-
- const si=findCol(headers,'sub');
- const mi=findCol(headers,'meter');
- const ci=findCol(headers,'coord');
- const lat=headers.findIndex(h=>{
-  const x=norm(h);
-  return x==='latitude'||x==='lat'||x.includes('latitudecaptured')||x==='خطالعرض';
- });
- const lon=headers.findIndex(h=>{
-  const x=norm(h);
-  return x==='longitude'||x==='long'||x==='lon'||x.includes('longitudecaptured')||x==='خطالطول';
- });
+ const si=findCol(headers,'sub'),mi=findCol(headers,'meter'),ci=findCol(headers,'coord');
+ const lat=headers.findIndex(h=>{const x=norm(h);return x==='latitude'||x==='lat'||x.includes('latitudecaptured')||x==='خطالعرض';});
+ const lon=headers.findIndex(h=>{const x=norm(h);return x==='longitude'||x==='long'||x==='lon'||x.includes('longitudecaptured')||x==='خطالطول';});
  if(si<0)return added;
-
  for(let i=headerIndex+1;i<rows.length;i++){
-  const row=rows[i]||[];
-  const sub=String(row[si]??'').trim();
-  if(!sub)continue;
+  const row=rows[i]||[],sub=String(row[si]??'').trim();if(!sub)continue;
   const meter=mi>=0?String(row[mi]??'').trim():'';
   let coord=ci>=0?String(row[ci]??'').trim():'';
-  if(!coord&&lat>=0&&lon>=0){
-   const la=String(row[lat]??'').trim();
-   const lo=String(row[lon]??'').trim();
-   if(la&&lo)coord=la+', '+lo;
-  }
-  if(!coord){
-   const vals=row.map(v=>String(v??'').trim());
-   const pair=vals.find(v=>
-    /^-?\d{1,2}(?:\.\d+)?\s*[,،]\s*-?\d{1,3}(?:\.\d+)?$/.test(v)
-   );
-   if(pair)coord=pair;
-  }
-  added.push({
-   subscription:sub,meter,coordinates:coord,
-   _file:fileName,_sheet:sheetName
-  });
+  if(!coord&&lat>=0&&lon>=0){const la=String(row[lat]??'').trim(),lo=String(row[lon]??'').trim();if(la&&lo)coord=la+', '+lo;}
+  if(!coord){const pair=row.map(v=>String(v??'').trim()).find(v=>/^-?\d{1,2}(?:\.\d+)?\s*[,،]\s*-?\d{1,3}(?:\.\d+)?$/.test(v));if(pair)coord=pair;}
+  added.push({subscription:sub,meter,coordinates:coord,_file:fileName,_sheet:sheetName});
  }
  return added;
 }
-function textToRows(text){
- return text.split(/\r?\n/)
- .map(line=>line.split(/\t+|\s{2,}|[|;]/).map(x=>x.trim()).filter(Boolean))
- .filter(r=>r.length);
-}
+function textToRows(text){return text.split(/\r?\n/).map(line=>line.split(/\t+|\s{2,}|[|;]/).map(x=>x.trim()).filter(Boolean)).filter(r=>r.length);}
 
-/* قراءة الملفات */
 async function parseFile(file){
- const data=await file.arrayBuffer();
- const name=file.name.toLowerCase();
- const added=[];
-
+ const data=await file.arrayBuffer(),name=file.name.toLowerCase(),added=[];
  if(/\.(xlsx|xls|xlsm|csv)$/.test(name)){
-  if(typeof XLSX==='undefined')throw new Error('Excel reader unavailable. Check internet connection.');
+  if(typeof XLSX==='undefined')throw new Error('Excel reader unavailable.');
   const wb=XLSX.read(data,{type:'array',raw:false,cellText:true,cellNF:true});
   for(const sheetName of wb.SheetNames){
-   const sheet=wb.Sheets[sheetName];
-   const rows=XLSX.utils.sheet_to_json(sheet,{
-    header:1,defval:'',raw:false,blankrows:false
-   });
+   const rows=XLSX.utils.sheet_to_json(wb.Sheets[sheetName],{header:1,defval:'',raw:false,blankrows:false});
    appendItems(added,rowsToRecords(rows,file.name,sheetName));
   }
   return added;
  }
-
  if(name.endsWith('.docx')){
   if(typeof mammoth==='undefined')throw new Error('Word reader unavailable');
   const result=await mammoth.convertToHtml({arrayBuffer:data});
   const doc=new DOMParser().parseFromString(result.value,'text/html');
   const tables=Array.from(doc.querySelectorAll('table'));
-  if(tables.length){
-   for(let i=0;i<tables.length;i++){
-    const rows=Array.from(tables[i].querySelectorAll('tr')).map(tr=>
-     Array.from(tr.querySelectorAll('th,td')).map(c=>c.textContent.trim())
-    );
-    appendItems(added,rowsToRecords(rows,file.name,'Table '+(i+1)));
-   }
+  for(let i=0;i<tables.length;i++){
+   const rows=Array.from(tables[i].querySelectorAll('tr')).map(tr=>Array.from(tr.querySelectorAll('th,td')).map(c=>c.textContent.trim()));
+   appendItems(added,rowsToRecords(rows,file.name,'Table '+(i+1)));
   }
   if(!added.length){
-   const lines=doc.body.innerText.split(/\r?\n/)
-    .map(x=>x.trim()).filter(Boolean);
+   const lines=doc.body.innerText.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
    appendItems(added,rowsToRecords(textToRows(lines.join('\n')),file.name,'Document text'));
   }
   return added;
  }
-
  if(name.endsWith('.pdf')){
   if(typeof pdfjsLib==='undefined')throw new Error('PDF reader unavailable');
-  pdfjsLib.GlobalWorkerOptions.workerSrc=
-   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   const pdf=await pdfjsLib.getDocument({data:new Uint8Array(data)}).promise;
   for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){
-   const page=await pdf.getPage(pageNo);
-   const content=await page.getTextContent();
-   const lines={};
-   content.items.forEach(item=>{
-    if(!item.str||!item.str.trim())return;
-    const y=Math.round(item.transform[5]/3)*3;
-    (lines[y]||(lines[y]=[])).push({x:item.transform[4],text:item.str.trim()});
-   });
-   const rows=Object.keys(lines)
-    .sort((a,b)=>Number(b)-Number(a))
-    .map(y=>lines[y].sort((a,b)=>a.x-b.x).map(v=>v.text));
+   const page=await pdf.getPage(pageNo),content=await page.getTextContent(),lines={};
+   content.items.forEach(item=>{if(!item.str||!item.str.trim())return;const y=Math.round(item.transform[5]/3)*3;(lines[y]||(lines[y]=[])).push({x:item.transform[4],text:item.str.trim()});});
+   const rows=Object.keys(lines).sort((a,b)=>Number(b)-Number(a)).map(y=>lines[y].sort((a,b)=>a.x-b.x).map(v=>v.text));
    appendItems(added,rowsToRecords(rows,file.name,'Page '+pageNo));
   }
   return added;
@@ -1325,444 +966,225 @@ async function parseFile(file){
  throw new Error('Unsupported file type');
 }
 
-/* شريط تقدم الاستيراد */
+function clearProgressTimer(){if(progressHideTimer){clearTimeout(progressHideTimer);progressHideTimer=null;}}
 function setImportProgress(percent,completed,total,count,fileName,title,state){
+ clearProgressTimer();
+ const box=$('importProgress');box.classList.remove('leaving');box.classList.add('show');
  const p=Math.max(0,Math.min(100,percent));
- $('importProgress').classList.add('show');
- $('progressPercent').textContent=Math.round(p)+'%';
- $('progressFill').style.width=p+'%';
+ $('progressPercent').textContent=Math.round(p)+'%';$('progressFill').style.width=p+'%';
  $('progressFileCount').textContent=tr('الملفات: ','Files: ')+completed+' / '+total;
- $('progressRecordCount').textContent=
-  tr('السجلات: ','Records: ')+Number(count||0).toLocaleString('en-US');
+ $('progressRecordCount').textContent=tr('السجلات: ','Records: ')+Number(count||0).toLocaleString('en-US');
  $('progressFileName').textContent=fileName||'—';
  $('progressTitle').textContent=title||tr('جاري معالجة الملفات...','Processing files...');
  $('progressState').textContent=state||tr('جاري العمل','Working');
- $('progressSpinner').style.display=p>=100?'none':'block';
- $('progressCheck').style.display='none';
+ $('progressSpinner').style.display=p>=100?'none':'block';$('progressCheck').style.display='none';
  $('progressTitle').classList.remove('progress-success','progress-error');
- $('progressFill').style.background='linear-gradient(90deg,#2878e8,#8955dc,#19b9ae)';
 }
 function finishImportProgress(success,message,count,total){
- $('progressSpinner').style.display='none';
- $('progressCheck').style.display=success?'inline':'none';
+ clearProgressTimer();
+ const box=$('importProgress');box.classList.remove('leaving');box.classList.add('show');
+ $('progressSpinner').style.display='none';$('progressCheck').style.display=success?'inline':'none';
  $('progressTitle').textContent=message;
  $('progressTitle').classList.toggle('progress-success',success);
  $('progressTitle').classList.toggle('progress-error',!success);
  $('progressPercent').textContent=success?'100%':'!';
  $('progressState').textContent=success?tr('اكتمل','Completed'):tr('تعذر الإكمال','Failed');
- $('progressRecordCount').textContent=
-  tr('السجلات: ','Records: ')+Number(count||0).toLocaleString('en-US');
+ $('progressRecordCount').textContent=tr('السجلات: ','Records: ')+Number(count||0).toLocaleString('en-US');
  $('progressFileCount').textContent=tr('الملفات: ','Files: ')+total+' / '+total;
  $('progressFill').style.width=success?'100%':'0%';
- if(!success)$('progressFill').style.background='var(--danger)';
+ if(success){
+  progressHideTimer=setTimeout(()=>{
+   box.classList.add('leaving');box.classList.remove('show');
+   progressHideTimer=setTimeout(()=>box.classList.remove('leaving'),460);
+  },1300);
+ }
 }
 
-/* رفع الملفات والحفظ */
 $('excelFiles').addEventListener('change',async e=>{
  if(importing)return;
- const files=Array.from(e.target.files||[]);
- if(!files.length)return;
-
- importing=true;
- $('excelFiles').disabled=true;
- $('forgetBtn').disabled=true;
- $('fileStatus').textContent=tr('جارٍ بدء عملية الاستيراد...','Starting import...');
-
+ const files=Array.from(e.target.files||[]);if(!files.length)return;
+ importing=true;$('excelFiles').disabled=true;$('forgetBtn').disabled=true;
  let all=[],ok=[],failed=[];
- setImportProgress(2,0,files.length,0,files[0].name,
-  tr('جاري تجهيز الملفات...','Preparing files...'),tr('بدء','Starting'));
-
+ setImportProgress(2,0,files.length,0,files[0].name,tr('جاري تجهيز الملفات...','Preparing files...'),tr('بدء','Starting'));
  try{
   for(let i=0;i<files.length;i++){
-   const f=files[i];
-   const base=(i/files.length)*88;
-   setImportProgress(Math.max(3,base+2),i,files.length,all.length,f.name,
-    tr('جاري فحص الملف ','Checking file ')+(i+1)+' / '+files.length,
-    tr('فحص الملف','Checking'));
-   $('fileStatus').textContent=
-    tr('جارٍ فحص الملف ','Checking file ')+(i+1)+' / '+files.length+': '+f.name;
-
-   try{
-    const a=await parseFile(f);
-    if(a.length){appendItems(all,a);ok.push(f.name);}
-    else{
-     failed.push(f.name+' — '+tr(
-      'لم يتم العثور على أعمدة اشتراك معروفة',
-      'No recognized subscription column'
-     ));
-    }
-   }catch(err){
-    console.error('File import error:',f.name,err);
-    failed.push(f.name+' — '+(err.message||'Read error'));
-   }
-
-   const percent=Math.min(88,((i+1)/files.length)*88);
-   setImportProgress(percent,i+1,files.length,all.length,f.name,
-    tr('تمت معالجة الملف ','Processed file ')+(i+1)+' / '+files.length,
-    tr('تمت المعالجة','Processed'));
-   await new Promise(resolve=>setTimeout(resolve,30));
+   const f=files[i],base=(i/files.length)*88;
+   setImportProgress(Math.max(3,base+2),i,files.length,all.length,f.name,tr('جاري فحص الملف ','Checking file ')+(i+1)+' / '+files.length,tr('فحص الملف','Checking'));
+   try{const a=await parseFile(f);if(a.length){appendItems(all,a);ok.push(f.name);}else failed.push(f.name);}
+   catch(err){failed.push(f.name+' — '+(err.message||'Read error'));}
+   setImportProgress(Math.min(88,((i+1)/files.length)*88),i+1,files.length,all.length,f.name,tr('تمت معالجة الملف ','Processed file ')+(i+1)+' / '+files.length,tr('تمت المعالجة','Processed'));
+   await new Promise(r=>setTimeout(r,30));
   }
-
   if(all.length){
-   setImportProgress(91,files.length,files.length,all.length,
-    tr('تجهيز قاعدة البيانات','Preparing database'),
-    tr('جاري تجهيز السجلات للحفظ...','Preparing records for saving...'),
-    tr('تجهيز الحفظ','Preparing save'));
-
-   const names=new Set(ok);
-   const previousRecords=records;
-   const candidate=records.filter(r=>!names.has(r._file));
-   appendItems(candidate,all);
-
-   $('fileStatus').textContent=tr(
-    'تم استخراج السجلات. جارٍ حفظ البيانات...',
-    'Records extracted. Saving data...'
-   );
-
-   setImportProgress(95,files.length,files.length,all.length,
-    tr('حفظ البيانات','Saving data'),
-    tr('جاري حفظ البيانات على جهازك...','Saving data on your device...'),
-    tr('حفظ محلي','Local save'));
-
-   try{
-    records=candidate;
-    await saveRecords();
-    filesLoaded=new Set(records.map(r=>r._file).filter(Boolean)).size;
-    updateStats();
-    renderTags([...new Set(records.map(r=>r._file).filter(Boolean))]);
-
-    $('fileStatus').textContent=
-     tr('تم تحميل ','Loaded ')+ok.length+
-     tr(' ملف وإضافة ',' file(s), added ')+
-     all.length.toLocaleString('en-US')+
-     tr(' سجل. الإجمالي: ',' records. Total: ')+
-     records.length.toLocaleString('en-US');
-
-    finishImportProgress(true,
-     tr('اكتمل الرفع والحفظ بنجاح','Upload and saving completed successfully'),
-     all.length,files.length);
-   }catch(err){
-    console.error('Save error:',err);
-    records=previousRecords;
-    filesLoaded=new Set(records.map(r=>r._file).filter(Boolean)).size;
-    updateStats();
-    finishImportProgress(false,
-     tr('تمت القراءة لكن تعذر الحفظ','Read completed but saving failed'),
-     all.length,files.length);
-    $('fileStatus').textContent=
-     tr('تمت القراءة لكن تعذر حفظ البيانات محلياً: ',
-        'Read complete, but local saving failed: ')+(err.message||'Storage error');
-   }
+   const names=new Set(ok),candidate=records.filter(r=>!names.has(r._file));
+   appendItems(candidate,all);records=candidate;
+   await saveRecords();updateStatsAndFiles();
+   $('fileStatus').textContent=tr('تم تحميل ','Loaded ')+ok.length+tr(' ملف. الإجمالي: ',' file(s). Total: ')+records.length.toLocaleString('en-US');
+   finishImportProgress(true,tr('اكتمل الرفع والحفظ بنجاح','Upload completed'),all.length,files.length);
   }else{
-   finishImportProgress(false,
-    tr('لم يتم استخراج أي سجلات','No records were extracted'),0,files.length);
-   $('fileStatus').textContent=
-    tr('لم يتم استخراج سجلات من الملفات المختارة. ',
-       'No records could be extracted. ')+failed.join(' | ');
-  }
-
-  if(failed.length&&all.length){
-   $('fileStatus').textContent+=' '+
-    tr('ملفات لم تُقرأ: ','Files not read: ')+failed.join(' | ');
+   finishImportProgress(false,tr('لم يتم استخراج أي سجلات','No records extracted'),0,files.length);
+   $('fileStatus').textContent=failed.join(' | ');
   }
  }catch(err){
-  console.error('Import process error:',err);
-  finishImportProgress(false,
-   tr('حدث خطأ أثناء المعالجة','Processing error'),all.length,files.length);
-  $('fileStatus').textContent=
-   tr('حدث خطأ أثناء معالجة الملفات: ',
-      'An error occurred while processing files: ')+(err.message||'Unknown error');
- }finally{
-  importing=false;
-  $('excelFiles').disabled=false;
-  $('forgetBtn').disabled=false;
-  e.target.value='';
- }
+  finishImportProgress(false,tr('حدث خطأ أثناء المعالجة','Processing error'),all.length,files.length);
+  $('fileStatus').textContent=err.message||'Error';
+ }finally{importing=false;$('excelFiles').disabled=false;$('forgetBtn').disabled=false;e.target.value='';}
 });
 
-/* البحث */
 function findCoordinate(text){
  const s=String(text||'').replace(/[،;]/g,',');
  const m=s.match(/(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)/);
- if(m){
-  const lat=Number(m[1]),lon=Number(m[2]);
-  if(Math.abs(lat)<=90&&Math.abs(lon)<=180)return [lat,lon];
- }
+ if(m){const lat=Number(m[1]),lon=Number(m[2]);if(Math.abs(lat)<=90&&Math.abs(lon)<=180)return [lat,lon];}
  return null;
 }
-
 function doSearch(){
  const q=digits($('subscription').value).trim();
- searches++;
- updateStats();
-
- $('resultCard').style.display='none';
- $('resultCard').classList.remove('show-result');
- $('emptyCard').style.display='block';
-
- if(!q){
-  $('searchStatus').textContent=tr('اكتب رقم الاشتراك أولاً.','Enter a subscription number first.');
-  $('subscription').focus();
-  return;
- }
-
+ searches++;setCounter($('searchCount'),searches);
+ $('resultCard').style.display='none';$('resultCard').classList.remove('show-result');$('emptyCard').style.display='block';
+ if(!q){$('searchStatus').textContent=tr('اكتب رقم الاشتراك أولاً.','Enter a subscription number first.');$('subscription').focus();return;}
  const found=records.find(r=>digits(r.subscription).trim()===q);
-
- if(!found){
-  $('searchStatus').textContent=tr(
-   'لم يتم العثور على رقم الاشتراك في البيانات المحملة.',
-   'Subscription number not found in loaded data.'
-  );
-  return;
- }
-
+ if(!found){$('searchStatus').textContent=tr('لم يتم العثور على رقم الاشتراك.','Subscription not found.');return;}
  $('outSub').textContent=found.subscription||'—';
  $('outMeter').textContent=found.meter||tr('غير متوفر','Not available');
  $('outCoords').textContent=found.coordinates||tr('غير متوفرة','Not available');
-
- const pair=findCoordinate(found.coordinates);
- const link=$('mapLink');
-
- if(pair){
-  link.href='https://www.google.com/maps/search/?api=1&query='+
-   encodeURIComponent(pair[0]+','+pair[1]);
-  link.classList.remove('hidden');
- }else{
-  link.href='#';
-  link.classList.add('hidden');
- }
-
- $('sourceInfo').textContent=
-  tr('مصدر البيانات: ','Source: ')+(found._file||'—')+
-  ' · '+tr('الورقة: ','Sheet: ')+(found._sheet||'—');
-
- $('resultCard').style.display='block';
- $('emptyCard').style.display='none';
+ const pair=findCoordinate(found.coordinates),link=$('mapLink');
+ if(pair){link.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(pair[0]+','+pair[1]);link.classList.remove('hidden');}
+ else{link.href='#';link.classList.add('hidden');}
+ $('sourceInfo').textContent=tr('مصدر البيانات: ','Source: ')+(found._file||'—')+' · '+tr('الورقة: ','Sheet: ')+(found._sheet||'—');
+ $('resultCard').style.display='block';$('emptyCard').style.display='none';
  $('searchStatus').textContent=tr('اكتمل البحث.','Search completed.');
-
- // إعادة تشغيل حركة ظهور النتيجة
- void $('resultCard').offsetWidth;
- $('resultCard').classList.add('show-result');
-
- // الانتقال مباشرة إلى نتيجة البحث
- setTimeout(()=>{
-  $('resultCard').scrollIntoView({behavior:'smooth',block:'start'});
- },80);
+ void $('resultCard').offsetWidth;$('resultCard').classList.add('show-result');
+ setTimeout(()=>{$('resultCard').scrollIntoView({behavior:'smooth',block:'start'});pulseSection('resultCard');},80);
 }
-
 $('searchBtn').addEventListener('click',doSearch);
-$('subscription').addEventListener('keydown',e=>{
- if(e.key==='Enter')doSearch();
-});
-
+$('subscription').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
 $('clearBtn').addEventListener('click',()=>{
- $('subscription').value='';
- $('resultCard').style.display='none';
- $('resultCard').classList.remove('show-result');
- $('emptyCard').style.display='block';
- $('searchStatus').textContent=tr('تم مسح البحث.','Search cleared.');
- $('subscription').focus();
+ $('subscription').value='';$('resultCard').style.display='none';$('resultCard').classList.remove('show-result');
+ $('emptyCard').style.display='block';$('searchStatus').textContent=tr('تم مسح البحث.','Search cleared.');$('subscription').focus();
 });
 
-/* زر الخرائط */
-$('mapLink').addEventListener('click',e=>{
- const href=$('mapLink').getAttribute('href');
- if(!href||href==='#'){
-  e.preventDefault();
-  return;
- }
-});
-
-/* حذف البيانات */
 $('forgetBtn').addEventListener('click',async()=>{
  if(importing)return;
- if(!confirm(tr(
-  'هل تريد حذف جميع البيانات المحفوظة من هذا الجهاز؟',
-  'Delete all saved data from this device?'
- )))return;
-
- try{
-  const db=await openDB();
-  await new Promise((resolve,reject)=>{
-   const tx=db.transaction(STORE,'readwrite');
-   tx.objectStore(STORE).clear();
-   tx.oncomplete=resolve;
-   tx.onerror=()=>reject(tx.error);
-   tx.onabort=()=>reject(tx.error);
-  });
-  db.close();
-
-  records=[];
-  filesLoaded=0;
-  updateStats();
-  $('fileTags').innerHTML='';
-  $('fileStatus').textContent=tr('تم حذف البيانات المحفوظة.','Saved data deleted.');
-  $('resultCard').style.display='none';
-  $('emptyCard').style.display='block';
-  $('importProgress').classList.remove('show');
- }catch(err){
-  console.error(err);
-  $('fileStatus').textContent=tr('تعذر حذف البيانات.','Could not delete saved data.');
- }
+ if(!confirm(tr('هل تريد حذف جميع البيانات المحفوظة من هذا الجهاز؟','Delete all saved data?')))return;
+ clearProgressTimer();
+ const db=await openDB();
+ await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).clear();tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
+ db.close();
+ records=[];updateStatsAndFiles();
+ $('fileStatus').textContent=tr('تم حذف البيانات المحفوظة.','Saved data deleted.');
+ $('resultCard').style.display='none';$('emptyCard').style.display='block';
+ $('importProgress').classList.remove('show','leaving');
 });
 
-/* اللغة */
 function tr(ar,en){return language==='ar'?ar:en;}
-
 function applyLanguage(){
- document.documentElement.lang=language;
- document.documentElement.dir=language==='ar'?'rtl':'ltr';
-
- document.querySelectorAll('[data-ar]').forEach(el=>{
-  const value=el.getAttribute('data-'+language);
-  if(value!==null)el.textContent=value;
- });
-
+ document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-ar]').forEach(el=>{const v=el.getAttribute('data-'+language);if(v!==null)el.textContent=v;});
  $('subscription').placeholder=tr('أدخل رقم الاشتراك هنا','Enter subscription number');
  $('localPill').textContent=tr('● بحث محلي','● Local search');
-
- $('languageQuick').innerHTML=icons.globe;
- $('languageQuick').title=language==='ar'?'التبديل إلى الإنجليزية':'Switch to Arabic';
- $('languageQuick').setAttribute('aria-label',$('languageQuick').title);
-
+ $('languageQuick').innerHTML=makeGlassIcon('globe','sm glass');
  $('lightMode').classList.toggle('selected',theme==='light');
  $('darkMode').classList.toggle('selected',theme==='dark');
  $('systemMode').classList.toggle('selected',theme==='system');
  $('arabicMode').classList.toggle('selected',language==='ar');
  $('englishMode').classList.toggle('selected',language==='en');
-
- updateStats();
+ updateStatsAndFiles();attachPressEffects();
+ requestAnimationFrame(()=>syncNavIndicator(activeNavIndex));
 }
-
-/* الوضع الفاتح والغامق */
 function applyTheme(){
  let actual=theme;
- if(theme==='system'){
-  actual=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
- }
-
+ if(theme==='system')actual=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
  document.documentElement.dataset.theme=actual;
- $('themeQuick').innerHTML=actual==='dark'?icons.sun:icons.moon;
- $('themeQuick').title=actual==='dark'
-  ?tr('التبديل إلى الوضع الفاتح','Switch to light mode')
-  :tr('التبديل إلى الوضع الداكن','Switch to dark mode');
- $('themeQuick').setAttribute('aria-label',$('themeQuick').title);
-
- document.querySelector('meta[name="theme-color"]').content=
-  actual==='dark'?'#101827':'#edf2f9';
-
- localStorage.setItem('meterTheme',theme);
- applyLanguage();
+ $('themeQuick').innerHTML=makeGlassIcon(actual==='dark'?'sun':'moon','sm glass');
+ document.querySelector('meta[name="theme-color"]').content=actual==='dark'?'#281947':'#d8c3f2';
+ localStorage.setItem('meterTheme',theme);applyLanguage();
 }
 
-function openSettings(){
- $('settingsModal').classList.add('open');
- $('closeSettings').focus();
-}
-function closeSettings(){
- $('settingsModal').classList.remove('open');
- $('settingsBtn').focus();
+function setActiveNav(idx){
+ activeNavIndex=idx;
+ document.querySelectorAll('.nav').forEach((x,i)=>x.classList.toggle('active',i===idx));
+ document.querySelectorAll('.jump-btn').forEach(x=>x.classList.toggle('active',Number(x.dataset.index||0)===idx));
+ syncNavIndicator(idx);
 }
 
-/* أزرار الإعدادات */
-$('settingsBtn').innerHTML=icons.settings;
+function openSettings(){$('settingsModal').classList.add('open');$('closeSettings').focus();}
+function closeSettings(){$('settingsModal').classList.remove('open');setActiveNav(0);$('settingsBtn').focus();}
+function openGuide(){closeSettings();$('guideModal').classList.add('open');$('closeGuide').focus();}
+function closeGuide(){$('guideModal').classList.remove('open');localStorage.setItem(GUIDE_KEY,'1');}
+
+$('settingsBtn').innerHTML=makeGlassIcon('settings','sm glass');
 $('closeSettings').addEventListener('click',closeSettings);
+$('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))closeSettings();});
+$('openGuideBtn').addEventListener('click',openGuide);
+$('closeGuide').addEventListener('click',closeGuide);
+$('gotItGuideBtn').addEventListener('click',closeGuide);
+$('guideModal').addEventListener('click',e=>{if(e.target===$('guideModal'))closeGuide();});
 
-$('settingsModal').addEventListener('click',e=>{
- if(e.target===$('settingsModal'))closeSettings();
-});
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&$('settingsModal').classList.contains('open'))closeSettings();
+ if(e.key==='Escape'){
+  if($('guideModal').classList.contains('open'))closeGuide();
+  else if($('settingsModal').classList.contains('open'))closeSettings();
+ }
 });
 
 $('settingsBtn').addEventListener('click',openSettings);
-
 $('themeQuick').addEventListener('click',()=>{
- let actual=theme;
- if(theme==='system'){
-  actual=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
- }
- theme=actual==='dark'?'light':'dark';
- applyTheme();
+ let actual=theme==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):theme;
+ theme=actual==='dark'?'light':'dark';applyTheme();
 });
-
-$('languageQuick').addEventListener('click',()=>{
- language=language==='ar'?'en':'ar';
- localStorage.setItem('meterLanguage',language);
- applyTheme();
-});
-
+$('languageQuick').addEventListener('click',()=>{language=language==='ar'?'en':'ar';localStorage.setItem('meterLanguage',language);applyTheme();});
 $('lightMode').addEventListener('click',()=>{theme='light';applyTheme();});
 $('darkMode').addEventListener('click',()=>{theme='dark';applyTheme();});
 $('systemMode').addEventListener('click',()=>{theme='system';applyTheme();});
-$('arabicMode').addEventListener('click',()=>{
- language='ar';localStorage.setItem('meterLanguage',language);applyLanguage();
-});
-$('englishMode').addEventListener('click',()=>{
- language='en';localStorage.setItem('meterLanguage',language);applyLanguage();
-});
+$('arabicMode').addEventListener('click',()=>{language='ar';localStorage.setItem('meterLanguage',language);applyLanguage();});
+$('englishMode').addEventListener('click',()=>{language='en';localStorage.setItem('meterLanguage',language);applyLanguage();});
 
-if(window.matchMedia){
- const media=window.matchMedia('(prefers-color-scheme: dark)');
- const onChange=()=>{if(theme==='system')applyTheme();};
- if(media.addEventListener)media.addEventListener('change',onChange);
- else if(media.addListener)media.addListener(onChange);
-}
-
-/* البطاقات الإحصائية */
-function activateStat(id){
- const el=$(id);
- if(!el)return;
+['filesStat','recordsStat','searchesStat'].forEach(id=>{
+ const el=$(id);if(!el)return;
  el.addEventListener('click',()=>{
-  if(id==='filesStat'||id==='recordsStat'){
-   $('filesArea').scrollIntoView({behavior:'smooth',block:'start'});
-  }
-  if(id==='searchesStat'){
-   $('searchArea').scrollIntoView({behavior:'smooth',block:'center'});
-   setTimeout(()=>$('subscription').focus(),350);
-  }
- });
- el.addEventListener('keydown',e=>{
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}
- });
-}
-activateStat('filesStat');
-activateStat('recordsStat');
-activateStat('searchesStat');
-
-/* التنقل */
-document.querySelectorAll('.nav').forEach(b=>{
- b.addEventListener('click',()=>{
-  document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');
-
-  const target=b.dataset.target;
-  if(target==='settings'){openSettings();return;}
-
-  if(target==='searchArea'){
-   $('searchArea').scrollIntoView({behavior:'smooth',block:'center'});
-   setTimeout(()=>$('subscription').focus(),350);
-  }else if(target==='filesArea'){
-   $('filesArea').scrollIntoView({behavior:'smooth',block:'start'});
-  }else{
-   window.scrollTo({top:0,behavior:'smooth'});
-  }
+  if(id==='searchesStat'){setActiveNav(1);$('searchArea').scrollIntoView({behavior:'smooth',block:'center'});pulseSection('searchArea');setTimeout(()=>$('subscription').focus(),320);}
+  else{setActiveNav(2);$('filesArea').scrollIntoView({behavior:'smooth',block:'start'});pulseSection('filesArea');}
  });
 });
 
-/* تشغيل التطبيق */
+function handleNavTarget(target,idx){
+ setActiveNav(idx);
+ if(target==='settings'){openSettings();return;}
+ if(target==='searchArea'){$('searchArea').scrollIntoView({behavior:'smooth',block:'center'});pulseSection('searchArea');setTimeout(()=>$('subscription').focus(),320);}
+ else if(target==='filesArea'){$('filesArea').scrollIntoView({behavior:'smooth',block:'start'});pulseSection('filesArea');}
+ else window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nav,.jump-btn').forEach(b=>b.addEventListener('click',()=>handleNavTarget(b.dataset.target,Number(b.dataset.index||0))));
+
+window.addEventListener('resize',()=>syncNavIndicator(activeNavIndex),{passive:true});
+if(typeof ResizeObserver!=='undefined'&&document.querySelector('.bottom')){
+ new ResizeObserver(()=>syncNavIndicator(activeNavIndex)).observe(document.querySelector('.bottom'));
+}
+let scrollTick=false;
+window.addEventListener('scroll',()=>{
+ if(scrollTick||$('settingsModal').classList.contains('open')||$('guideModal').classList.contains('open'))return;
+ scrollTick=true;
+ requestAnimationFrame(()=>{
+  const y=window.scrollY;
+  const filesTop=$('filesArea').getBoundingClientRect().top;
+  const searchTop=$('searchArea').getBoundingClientRect().top;
+  let nextIdx=0;
+  if(y<180)nextIdx=0;
+  else if(window.innerWidth<=900&&filesTop<window.innerHeight*0.42)nextIdx=2;
+  else if(searchTop<window.innerHeight*0.55)nextIdx=1;
+  if(nextIdx!==activeNavIndex)setActiveNav(nextIdx);
+  scrollTick=false;
+ });
+},{passive:true});
+
+attachPressEffects();
 applyTheme();
 loadRecords();
+if(!localStorage.getItem(GUIDE_KEY))setTimeout(()=>openGuide(),450);
 </script>
-
 <script>
-/* PWA Service Worker */
 if('serviceWorker' in navigator){
- window.addEventListener('load',()=>{
-  navigator.serviceWorker.register('./sw.js')
-   .then(registration=>console.log('PWA ready:',registration.scope))
-   .catch(error=>console.error('PWA Service Worker:',error));
- });
+ window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});
 }
 </script>
 </body>
