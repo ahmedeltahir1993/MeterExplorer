@@ -869,7 +869,7 @@ const BASE_ALIASES = {
   ],
   ref: [
     'trfno', 'fl_id', 'flid', 'feeder', 'feedar', 'equipmentnumber',
-    'area', 'premisernumber', 'premisnumber', 'الموقع', 'location'
+    'area', 'premisernumber', 'premisnumber', 'location'
   ],
   coord: [
     'coordinates', 'coordinate', 'gps', 'latlng', 'الاحداثيات', 'الموقع'
@@ -1177,10 +1177,26 @@ function normalizeLatLon(rawLat, rawLon) {
 }
 
 function parseCoordPair(raw) {
-  const s = String(raw ?? '').trim().replace(/[،;|\s]+/g, ',');
+  const s = digits(raw).replace(/[،;|\s]+/g, ',').replace(/,+/g, ',').replace(/^,|,$/g, '');
   const m = s.match(/^(-?\d{1,3}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)$/);
   if (!m) return '';
   return normalizeLatLon(m[1], m[2]);
+}
+
+function extractCoordsFromRow(row, mapping) {
+  if (mapping.lat >= 0 && mapping.lon >= 0) {
+    const c = normalizeLatLon(row[mapping.lat], row[mapping.lon]);
+    if (c) return c;
+  }
+  if (mapping.coord >= 0) {
+    const c = parseCoordPair(row[mapping.coord]) || String(row[mapping.coord] ?? '').trim();
+    if (c) return c;
+  }
+  for (let i = 0; i < row.length; i++) {
+    const pair = parseCoordPair(row[i]);
+    if (pair) return pair;
+  }
+  return '';
 }
 
 function matchHeaders(headers, aliasesMap) {
@@ -1233,12 +1249,11 @@ function rowsToRecordsWithAliases(rows, fileName, sheetName, aliasesMap, savedMa
     const r = rows[i] || [];
     const sub = mapping.sub >= 0 ? String(r[mapping.sub] ?? '').trim() : '';
     const meter = mapping.meter >= 0 ? String(r[mapping.meter] ?? '').trim() : '';
-    const ref = mapping.ref >= 0 ? String(r[mapping.ref] ?? '').trim() : '';
-    const keyVal = sub || meter || ref;
+    const refRaw = mapping.ref >= 0 ? String(r[mapping.ref] ?? '').trim() : '';
+    const ref = refRaw || (sheetName && !/^sheet\d+$/i.test(sheetName) ? sheetName : '');
+    const keyVal = sub || meter || refRaw;
     if (!keyVal) continue;
-    let coordinates = '';
-    if (mapping.lat >= 0 && mapping.lon >= 0) coordinates = normalizeLatLon(r[mapping.lat], r[mapping.lon]);
-    else if (mapping.coord >= 0) coordinates = parseCoordPair(r[mapping.coord]) || String(r[mapping.coord] ?? '').trim();
+    const coordinates = extractCoordsFromRow(r, mapping);
     out.push({ subscription: keyVal, meter, ref, coordinates, _file: fileName, _sheet: sheetName });
   }
   return { records: out, headers, headerIndex, mapping, needsMapping: false };
@@ -1250,8 +1265,9 @@ function getParserWorker() {
   const code = `
    const BASE=${JSON.stringify(BASE_ALIASES)};
    const norm=v=>String(v??'').trim().toLowerCase().replace(/[\\s_\\-ـ:：()（）{}.,/\\\\]+/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
+   const digits=v=>String(v??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳٤٥٦٧٨٩'.indexOf(d));
    function parseGeoValue(raw,axis){
-    const s=String(raw??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳٤٥٦٧٨٩'.indexOf(d)).replace(/\\u00a0/g,' ').trim();
+    const s=digits(raw).replace(/\\u00a0/g,' ').trim();
     if(!s)return {val:NaN,hemi:''};
     const hemiMatch=s.match(/[NnSsEeWw]/);
     const hemi=hemiMatch?hemiMatch[0].toUpperCase():'';
@@ -1281,10 +1297,16 @@ function getParserWorker() {
     return '';
    }
    function parseCoordPair(raw){
-    const s=String(raw??'').trim().replace(/[،;|\\s]+/g,',');
+    const s=digits(raw).replace(/[،;|\\s]+/g,',').replace(/,+/g,',').replace(/^,|,$/g,'');
     const m=s.match(/^(-?\\d{1,3}(?:\\.\\d+)?),(-?\\d{1,3}(?:\\.\\d+)?)$/);
     if(!m)return '';
     return normalizeLatLon(m[1],m[2]);
+   }
+   function extractCoordsFromRow(row,mapping){
+    if(mapping.lat>=0&&mapping.lon>=0){const c=normalizeLatLon(row[mapping.lat],row[mapping.lon]);if(c)return c;}
+    if(mapping.coord>=0){const c=parseCoordPair(row[mapping.coord])||String(row[mapping.coord]??'').trim();if(c)return c;}
+    for(let i=0;i<row.length;i++){const pair=parseCoordPair(row[i]);if(pair)return pair;}
+    return '';
    }
    function matchHeaders(headers,aliasesMap){
     const nhs=(headers||[]).map(norm);
@@ -1323,12 +1345,11 @@ function getParserWorker() {
      const r=rows[i]||[];
      const sub=mapping.sub>=0?String(r[mapping.sub]??'').trim():'';
      const meter=mapping.meter>=0?String(r[mapping.meter]??'').trim():'';
-     const ref=mapping.ref>=0?String(r[mapping.ref]??'').trim():'';
-     const keyVal=sub||meter||ref;
+     const refRaw=mapping.ref>=0?String(r[mapping.ref]??'').trim():'';
+     const ref=refRaw||(sheetName&&!/^sheet\\d+$/i.test(sheetName)?sheetName:'');
+     const keyVal=sub||meter||refRaw;
      if(!keyVal)continue;
-     let coordinates='';
-     if(mapping.lat>=0&&mapping.lon>=0)coordinates=normalizeLatLon(r[mapping.lat],r[mapping.lon]);
-     else if(mapping.coord>=0)coordinates=parseCoordPair(r[mapping.coord])||String(r[mapping.coord]??'').trim();
+     const coordinates=extractCoordsFromRow(r,mapping);
      out.push({subscription:keyVal,meter,ref,coordinates,_file:fileName,_sheet:sheetName});
     }
     return {records:out,headers,headerIndex,mapping,needsMapping:false};
@@ -2114,8 +2135,8 @@ filesArea.addEventListener('drop', e => {
 });
 
 function findCoordinate(text) {
-  const s = String(text || '').replace(/[،;]/g, ',');
-  const m = s.match(/(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)/);
+  const s = digits(text).replace(/[،;|\s]+/g, ',').replace(/,+/g, ',').replace(/^,|,$/g, '');
+  const m = s.match(/(-?\d{1,2}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)/);
   if (m) {
     const lat = Number(m[1]), lon = Number(m[2]);
     if (Math.abs(lat) <= 90 && Math.abs(lon) <= 180) return [lat, lon];
@@ -2201,15 +2222,20 @@ function renderRecentSearches() {
 function renderMatch() {
   const found = currentMatches[currentMatchIndex];
   if (!found) return;
+  const meta = fileMeta.get(found._file);
+  const displayFile = (meta && meta.alias) || found._file || '—';
+  const refValue = found.ref || (found._sheet && !/^sheet\d+$/i.test(found._sheet) ? found._sheet : '') || '';
+  const coordValue = found.coordinates || parseCoordPair(found.ref) || '';
+
   $('outSub').textContent = found.subscription || '—';
   $('outMeter').textContent = found.meter || tr('غير متوفر', 'Not available');
   $('outMeter').classList.toggle('missing', !found.meter);
-  $('outRef').textContent = found.ref || tr('غير متوفر', 'Not available');
-  $('outRef').classList.toggle('missing', !found.ref);
-  $('outCoords').textContent = found.coordinates || tr('غير متوفرة', 'Not available');
-  $('outCoords').classList.toggle('missing', !found.coordinates);
+  $('outRef').textContent = refValue || tr('غير متوفر', 'Not available');
+  $('outRef').classList.toggle('missing', !refValue);
+  $('outCoords').textContent = coordValue || tr('غير متوفرة', 'Not available');
+  $('outCoords').classList.toggle('missing', !coordValue);
 
-  const pair = findCoordinate(found.coordinates), link = $('mapLink');
+  const pair = findCoordinate(coordValue), link = $('mapLink');
   if (pair) {
     link.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(pair[0] + ',' + pair[1]);
     link.classList.remove('hidden');
@@ -2230,8 +2256,6 @@ function renderMatch() {
   $('nextMatchBtn').classList.toggle('hidden', total <= 1);
   $('prevMatchBtn').disabled = total <= 1;
   $('nextMatchBtn').disabled = total <= 1;
-  const meta = fileMeta.get(found._file);
-  const displayFile = (meta && meta.alias) || found._file || '—';
   $('sourceInfo').textContent = tr('مصدر البيانات: ', 'Source: ') + displayFile + ' · ' + tr('الورقة: ', 'Sheet: ') + (found._sheet || '—');
 }
 
@@ -2301,7 +2325,8 @@ async function generateResultShareImage(found) {
 
   const meta = fileMeta.get(found._file);
   const displayFile = (meta && meta.alias) || found._file || '—';
-  const pair = findCoordinate(found.coordinates);
+  const coordValue = found.coordinates || parseCoordPair(found.ref) || '';
+  const pair = findCoordinate(coordValue);
   let distLabel = '';
   if (pair && userCoords) {
     const km = haversineKm(userCoords, pair);
@@ -2311,8 +2336,8 @@ async function generateResultShareImage(found) {
   const rows = [
     [tr('رقم الاشتراك', 'Subscription No.'), found.subscription || '—'],
     [tr('رقم العداد', 'Meter No.'), found.meter || tr('غير متوفر', 'Not available')],
-    [tr('المحول / المرجع', 'TRF / Ref'), found.ref || tr('غير متوفر', 'Not available')],
-    [tr('الإحداثيات', 'Coordinates'), found.coordinates || tr('غير متوفرة', 'Not available')],
+    [tr('المحول / المرجع', 'TRF / Ref'), found.ref || found._sheet || tr('غير متوفر', 'Not available')],
+    [tr('الإحداثيات', 'Coordinates'), coordValue || tr('غير متوفرة', 'Not available')],
     [tr('المصدر والورقة', 'Source & Sheet'), `${displayFile} · ${found._sheet || '—'}`]
   ];
   if (distLabel) rows.push([tr('المسافة التقريبية', 'Approx. Distance'), distLabel]);
