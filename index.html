@@ -816,8 +816,8 @@ const BASE_ALIASES={
  meter:['newmeternumber','meternumber','newmeter','meterno','meterid','serial','رقمالعداد','العدادالجديد','العداد'],
  ref:['trfno','flid','feeder','feedar','الموقع','location'],
  coord:['coordinates','coordinate','gps','latlng','الاحداثيات','الموقع'],
- lat:['lat','latitude','latitudecaptured','y','ycoordinates','ycoordinate','خطالعرض'],
- lon:['longt','lon','lng','longitude','longitudecaptured','x','xcoordinates','xcoordinate','خطالطول']
+ lat:['lat','latitude','latitudecaptured','y','ycoordinates','ycoordinate','xcoordinates','xcoordinate','خطالعرض'],
+ lon:['longt','lon','lng','longitude','longitudecaptured','x','ycoordinates','ycoordinate','خطالطول']
 };
 
 function yieldFrame(){
@@ -980,15 +980,38 @@ function learnHeaderAlias(kind,headerText){
  learned[kind].push(nh);
  try{localStorage.setItem(LEARNED_ALIASES_KEY,JSON.stringify(learned));}catch(_){}
 }
-function normalizeLatLon(rawLat,rawLon){
- const a=Number(digits(rawLat).replace(/[^\d.-]/g,''));
- const b=Number(digits(rawLon).replace(/[^\d.-]/g,''));
- if(!Number.isFinite(a)||!Number.isFinite(b))return '';
- if(Math.abs(a)<=90&&Math.abs(b)<=180){
-  if(a>=39&&a<=56&&b>=16&&b<=33)return `${b}, ${a}`;
-  return `${a}, ${b}`;
+
+function parseGeoValue(raw,axis='any'){
+ const s=String(raw??'').trim()
+  .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+  .replace(/[۰-۹]/g,d=>'۰۱۲۳٤٥٦٧٨٩'.indexOf(d))
+  .replace(/\u00a0/g,' ').trim();
+ if(!s)return {val:NaN,hemi:''};
+ const hemiMatch=s.match(/[NnSsEeWw]/);
+ const hemi=hemiMatch?hemiMatch[0].toUpperCase():'';
+ const sign=(hemi==='S'||hemi==='W'||s.startsWith('-'))?-1:1;
+ const cleaned=s.replace(/[NnSsEeWw°'"،]/g,' ').replace(/\s+/g,' ').trim();
+ const parts=cleaned.split(/[\s.]+/).filter(Boolean);
+ if(parts.length>=3&&/^\d+$/.test(parts[0])&&/^\d+$/.test(parts[1])){
+  const deg=Number(parts[0]),min=Number(`${parts[1]}.${parts.slice(2).join('')}`);
+  if(Number.isFinite(deg)&&Number.isFinite(min)&&min<60)return {val:sign*(deg+min/60),hemi};
  }
- if(Math.abs(b)<=90&&Math.abs(a)<=180)return `${b}, ${a}`;
+ if(parts.length===2&&/^\d+$/.test(parts[0])){
+  const deg=Number(parts[0]),min=Number(parts[1]);
+  if(Number.isFinite(deg)&&Number.isFinite(min)&&min<60&&axis!=='decimal')return {val:sign*(deg+min/60),hemi};
+ }
+ const num=Number(cleaned.replace(/[^\d.-]/g,''));
+ return {val:Number.isFinite(num)?sign*Math.abs(num):NaN,hemi};
+}
+function normalizeLatLon(rawLat,rawLon){
+ const p1=parseGeoValue(rawLat);
+ const p2=parseGeoValue(rawLon);
+ if(!Number.isFinite(p1.val)||!Number.isFinite(p2.val))return '';
+ let lat=p1.val,lon=p2.val;
+ if((p1.hemi==='E'||p1.hemi==='W')&&(p2.hemi==='N'||p2.hemi==='S')){lat=p2.val;lon=p1.val;}
+ else if(Math.abs(lat)>90&&Math.abs(lon)<=90){[lat,lon]=[lon,lat];}
+ else if(lat>=39&&lat<=56&&lon>=16&&lon<=33){[lat,lon]=[lon,lat];}
+ if(Math.abs(lat)<=90&&Math.abs(lon)<=180)return `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
  return '';
 }
 function parseCoordPair(raw){
@@ -1053,15 +1076,34 @@ function getParserWorker(){
   const BASE=${JSON.stringify(BASE_ALIASES)};
   const norm=v=>String(v??'').trim().toLowerCase().replace(/[\\s_\\-ـ:：()（）{}.,/\\\\]+/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
   const digits=v=>String(v??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳٤٥٦٧٨٩'.indexOf(d));
-  function normalizeLatLon(rawLat,rawLon){
-   const a=Number(digits(rawLat).replace(/[^\\d.-]/g,''));
-   const b=Number(digits(rawLon).replace(/[^\\d.-]/g,''));
-   if(!Number.isFinite(a)||!Number.isFinite(b))return '';
-   if(Math.abs(a)<=90&&Math.abs(b)<=180){
-    if(a>=39&&a<=56&&b>=16&&b<=33)return b+', '+a;
-    return a+', '+b;
+  function parseGeoValue(raw,axis){
+   const s=String(raw??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳٤٥٦٧٨٩'.indexOf(d)).replace(/\\u00a0/g,' ').trim();
+   if(!s)return {val:NaN,hemi:''};
+   const hemiMatch=s.match(/[NnSsEeWw]/);
+   const hemi=hemiMatch?hemiMatch[0].toUpperCase():'';
+   const sign=(hemi==='S'||hemi==='W'||s.startsWith('-'))?-1:1;
+   const cleaned=s.replace(/[NnSsEeWw°'"،]/g,' ').replace(/\\s+/g,' ').trim();
+   const parts=cleaned.split(/[\\s.]+/).filter(Boolean);
+   if(parts.length>=3&&/^\\d+$/.test(parts[0])&&/^\\d+$/.test(parts[1])){
+    const deg=Number(parts[0]),min=Number(parts[1]+'.'+parts.slice(2).join(''));
+    if(Number.isFinite(deg)&&Number.isFinite(min)&&min<60)return {val:sign*(deg+min/60),hemi};
    }
-   if(Math.abs(b)<=90&&Math.abs(a)<=180)return b+', '+a;
+   if(parts.length===2&&/^\\d+$/.test(parts[0])){
+    const deg=Number(parts[0]),min=Number(parts[1]);
+    if(Number.isFinite(deg)&&Number.isFinite(min)&&min<60&&axis!=='decimal')return {val:sign*(deg+min/60),hemi};
+   }
+   const num=Number(cleaned.replace(/[^\\d.-]/g,''));
+   return {val:Number.isFinite(num)?sign*Math.abs(num):NaN,hemi};
+  }
+  function normalizeLatLon(rawLat,rawLon){
+   const p1=parseGeoValue(rawLat);
+   const p2=parseGeoValue(rawLon);
+   if(!Number.isFinite(p1.val)||!Number.isFinite(p2.val))return '';
+   let lat=p1.val,lon=p2.val;
+   if((p1.hemi==='E'||p1.hemi==='W')&&(p2.hemi==='N'||p2.hemi==='S')){lat=p2.val;lon=p1.val;}
+   else if(Math.abs(lat)>90&&Math.abs(lon)<=90){[lat,lon]=[lon,lat];}
+   else if(lat>=39&&lat<=56&&lon>=16&&lon<=33){[lat,lon]=[lon,lat];}
+   if(Math.abs(lat)<=90&&Math.abs(lon)<=180)return lat.toFixed(6)+', '+lon.toFixed(6);
    return '';
   }
   function parseCoordPair(raw){
@@ -1137,7 +1179,7 @@ function getParserWorker(){
      rows=lines.map(l=>splitCsvLine(l,sep));
     }
     self.postMessage({id,result:parseRows(rows,fileName,sheetName,aliasesMap,savedMapping)});
-   }catch(_){self.postMessage({id,result:{records:[],headers:[],headerIndex:0,mapping:{},needsMapping:false}});}
+   }catch(_){self.postMessage({id,result:{records:[],headers:[],mapping:{},needsMapping:false}});}
   };`;
  const url=URL.createObjectURL(new Blob([code],{type:'application/javascript'}));
  sharedParserWorker=new Worker(url);
@@ -1219,20 +1261,20 @@ function learnFromMapping(headers,mapping){
 async function rebuildIndexChunked(onRatio){
  const nextSub=new Map(),nextMeter=new Map(),nextRef=new Map(),nextCounts=new Map();
  const total=records.length||1;
- const chunk=4000;
+ const chunk=8000;
  for(let i=0;i<records.length;i++){
   const r=records[i];
   if(r._file)nextCounts.set(r._file,(nextCounts.get(r._file)||0)+1);
   const meta=fileMeta.get(r._file);
   if(meta&&meta.hidden)continue;
   const sk=digits(r.subscription).trim();
-  if(sk){if(!nextSub.has(sk))nextSub.set(sk,[]);nextSub.get(sk).push(r);}
+  if(sk){let arr=nextSub.get(sk);if(!arr){arr=[];nextSub.set(sk,arr);}arr.push(r);}
   const mk=digits(r.meter).trim();
-  if(mk){if(!nextMeter.has(mk))nextMeter.set(mk,[]);nextMeter.get(mk).push(r);}
+  if(mk){let arr=nextMeter.get(mk);if(!arr){arr=[];nextMeter.set(mk,arr);}arr.push(r);}
   const rk=norm(r.ref).trim();
-  if(rk){if(!nextRef.has(rk))nextRef.set(rk,[]);nextRef.get(rk).push(r);}
+  if(rk){let arr=nextRef.get(rk);if(!arr){arr=[];nextRef.set(rk,arr);}arr.push(r);}
   const rkd=digits(r.ref).trim();
-  if(rkd&&rkd!==rk){if(!nextRef.has(rkd))nextRef.set(rkd,[]);nextRef.get(rkd).push(r);}
+  if(rkd&&rkd!==rk){let arr=nextRef.get(rkd);if(!arr){arr=[];nextRef.set(rkd,arr);}arr.push(r);}
   if(i>0&&i%chunk===0){
    if(onRatio)onRatio(i/total);
    await yieldFrame();
@@ -1325,27 +1367,33 @@ async function saveMetaEntry(fileName,meta){
 async function loadRecords(){
  try{
   const db=await openDB();
-  const [loadedRecords,metas]=await Promise.all([
+  const [rawStore,metas]=await Promise.all([
    new Promise((resolve,reject)=>{
-    const out=[];
-    const req=db.transaction(STORE).objectStore(STORE).openCursor();
-    req.onsuccess=e=>{
-     const cur=e.target.result;
-     if(cur){
-      const val=cur.value;
-      if(Array.isArray(val.rows))appendItems(out,val.rows);
-      else{delete val._key;out.push(val);}
-      cur.continue();
-     }else resolve(out);
-    };
-    req.onerror=()=>reject(req.error);
+    const tx=db.transaction(STORE,'readonly');
+    const store=tx.objectStore(STORE);
+    const req=store.getAll?store.getAll():null;
+    if(req){
+     req.onsuccess=()=>resolve(req.result||[]);
+     req.onerror=()=>reject(req.error);
+    }else{
+     const out=[];
+     const curReq=store.openCursor();
+     curReq.onsuccess=e=>{const c=e.target.result;if(c){out.push(c.value);c.continue();}else resolve(out);};
+     curReq.onerror=()=>reject(curReq.error);
+    }
    }),
    new Promise((resolve,reject)=>{
-    const r=db.transaction(META_STORE).objectStore(META_STORE).getAll();
+    const r=db.transaction(META_STORE,'readonly').objectStore(META_STORE).getAll();
     r.onsuccess=()=>resolve(r.result||[]);
     r.onerror=()=>reject(r.error);
    })
   ]);
+  const loadedRecords=[];
+  for(let i=0;i<rawStore.length;i++){
+   const val=rawStore[i];
+   if(Array.isArray(val.rows))appendItems(loadedRecords,val.rows);
+   else{delete val._key;loadedRecords.push(val);}
+  }
   records=loadedRecords;
   fileMeta=new Map(metas.map(x=>[x.file,{alias:x.alias||'',hidden:Boolean(x.hidden),updatedAt:x.updatedAt||''}]));
   await rebuildIndexChunked();
@@ -1576,6 +1624,7 @@ async function parseFile(file,onFileProgress){
   const totalSheets=wb.SheetNames.length||1;
   for(let s=0;s<wb.SheetNames.length;s++){
    const sheetName=wb.SheetNames[s];
+   if(/metadata|gvdata|properties|summary/i.test(sheetName))continue;
    const rows=XLSX.utils.sheet_to_json(wb.Sheets[sheetName],{header:1,defval:'',raw:false,blankrows:false});
    const before=added.length;
    await parseRowsInBatches(rows,file.name,sheetName,added,(br,cnt)=>{
@@ -1665,12 +1714,11 @@ function finishImportProgress(success,message,count,total){
  $('progressFileCount').textContent=tr('الملفات: ','Files: ')+total+' / '+total;
  $('progressFill').style.width=success?'100%':'0%';
  setTopProgress(success?100:0,success);
- if(success){
-  progressHideTimer=setTimeout(()=>{
-   setTopProgress(0,false);box.classList.add('leaving');box.classList.remove('show');
-   progressHideTimer=setTimeout(()=>box.classList.remove('leaving'),460);
-  },1300);
- }
+ const delay=success?1300:900;
+ progressHideTimer=setTimeout(()=>{
+  setTopProgress(0,false);box.classList.add('leaving');box.classList.remove('show');
+  progressHideTimer=setTimeout(()=>box.classList.remove('leaving'),460);
+ },delay);
 }
 
 function setFilesCollapsed(collapsed){
