@@ -1,10 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#edf2f9"/>
-  <circle cx="256" cy="256" r="174" fill="#dce9fa"/>
-  <path d="M256 410s132-116 132-232a132 132 0 1 0-264 0c0 116 132 232 132 232Z"
-        fill="#2878e8"/>
-  <circle cx="256" cy="178" r="66" fill="#fff"/>
-  <path d="M256 132v46l34-25" fill="none" stroke="#2878e8"
-        stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="256" cy="178" r="9" fill="#2878e8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Meter Explorer Icon">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A435A"/>
+      <stop offset="55%" stop-color="#2B5F7A"/>
+      <stop offset="100%" stop-color="#0D2432"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D3EBF9"/>
+      <stop offset="100%" stop-color="#4987A4"/>
+    </linearGradient>
+    <linearGradient id="needleGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#8EC1DA"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+
+  <g stroke="#D3EBF9" stroke-opacity="0.16" stroke-width="3">
+    <circle cx="256" cy="256" r="204" fill="none"/>
+    <circle cx="256" cy="256" r="154" fill="none"/>
+    <line x1="256" y1="24" x2="256" y2="488"/>
+    <line x1="24" y1="256" x2="488" y2="256"/>
+  </g>
+
+  <circle cx="256" cy="256" r="144" fill="#0F2A3A" stroke="url(#ringGrad)" stroke-width="18"/>
+  <circle cx="256" cy="256" r="118" fill="none" stroke="#8EC1DA" stroke-opacity="0.35" stroke-width="4" stroke-dasharray="10 14"/>
+
+  <path d="M 152 316 A 120 120 0 1 1 360 316" fill="none" stroke="#4987A4" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 176 176 A 112 112 0 0 1 344 186" fill="none" stroke="#8EC1DA" stroke-width="14" stroke-linecap="round"/>
+
+  <rect x="194" y="302" width="124" height="44" rx="10" fill="#081822" stroke="#4987A4" stroke-width="3"/>
+  <text x="256" y="332" text-anchor="middle" fill="#D3EBF9" font-family="monospace, sans-serif" font-size="24" font-weight="700" letter-spacing="2">000</text>
+
+  <g transform="translate(256 256) rotate(42)">
+    <polygon points="-11,22 0,-104 11,22" fill="url(#needleGrad)"/>
+    <circle cx="0" cy="0" r="22" fill="#1A435A" stroke="#FFFFFF" stroke-width="7"/>
+    <circle cx="0" cy="0" r="7" fill="#8EC1DA"/>
+  </g>
 </svg>
+
