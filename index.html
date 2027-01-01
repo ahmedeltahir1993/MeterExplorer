@@ -116,98 +116,13 @@ body.modal-locked{overflow:hidden;touch-action:none}
 }
 [data-theme="dark"] .bg-orb.o1::before{border-color:rgba(73,135,164,.28);box-shadow:inset 4px 4px 12px rgba(211,235,249,.16)}
 
-/* الشريط العائم العمودي في أقصى اليسار */
-.floating-dock{
- position:fixed;
- left:12px;
- top:50%;
- transform:translateY(-50%);
- z-index:28;
- display:flex;
- flex-direction:column;
- align-items:center;
- gap:10px;
- padding:10px 7px;
- border-radius:26px;
- background:var(--nav-glass);
- backdrop-filter:blur(18px);
- -webkit-backdrop-filter:blur(18px);
- border:1px solid var(--border-light);
- box-shadow:var(--neu-out);
-}
-.dock-btn{
- width:46px;
- height:46px;
- border-radius:16px;
- border:1px solid var(--border-light);
- background:var(--surface-raised);
- color:var(--ink);
- box-shadow:var(--neu-out-sm);
- cursor:pointer;
- display:grid;
- place-items:center;
- position:relative;
- transition:transform .28s var(--spring),box-shadow .24s var(--ease),background .24s var(--ease);
-}
-.dock-btn .g-ico{
- width:34px;
- height:34px;
- border-radius:12px;
- background:transparent;
- border:0;
- box-shadow:none;
-}
-.dock-btn:hover{
- transform:translateY(-4px) scale(1.06);
- box-shadow:var(--shadow-cta);
-}
-.dock-btn.hop-active{
- animation:dockHop .52s var(--spring);
-}
-.dock-btn.is-down{
- box-shadow:var(--neu-in);
- transform:scale(.92);
-}
-.dock-btn::after{
- content:attr(data-tooltip);
- position:fixed;
- left:72px;
- padding:5px 11px;
- border-radius:12px;
- background:var(--accent-deep);
- color:#FFFFFF;
- font-size:11px;
- font-weight:700;
- white-space:nowrap;
- pointer-events:none;
- opacity:0;
- transform:translateX(-6px);
- transition:opacity .2s var(--ease),transform .2s var(--ease);
- box-shadow:var(--neu-out-sm);
-}
-[data-theme="dark"] .dock-btn::after{
- background:#D3EBF9;
- color:#0D2432;
-}
-.dock-btn:hover::after,.dock-btn:focus-visible::after{
- opacity:1;
- transform:translateX(0);
-}
-@keyframes dockHop{
- 0%{transform:translateY(0) scale(1)}
- 28%{transform:translateY(-15px) scale(1.12)}
- 52%{transform:translateY(2px) scale(.95)}
- 76%{transform:translateY(-6px) scale(1.04)}
- 100%{transform:translateY(0) scale(1)}
-}
-
 .top-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:50;opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
 .top-progress.active{opacity:1}
 .top-progress-bar{height:100%;width:0%;background:var(--grad-cta);transition:width .16s linear}
 
 .sticky-search{
  position:fixed;top:10px;left:50%;transform:translate(-50%,-130%);
- width:min(92%,640px);z-index:26;padding:8px 10px;border-radius:999px;
+ width:min(94%,640px);z-index:26;padding:8px 10px;border-radius:999px;
  background:var(--nav-glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
  border:1px solid var(--border-light);box-shadow:var(--neu-out);
  display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;
@@ -261,7 +176,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
  pointer-events:none;z-index:2;animation:pressWave .56s var(--ease) forwards;
 }
 
-.wrap{position:relative;z-index:1;width:min(100%,1220px);margin:auto;padding:24px 20px 36px 76px}
+.wrap{position:relative;z-index:1;width:min(100%,1220px);margin:auto;padding:24px 20px 36px}
 .wrap.page-enter{animation:cardArrive .5s var(--ease) both}
 
 .g-ico{
@@ -488,9 +403,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 @media (min-width:901px){body{padding-bottom:44px}.bottom{display:none}}
 @media (max-width:900px){
  body{padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))}
- .wrap{padding:14px 12px 24px 68px}
- .floating-dock{left:8px;padding:8px 5px;gap:8px}
- .dock-btn{width:40px;height:40px;border-radius:14px}
  .desktop-jump{display:none}
  .main-grid{display:flex;flex-direction:column}
  .col-search{order:1;width:100%}
@@ -566,10 +478,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .progress-success{color:var(--good)!important}.progress-error{color:var(--danger)!important}.progress-check{display:none;color:var(--good);font-size:17px}
 
 @media (prefers-reduced-motion:reduce){
- .press-wave,.press-fx.is-down::after,.card.section-pulse,.card.section-transition,.result.show-result,.wrap.page-enter,.sticky-search,.dock-btn.hop-active{animation:none!important;transition:none!important}
- .press-fx,.press-fx.is-down,.modal,.modal-backdrop,.route-veil,.top-progress-bar,.stat-ring .ring-val,.dock-btn{transform:none!important;transition:none!important}
+ .press-wave,.press-fx.is-down::after,.card.section-pulse,.card.section-transition,.result.show-result,.wrap.page-enter,.sticky-search{animation:none!important;transition:none!important}
+ .press-fx,.press-fx.is-down,.modal,.modal-backdrop,.route-veil,.top-progress-bar,.stat-ring .ring-val{transform:none!important;transition:none!important}
 }
 @media(max-width:700px){
+ .wrap{padding:14px 12px 24px}
  .top{flex-direction:column;align-items:stretch;gap:12px;padding:15px 16px 17px;border-radius:26px}
  .brand{gap:12px;width:100%;flex:none}
  .brand-mark{width:60px;height:60px}.brand-mark svg{width:60px;height:60px}
@@ -601,13 +514,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="top-progress" id="topProgress" aria-hidden="true"><div class="top-progress-bar" id="topProgressBar"></div></div>
 <div class="route-veil" id="routeVeil" aria-hidden="true"></div>
 
-<!-- شريط عائم عمودي في أقصى اليسار: الوضع، الإعدادات، اللغة -->
-<aside class="floating-dock" aria-label="Floating quick controls">
- <button class="dock-btn" id="themeQuick" type="button" title="الوضع / المظهر" aria-label="Theme" data-tooltip="الوضع"></button>
- <button class="dock-btn" id="settingsBtn" type="button" title="الإعدادات" aria-label="Settings" data-tooltip="الإعدادات"></button>
- <button class="dock-btn" id="languageQuick" type="button" title="اللغة" aria-label="Language" data-tooltip="اللغة"></button>
-</aside>
-
 <div class="sticky-search" id="stickySearch" aria-label="Quick search bar">
  <span id="stickyGlassIcon"></span>
  <input id="stickyInput" autocomplete="off" placeholder="بحث سريع برقم الاشتراك أو العداد أو المحول...">
@@ -631,6 +537,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
    <button class="jump-btn" data-target="filesArea" data-index="2" data-ar="الملفات" data-en="Files">الملفات</button>
   </div>
   <div class="pill" id="localPill">● بحث محلي</div>
+  <button class="icon-btn" id="themeQuick" title="تغيير المظهر" aria-label="Theme"></button>
+  <button class="icon-btn" id="languageQuick" title="تغيير اللغة" aria-label="Language"></button>
+  <button class="icon-btn" id="settingsBtn" title="الإعدادات" aria-label="Settings"></button>
  </div>
 </header>
 
@@ -949,18 +858,39 @@ try {
 }
 
 const BASE_ALIASES = {
-  sub: ['subno', 'subscriptionnumber', 'subscriptionno', 'subscription', 'contractaccount', 'accountnumber', 'accountno', 'contract', 'رقمالاشتراك', 'الاشتراك', 'رقمالحساب'],
-  meter: ['newmeternumber', 'meternumber', 'newmeter', 'meterno', 'meterid', 'serial', 'رقمالعداد', 'العدادالجديد', 'العداد'],
-  ref: ['trfno', 'fl_id', 'flid', 'feeder', 'feedar', 'equipmentnumber', 'area', 'premisernumber', 'premisnumber', 'location'],
-  coord: ['coordinates', 'coordinate', 'gps', 'latlng', 'الاحداثيات', 'الموقع'],
-  lat: ['lat', 'latitude', 'latitudecaptured', 'y', 'ycoordinates', 'ycoordinate', 'خطالعرض'],
-  lon: ['longt', 'lon', 'lng', 'longitude', 'longitudecaptured', 'x', 'xcoordinates', 'xcoordinate', 'خطالطول']
+  sub: [
+    'subno', 'subscriptionnumber', 'subscriptionno', 'subscription',
+    'contractaccount', 'accountnumber', 'accountno', 'contract',
+    'رقمالاشتراك', 'الاشتراك', 'رقمالحساب'
+  ],
+  meter: [
+    'newmeternumber', 'meternumber', 'newmeter', 'meterno',
+    'meterid', 'serial', 'رقمالعداد', 'العدادالجديد', 'العداد'
+  ],
+  ref: [
+    'trfno', 'fl_id', 'flid', 'feeder', 'feedar', 'equipmentnumber',
+    'area', 'premisernumber', 'premisnumber', 'location'
+  ],
+  coord: [
+    'coordinates', 'coordinate', 'gps', 'latlng', 'الاحداثيات', 'الموقع'
+  ],
+  lat: [
+    'lat', 'latitude', 'latitudecaptured', 'y',
+    'ycoordinates', 'ycoordinate', 'خطالعرض'
+  ],
+  lon: [
+    'longt', 'lon', 'lng', 'longitude', 'longitudecaptured', 'x',
+    'xcoordinates', 'xcoordinate', 'خطالطول'
+  ]
 };
 
 function yieldFrame() {
   return new Promise(resolve => {
-    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => setTimeout(resolve, 0));
-    else setTimeout(resolve, 0);
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => setTimeout(resolve, 0));
+    } else {
+      setTimeout(resolve, 0);
+    }
   });
 }
 
@@ -1009,11 +939,11 @@ const glyphs = {
   map: `${icoDefs}<path d="m3.6 7.2 5.6-2.5 5.6 2.5 5.6-2.5v13l-5.6 2.5-5.6-2.5-5.6 2.5v-13Z" fill="url(#duIce)" fill-opacity=".55" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.2 4.7v13m5.6-10.5v13" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="2.8" fill="#FFFFFF" stroke="currentColor" stroke-width="1.8"/>`,
   gps: `${icoDefs}<circle cx="12" cy="12" r="6.5" fill="url(#duIce)" fill-opacity=".4" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2.8v2.7M12 18.5v2.7M2.8 12h2.7M18.5 12h2.7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>`,
   home: `${icoDefs}<path d="M12 3.8 3.6 10.8a1.1 1.1 0 0 0 .7 1.9H6v6.8a1.6 1.6 0 0 0 1.6 1.6h2.6v-5.3h3.6v5.3h2.6a1.6 1.6 0 0 0 1.6-1.6v-6.8h1.7a1.1 1.1 0 0 0 .7-1.9L12 3.8Z" fill="url(#duIce)" fill-opacity=".85" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>`,
-  settings: `${icoDefs}<path d="M19.4 13.5a7.5 7.5 0 0 0 0-3l2-1.6-2-3.4-2.4.9a7.6 7.6 0 0 0-2.6-1.5L14 1.8h-4l-.4 2.5a7.6 7.6 0 0 0-2.6 1.5l-2.4-.9-2 3.4 2 1.6a7.5 7.5 0 0 0 0 3l-2 1.6 2 3.4 2.4-.9a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4.9 2-3.4-2-1.6Z" fill="url(#duMid)" fill-opacity=".35" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.3" fill="#FFFFFF" stroke="currentColor" stroke-width="1.9"/>`,
-  moon: `${icoDefs}<path d="M20.2 14.8A8.2 8.2 0 0 1 9.2 3.8a8.2 8.2 0 1 0 11 11Z" fill="url(#duIce)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M18.2 4.5v2.6M16.9 5.8h2.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`,
-  sun: `${icoDefs}<circle cx="12" cy="12" r="4.4" fill="url(#duIce)" stroke="currentColor" stroke-width="2"/><path d="M12 2.4v2.4m0 14.4v2.4M5.2 5.2l1.7 1.7m10.2 10.2 1.7 1.7M2.4 12h2.4m14.4 0h2.4M5.2 18.8l1.7-1.7m10.2-10.2 1.7-1.7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>`,
-  auto: `${icoDefs}<circle cx="12" cy="12" r="8.6" fill="url(#duIce)" stroke="currentColor" stroke-width="1.9"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2V3.4Z" fill="currentColor"/>`,
-  globe: `${icoDefs}<circle cx="12" cy="12" r="8.6" fill="url(#duIce)" fill-opacity=".45" stroke="currentColor" stroke-width="1.9"/><ellipse cx="12" cy="12" rx="4.1" ry="8.6" stroke="currentColor" stroke-width="1.7"/><path d="M3.4 12h17.2M5.2 7.8h13.6M5.2 16.2h13.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`,
+  settings: `${icoDefs}<circle cx="12" cy="12" r="7.5" fill="url(#duMid)" fill-opacity=".45" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.1" fill="#FFFFFF" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`,
+  moon: `${icoDefs}<path d="M19.6 15.2A7.9 7.9 0 0 1 8.8 4.4a7.9 7.9 0 1 0 10.8 10.8Z" fill="url(#duIce)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>`,
+  sun: `${icoDefs}<circle cx="12" cy="12" r="4.6" fill="url(#duIce)" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v2.4m0 13.6v2.4M4.8 4.8l1.7 1.7m11 11 1.7 1.7M2.8 12h2.4m13.6 0h2.4M4.8 19.2l1.7-1.7m11-11 1.7-1.7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>`,
+  auto: `${icoDefs}<circle cx="12" cy="12" r="8.4" fill="url(#duIce)" stroke="currentColor" stroke-width="1.9"/><path d="M12 3.6a8.4 8.4 0 0 1 0 16.8V3.6Z" fill="currentColor"/>`,
+  globe: `${icoDefs}<circle cx="12" cy="12" r="8.5" fill="url(#duIce)" fill-opacity=".45" stroke="currentColor" stroke-width="1.9"/><ellipse cx="12" cy="12" rx="4.2" ry="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M3.6 12h16.8M5.8 7.5h12.4M5.8 16.5h12.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`,
   book: `${icoDefs}<path d="M4.5 5.6A2.2 2.2 0 0 1 6.7 3.6H12v16.8H6.7a2.2 2.2 0 0 1-2.2-2.2V5.6Z" fill="url(#duIce)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19.5 5.6a2.2 2.2 0 0 0-2.2-2.2H12v16.8h5.3a2.2 2.2 0 0 0 2.2-2.2V5.6Z" fill="url(#duMid)" fill-opacity=".55" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>`
 };
 
@@ -1053,16 +983,8 @@ document.querySelectorAll('.copy-ico').forEach(el => {
   el.innerHTML = makeGlassIcon('copy', 'sm');
 });
 
-function triggerHop(el) {
-  if (!el) return;
-  el.classList.remove('hop-active');
-  void el.offsetWidth;
-  el.classList.add('hop-active');
-  setTimeout(() => el.classList.remove('hop-active'), 560);
-}
-
 function attachPressEffects() {
-  const selector = '.btn,.icon-btn,.nav,.stat,.segmented button,.file-del-btn,.jump-btn,.filelabel,.recent-chip,.pager-btn,.collapse-btn,.mini-action,.dock-btn';
+  const selector = '.btn,.icon-btn,.nav,.stat,.segmented button,.file-del-btn,.jump-btn,.filelabel,.recent-chip,.pager-btn,.collapse-btn,.mini-action';
   document.querySelectorAll(selector).forEach(el => {
     if (el.dataset.pressBound) return;
     el.dataset.pressBound = '1';
@@ -1111,12 +1033,18 @@ function triggerRouteVeil(originEl) {
   veilTimer = setTimeout(() => veil.classList.remove('active'), 260);
 }
 
-function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+function easeInOutCubic(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
 
 function smoothScrollToY(targetY, duration = 540) {
   if (scrollRaf) cancelAnimationFrame(scrollRaf);
-  const startY = window.scrollY, delta = targetY - startY;
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches || Math.abs(delta) < 2) { window.scrollTo(0, targetY); return; }
+  const startY = window.scrollY;
+  const delta = targetY - startY;
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches || Math.abs(delta) < 2) {
+    window.scrollTo(0, targetY);
+    return;
+  }
   scrollLockUntil = performance.now() + duration + 140;
   const startTime = performance.now();
   function step(now) {
@@ -1159,26 +1087,38 @@ function setRingProgress(ringEl, ratio) {
 function norm(v) {
   return String(v ?? '').trim().toLowerCase()
     .replace(/[\s_\-ـ:：()（）{}.,/\\]+/g, '')
-    .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه');
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه');
 }
 function digits(v) {
   return String(v ?? '').trim()
     .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
     .replace(/[۰-۹]/g, d => '۰۱۲۳٤٥٦٧٨٩'.indexOf(d));
 }
-function appendItems(target, source) { for (let i = 0; i < source.length; i++) target.push(source[i]); }
-function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function appendItems(target, source) {
+  for (let i = 0; i < source.length; i++) target.push(source[i]);
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
 
 function loadAliases() {
   const learned = { sub: [], meter: [], ref: [], coord: [], lat: [], lon: [] };
   try {
     const raw = JSON.parse(localStorage.getItem(LEARNED_ALIASES_KEY) || '{}');
-    for (const k of Object.keys(learned)) if (Array.isArray(raw[k])) learned[k] = raw[k];
+    for (const k of Object.keys(learned)) {
+      if (Array.isArray(raw[k])) learned[k] = raw[k];
+    }
   } catch (_) {}
   const merged = {};
-  for (const k of Object.keys(BASE_ALIASES)) merged[k] = Array.from(new Set([...BASE_ALIASES[k], ...(learned[k] || [])]));
+  for (const k of Object.keys(BASE_ALIASES)) {
+    merged[k] = Array.from(new Set([...BASE_ALIASES[k], ...(learned[k] || [])]));
+  }
   return { merged, learned };
 }
+
 function learnHeaderAlias(kind, headerText) {
   const nh = norm(headerText);
   if (!nh || !BASE_ALIASES[kind]) return;
@@ -1189,7 +1129,10 @@ function learnHeaderAlias(kind, headerText) {
 }
 
 function parseGeoValue(raw, axis = 'any') {
-  const s = String(raw ?? '').trim().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳٤٥٦٧٨٩'.indexOf(d)).replace(/\u00a0/g, ' ').trim();
+  const s = String(raw ?? '').trim()
+    .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+    .replace(/[۰-۹]/g, d => '۰۱۲۳٤٥٦٧٨٩'.indexOf(d))
+    .replace(/\u00a0/g, ' ').trim();
   if (!s) return { val: NaN, hemi: '' };
   const hemiMatch = s.match(/[NnSsEeWw]/);
   const hemi = hemiMatch ? hemiMatch[0].toUpperCase() : '';
@@ -1197,47 +1140,89 @@ function parseGeoValue(raw, axis = 'any') {
   const cleaned = s.replace(/[NnSsEeWw°'"،]/g, ' ').replace(/\s+/g, ' ').trim();
   const parts = cleaned.split(/[\s.]+/).filter(Boolean);
   if (parts.length >= 3 && /^\d+$/.test(parts[0]) && /^\d+$/.test(parts[1])) {
-    const deg = Number(parts[0]), min = Number(`${parts[1]}.${parts.slice(2).join('')}`);
-    if (Number.isFinite(deg) && Number.isFinite(min) && min < 60) return { val: sign * (deg + min / 60), hemi };
+    const deg = Number(parts[0]);
+    const min = Number(`${parts[1]}.${parts.slice(2).join('')}`);
+    if (Number.isFinite(deg) && Number.isFinite(min) && min < 60) {
+      return { val: sign * (deg + min / 60), hemi };
+    }
   }
   if (parts.length === 2 && /^\d+$/.test(parts[0])) {
-    const deg = Number(parts[0]), min = Number(parts[1]);
-    if (Number.isFinite(deg) && Number.isFinite(min) && min < 60 && axis !== 'decimal') return { val: sign * (deg + min / 60), hemi };
+    const deg = Number(parts[0]);
+    const min = Number(parts[1]);
+    if (Number.isFinite(deg) && Number.isFinite(min) && min < 60 && axis !== 'decimal') {
+      return { val: sign * (deg + min / 60), hemi };
+    }
   }
   const num = Number(cleaned.replace(/[^\d.-]/g, ''));
   return { val: Number.isFinite(num) ? sign * Math.abs(num) : NaN, hemi };
 }
+
 function normalizeLatLon(rawLat, rawLon) {
-  const p1 = parseGeoValue(rawLat), p2 = parseGeoValue(rawLon);
+  const p1 = parseGeoValue(rawLat);
+  const p2 = parseGeoValue(rawLon);
   if (!Number.isFinite(p1.val) || !Number.isFinite(p2.val)) return '';
   let lat = p1.val, lon = p2.val;
-  if ((p1.hemi === 'E' || p1.hemi === 'W') && (p2.hemi === 'N' || p2.hemi === 'S')) { lat = p2.val; lon = p1.val; }
-  else if (Math.abs(lat) > 90 && Math.abs(lon) <= 90) { [lat, lon] = [lon, lat]; }
-  else if (lat >= 39 && lat <= 56 && lon >= 16 && lon <= 33) { [lat, lon] = [lon, lat]; }
-  if (Math.abs(lat) <= 90 && Math.abs(lon) <= 180) return `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+  if ((p1.hemi === 'E' || p1.hemi === 'W') && (p2.hemi === 'N' || p2.hemi === 'S')) {
+    lat = p2.val;
+    lon = p1.val;
+  } else if (Math.abs(lat) > 90 && Math.abs(lon) <= 90) {
+    [lat, lon] = [lon, lat];
+  } else if (lat >= 39 && lat <= 56 && lon >= 16 && lon <= 33) {
+    [lat, lon] = [lon, lat];
+  }
+  if (Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
+    return `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+  }
   return '';
 }
+
 function parseCoordPair(raw) {
   const s = digits(raw).replace(/[،;|\s]+/g, ',').replace(/,+/g, ',').replace(/^,|,$/g, '');
   const m = s.match(/^(-?\d{1,3}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)$/);
-  return m ? normalizeLatLon(m[1], m[2]) : '';
+  if (!m) return '';
+  return normalizeLatLon(m[1], m[2]);
 }
+
 function extractCoordsFromRow(row, mapping) {
-  if (mapping.lat >= 0 && mapping.lon >= 0) { const c = normalizeLatLon(row[mapping.lat], row[mapping.lon]); if (c) return c; }
-  if (mapping.coord >= 0) { const c = parseCoordPair(row[mapping.coord]) || String(row[mapping.coord] ?? '').trim(); if (c) return c; }
-  for (let i = 0; i < row.length; i++) { const pair = parseCoordPair(row[i]); if (pair) return pair; }
+  if (mapping.lat >= 0 && mapping.lon >= 0) {
+    const c = normalizeLatLon(row[mapping.lat], row[mapping.lon]);
+    if (c) return c;
+  }
+  if (mapping.coord >= 0) {
+    const c = parseCoordPair(row[mapping.coord]) || String(row[mapping.coord] ?? '').trim();
+    if (c) return c;
+  }
+  for (let i = 0; i < row.length; i++) {
+    const pair = parseCoordPair(row[i]);
+    if (pair) return pair;
+  }
   return '';
 }
+
 function matchHeaders(headers, aliasesMap) {
   const nhs = (headers || []).map(norm);
   const findByKind = kind => {
     const aliases = aliasesMap[kind] || [];
-    for (const alias of aliases) { const i = nhs.findIndex(h => h === alias); if (i >= 0) return i; }
-    for (const alias of aliases) { const i = nhs.findIndex(h => h.includes(alias)); if (i >= 0) return i; }
+    for (const alias of aliases) {
+      const i = nhs.findIndex(h => h === alias);
+      if (i >= 0) return i;
+    }
+    for (const alias of aliases) {
+      const i = nhs.findIndex(h => h.includes(alias));
+      if (i >= 0) return i;
+    }
     return -1;
   };
-  return { sub: findByKind('sub'), meter: findByKind('meter'), ref: findByKind('ref'), coord: findByKind('coord'), lat: findByKind('lat'), lon: findByKind('lon') };
+  return {
+    sub: findByKind('sub'),
+    meter: findByKind('meter'),
+    ref: findByKind('ref'),
+    coord: findByKind('coord'),
+    lat: findByKind('lat'),
+    lon: findByKind('lon')
+  };
 }
+
 function rowsToRecordsWithAliases(rows, fileName, sheetName, aliasesMap, savedMapping = null) {
   if (!rows || !rows.length) return { records: [], headers: [], headerIndex: 0, mapping: {}, needsMapping: false };
   let headerIndex = 0, best = -1;
@@ -1256,7 +1241,9 @@ function rowsToRecordsWithAliases(rows, fileName, sheetName, aliasesMap, savedMa
     lat: savedMapping?.lat !== undefined ? savedMapping.lat : auto.lat,
     lon: savedMapping?.lon !== undefined ? savedMapping.lon : auto.lon
   };
-  if (mapping.sub < 0 && mapping.meter < 0 && mapping.ref < 0) return { records: [], headers, headerIndex, mapping, needsMapping: true };
+  if (mapping.sub < 0 && mapping.meter < 0 && mapping.ref < 0) {
+    return { records: [], headers, headerIndex, mapping, needsMapping: true };
+  }
   const out = [];
   for (let i = headerIndex + 1; i < rows.length; i++) {
     const r = rows[i] || [];
@@ -1266,7 +1253,8 @@ function rowsToRecordsWithAliases(rows, fileName, sheetName, aliasesMap, savedMa
     const ref = refRaw || (sheetName && !/^sheet\d+$/i.test(sheetName) ? sheetName : '');
     const keyVal = sub || meter || refRaw;
     if (!keyVal) continue;
-    out.push({ subscription: keyVal, meter, ref, coordinates: extractCoordsFromRow(r, mapping), _file: fileName, _sheet: sheetName });
+    const coordinates = extractCoordsFromRow(r, mapping);
+    out.push({ subscription: keyVal, meter, ref, coordinates, _file: fileName, _sheet: sheetName });
   }
   return { records: out, headers, headerIndex, mapping, needsMapping: false };
 }
@@ -1298,7 +1286,8 @@ function getParserWorker() {
     return {val:Number.isFinite(num)?sign*Math.abs(num):NaN,hemi};
    }
    function normalizeLatLon(rawLat,rawLon){
-    const p1=parseGeoValue(rawLat),p2=parseGeoValue(rawLon);
+    const p1=parseGeoValue(rawLat);
+    const p2=parseGeoValue(rawLon);
     if(!Number.isFinite(p1.val)||!Number.isFinite(p2.val))return '';
     let lat=p1.val,lon=p2.val;
     if((p1.hemi==='E'||p1.hemi==='W')&&(p2.hemi==='N'||p2.hemi==='S')){lat=p2.val;lon=p1.val;}
@@ -1310,7 +1299,8 @@ function getParserWorker() {
    function parseCoordPair(raw){
     const s=digits(raw).replace(/[،;|\\s]+/g,',').replace(/,+/g,',').replace(/^,|,$/g,'');
     const m=s.match(/^(-?\\d{1,3}(?:\\.\\d+)?),(-?\\d{1,3}(?:\\.\\d+)?)$/);
-    return m?normalizeLatLon(m[1],m[2]):'';
+    if(!m)return '';
+    return normalizeLatLon(m[1],m[2]);
    }
    function extractCoordsFromRow(row,mapping){
     if(mapping.lat>=0&&mapping.lon>=0){const c=normalizeLatLon(row[mapping.lat],row[mapping.lon]);if(c)return c;}
@@ -1347,7 +1337,9 @@ function getParserWorker() {
      lat:savedMapping?.lat!==undefined?savedMapping.lat:auto.lat,
      lon:savedMapping?.lon!==undefined?savedMapping.lon:auto.lon
     };
-    if(mapping.sub<0&&mapping.meter<0&&mapping.ref<0)return {records:[],headers,headerIndex,mapping,needsMapping:true};
+    if(mapping.sub<0&&mapping.meter<0&&mapping.ref<0){
+     return {records:[],headers,headerIndex,mapping,needsMapping:true};
+    }
     const out=[];
     for(let i=headerIndex+1;i<rows.length;i++){
      const r=rows[i]||[];
@@ -1357,13 +1349,19 @@ function getParserWorker() {
      const ref=refRaw||(sheetName&&!/^sheet\\d+$/i.test(sheetName)?sheetName:'');
      const keyVal=sub||meter||refRaw;
      if(!keyVal)continue;
-     out.push({subscription:keyVal,meter,ref,coordinates:extractCoordsFromRow(r,mapping),_file:fileName,_sheet:sheetName});
+     const coordinates=extractCoordsFromRow(r,mapping);
+     out.push({subscription:keyVal,meter,ref,coordinates,_file:fileName,_sheet:sheetName});
     }
     return {records:out,headers,headerIndex,mapping,needsMapping:false};
    }
    function splitCsvLine(line,sep){
     const res=[];let cur='',inQ=false;
-    for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){inQ=!inQ;continue;}if(ch===sep&&!inQ){res.push(cur.trim());cur='';continue;}cur+=ch;}
+    for(let i=0;i<line.length;i++){
+     const ch=line[i];
+     if(ch==='"'){inQ=!inQ;continue;}
+     if(ch===sep&&!inQ){res.push(cur.trim());cur='';continue;}
+     cur+=ch;
+    }
     res.push(cur.trim());return res;
    }
    self.onmessage=function(e){
@@ -1384,9 +1382,17 @@ function getParserWorker() {
   sharedParserWorker.onmessage = e => {
     const { id, result, error } = e.data || {};
     const entry = workerPending.get(id);
-    if (entry) { workerPending.delete(id); error ? entry.reject(new Error(error)) : entry.resolve(result || { records: [], headers: [], mapping: {}, needsMapping: false }); }
+    if (entry) {
+      workerPending.delete(id);
+      if (error) entry.reject(new Error(error));
+      else entry.resolve(result || { records: [], headers: [], mapping: {}, needsMapping: false });
+    }
   };
-  sharedParserWorker.onerror = () => { workerPending.forEach(entry => entry.reject(new Error('Worker error'))); workerPending.clear(); sharedParserWorker = null; };
+  sharedParserWorker.onerror = () => {
+    workerPending.forEach(entry => entry.reject(new Error('Worker error')));
+    workerPending.clear();
+    sharedParserWorker = null;
+  };
   return sharedParserWorker;
 }
 
@@ -1403,25 +1409,47 @@ function runParserWorker(mode, payload, fileName, sheetName, savedMapping = null
     return Promise.resolve(rowsToRecordsWithAliases(rows, fileName, sheetName, merged, savedMapping));
   }
   const id = ++workerSeq;
-  return new Promise((resolve, reject) => { workerPending.set(id, { resolve, reject }); w.postMessage({ id, mode, payload, fileName, sheetName, aliasesMap: merged, savedMapping }); });
+  return new Promise((resolve, reject) => {
+    workerPending.set(id, { resolve, reject });
+    w.postMessage({ id, mode, payload, fileName, sheetName, aliasesMap: merged, savedMapping });
+  });
 }
 
 function openMapperModal(fileName, sheetName, headers) {
   return new Promise(resolve => {
     mapperResolver = resolve;
     $('mapperDesc').textContent = `${fileName} (${sheetName}) — اختر الأعمدة المناسبة وسيتم حفظها تلقائياً للملفات المشابهة.`;
-    const opts = ['<option value="-1">— غير متوفر —</option>'].concat(headers.map((h, i) => `<option value="${i}">${escapeHtml(h)}</option>`)).join('');
+    const opts = ['<option value="-1">— غير متوفر —</option>'].concat(
+      headers.map((h, i) => `<option value="${i}">${escapeHtml(h)}</option>`)
+    ).join('');
     ['mapSub', 'mapMeter', 'mapRef', 'mapLat', 'mapLon'].forEach(id => { $(id).innerHTML = opts; });
     $('mapSub').value = '0';
     lockScroll();
     $('mapperModal').classList.add('open');
   });
 }
-function closeMapperModal(val) { $('mapperModal').classList.remove('open'); unlockScroll(); const r = mapperResolver; mapperResolver = null; if (r) r(val); }
+
+function closeMapperModal(val) {
+  $('mapperModal').classList.remove('open');
+  unlockScroll();
+  const r = mapperResolver;
+  mapperResolver = null;
+  if (r) r(val);
+}
+
 $('closeMapperModal').addEventListener('click', () => closeMapperModal(null));
 $('cancelMapperModal').addEventListener('click', () => closeMapperModal(null));
 $('mapperModal').addEventListener('click', e => { if (e.target === $('mapperModal')) closeMapperModal(null); });
-$('confirmMapperModal').addEventListener('click', () => closeMapperModal({ sub: Number($('mapSub').value), meter: Number($('mapMeter').value), ref: Number($('mapRef').value), lat: Number($('mapLat').value), lon: Number($('mapLon').value), coord: -1 }));
+$('confirmMapperModal').addEventListener('click', () => {
+  closeMapperModal({
+    sub: Number($('mapSub').value),
+    meter: Number($('mapMeter').value),
+    ref: Number($('mapRef').value),
+    lat: Number($('mapLat').value),
+    lon: Number($('mapLon').value),
+    coord: -1
+  });
+});
 
 function learnFromMapping(headers, mapping) {
   if (!mapping) return;
@@ -1434,7 +1462,8 @@ function learnFromMapping(headers, mapping) {
 
 async function rebuildIndexChunked(onRatio) {
   const nextSub = new Map(), nextMeter = new Map(), nextRef = new Map(), nextCounts = new Map();
-  const total = records.length || 1, chunk = 8000;
+  const total = records.length || 1;
+  const chunk = 8000;
   for (let i = 0; i < records.length; i++) {
     const r = records[i];
     if (r._file) nextCounts.set(r._file, (nextCounts.get(r._file) || 0) + 1);
@@ -1448,10 +1477,16 @@ async function rebuildIndexChunked(onRatio) {
     if (rk) { let arr = nextRef.get(rk); if (!arr) { arr = []; nextRef.set(rk, arr); } arr.push(r); }
     const rkd = digits(r.ref).trim();
     if (rkd && rkd !== rk) { let arr = nextRef.get(rkd); if (!arr) { arr = []; nextRef.set(rkd, arr); } arr.push(r); }
-    if (i > 0 && i % chunk === 0) { if (onRatio) onRatio(i / total); await yieldFrame(); }
+    if (i > 0 && i % chunk === 0) {
+      if (onRatio) onRatio(i / total);
+      await yieldFrame();
+    }
   }
   if (onRatio) onRatio(1);
-  subIndex = nextSub; meterIndex = nextMeter; refIndex = nextRef; fileCounts = nextCounts;
+  subIndex = nextSub;
+  meterIndex = nextMeter;
+  refIndex = nextRef;
+  fileCounts = nextCounts;
 }
 
 function openDB() {
@@ -1460,65 +1495,109 @@ function openDB() {
     const r = indexedDB.open(DB_NAME, 3);
     r.onupgradeneeded = () => {
       const db = r.result;
-      let store = db.objectStoreNames.contains(STORE) ? r.transaction.objectStore(STORE) : db.createObjectStore(STORE, { keyPath: '_key' });
+      let store;
+      if (!db.objectStoreNames.contains(STORE)) store = db.createObjectStore(STORE, { keyPath: '_key' });
+      else store = r.transaction.objectStore(STORE);
       if (!store.indexNames.contains('by_file')) store.createIndex('by_file', '_file', { unique: false });
       if (!db.objectStoreNames.contains(META_STORE)) db.createObjectStore(META_STORE, { keyPath: 'file' });
     };
-    r.onsuccess = () => { const db = r.result; db.onversionchange = () => { db.close(); dbPromise = null; }; resolve(db); };
+    r.onsuccess = () => {
+      const db = r.result;
+      db.onversionchange = () => { db.close(); dbPromise = null; };
+      resolve(db);
+    };
     r.onerror = () => { dbPromise = null; reject(r.error); };
   });
   return dbPromise;
 }
+
 function deleteStoreByFile(store, fileName) {
   return new Promise((resolve, reject) => {
-    const req = store.index('by_file').openCursor(IDBKeyRange.only(fileName));
-    req.onsuccess = e => { const c = e.target.result; if (c) { c.delete(); c.continue(); } else resolve(); };
+    const idx = store.index('by_file');
+    const range = IDBKeyRange.only(fileName);
+    const req = idx.openCursor(range);
+    req.onsuccess = e => {
+      const cursor = e.target.result;
+      if (cursor) { cursor.delete(); cursor.continue(); }
+      else resolve();
+    };
     req.onerror = () => reject(req.error);
   });
 }
+
 async function saveRecordsForFiles(affectedFiles, recordsByFile, onChunkProgress) {
-  const db = await openDB(), files = Array.from(affectedFiles || []), now = Date.now();
+  const db = await openDB();
+  const files = Array.from(affectedFiles || []);
+  const now = Date.now();
   const totalChunks = files.reduce((acc, f) => acc + Math.max(1, Math.ceil((recordsByFile.get(f)?.length || 0) / CHUNK_SIZE)), 0) || 1;
   let doneChunks = 0;
+
   for (const f of files) {
     const rows = recordsByFile.get(f) || [];
     await new Promise((resolve, reject) => {
-      const tx = db.transaction([STORE, META_STORE], 'readwrite'), s = tx.objectStore(STORE), m = tx.objectStore(META_STORE);
-      const meta = fileMeta.get(f); if (meta) m.put({ file: f, ...meta });
+      const tx = db.transaction([STORE, META_STORE], 'readwrite');
+      const s = tx.objectStore(STORE);
+      const m = tx.objectStore(META_STORE);
+      const meta = fileMeta.get(f);
+      if (meta) m.put({ file: f, ...meta });
       deleteStoreByFile(s, f).then(() => {
         const chunks = Math.max(1, Math.ceil(rows.length / CHUNK_SIZE));
-        for (let i = 0, c = 0; i < rows.length; i += CHUNK_SIZE, c++) s.put({ _key: `${f}#${c}#${now}`, _file: f, rows: rows.slice(i, i + CHUNK_SIZE) });
+        for (let i = 0, c = 0; i < rows.length; i += CHUNK_SIZE, c++) {
+          s.put({ _key: `${f}#${c}#${now}`, _file: f, rows: rows.slice(i, i + CHUNK_SIZE) });
+        }
         doneChunks += chunks;
         if (onChunkProgress) onChunkProgress(Math.min(doneChunks, totalChunks), totalChunks, f);
       }, reject);
-      tx.oncomplete = resolve; tx.onerror = () => reject(tx.error); tx.onabort = () => reject(tx.error || new Error('Abort'));
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error('Abort'));
     });
     await yieldFrame();
   }
 }
+
 async function saveMetaEntry(fileName, meta) {
   const db = await openDB();
   await new Promise((resolve, reject) => {
-    const tx = db.transaction(META_STORE, 'readwrite'), m = tx.objectStore(META_STORE);
-    meta ? m.put({ file: fileName, ...meta }) : m.delete(fileName);
-    tx.oncomplete = resolve; tx.onerror = () => reject(tx.error); tx.onabort = () => reject(tx.error || new Error('Abort'));
+    const tx = db.transaction(META_STORE, 'readwrite');
+    const m = tx.objectStore(META_STORE);
+    if (meta) m.put({ file: fileName, ...meta });
+    else m.delete(fileName);
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error('Abort'));
   });
 }
+
 async function loadRecords() {
   try {
     const db = await openDB();
     const [rawStore, metas] = await Promise.all([
       new Promise((resolve, reject) => {
-        const store = db.transaction(STORE, 'readonly').objectStore(STORE);
+        const tx = db.transaction(STORE, 'readonly');
+        const store = tx.objectStore(STORE);
         const req = store.getAll ? store.getAll() : null;
-        if (req) { req.onsuccess = () => resolve(req.result || []); req.onerror = () => reject(req.error); }
-        else { const out = []; const cur = store.openCursor(); cur.onsuccess = e => { const c = e.target.result; if (c) { out.push(c.value); c.continue(); } else resolve(out); }; cur.onerror = () => reject(cur.error); }
+        if (req) {
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        } else {
+          const out = [];
+          const curReq = store.openCursor();
+          curReq.onsuccess = e => {
+            const c = e.target.result;
+            if (c) { out.push(c.value); c.continue(); }
+            else resolve(out);
+          };
+          curReq.onerror = () => reject(curReq.error);
+        }
       }),
       new Promise((resolve, reject) => {
         const r = db.transaction(META_STORE, 'readonly').objectStore(META_STORE).getAll();
-        r.onsuccess = () => resolve(r.result || []); r.onerror = () => reject(r.error);
+        r.onsuccess = () => resolve(r.result || []);
+        r.onerror = () => reject(r.error);
       })
     ]);
+
     const loadedRecords = [];
     for (let i = 0; i < rawStore.length; i++) {
       const val = rawStore[i];
@@ -1529,38 +1608,70 @@ async function loadRecords() {
     fileMeta = new Map(metas.map(x => [x.file, { alias: x.alias || '', hidden: Boolean(x.hidden), updatedAt: x.updatedAt || '' }]));
     await rebuildIndexChunked();
     updateStatsAndFiles();
-    setStatus('fileStatus', records.length ? tr('تم استرجاع البيانات المحفوظة من هذا الجهاز.', 'Saved records restored from this device.') : tr('لم تتم إضافة ملفات بعد.', 'No files have been added yet.'), false);
-  } catch (e) { console.error(e); }
+    setStatus('fileStatus', records.length
+      ? tr('تم استرجاع البيانات المحفوظة من هذا الجهاز.', 'Saved records restored from this device.')
+      : tr('لم تتم إضافة ملفات بعد.', 'No files have been added yet.'), false);
+  } catch (e) {
+    console.error(e);
+  }
 }
 
 function lockScroll() {
   if (document.body.classList.contains('modal-locked')) return;
   savedScrollY = window.scrollY;
   document.body.classList.add('modal-locked');
-  document.body.style.top = `-${savedScrollY}px`; document.body.style.position = 'fixed'; document.body.style.width = '100%';
+  document.body.style.top = `-${savedScrollY}px`;
+  document.body.style.position = 'fixed';
+  document.body.style.width = '100%';
 }
 function unlockScroll() {
   if (!document.body.classList.contains('modal-locked')) return;
   document.body.classList.remove('modal-locked');
-  document.body.style.top = ''; document.body.style.position = ''; document.body.style.width = '';
+  document.body.style.position = '';
+  document.body.style.top = '';
+  document.body.style.width = '';
   window.scrollTo(0, savedScrollY);
 }
-function closeActionModal(result) { $('actionModal').classList.remove('open'); unlockScroll(); const r = actionResolver; actionResolver = null; if (r) r(result); }
+
+function closeActionModal(result) {
+  const modal = $('actionModal');
+  modal.classList.remove('open');
+  unlockScroll();
+  const resolve = actionResolver;
+  actionResolver = null;
+  if (resolve) resolve(result);
+}
+
 function showActionModal({ title, desc, confirmText, initialValue = '', isPrompt = false }) {
   return new Promise(resolve => {
     actionResolver = resolve;
-    $('actionModalTitle').textContent = title; $('actionModalDesc').textContent = desc;
+    $('actionModalTitle').textContent = title;
+    $('actionModalDesc').textContent = desc;
     $('confirmActionModal').textContent = confirmText || tr('تأكيد', 'Confirm');
-    const inp = $('actionModalInput'); inp.classList.toggle('hidden', !isPrompt); inp.value = initialValue;
-    lockScroll(); $('actionModal').classList.add('open');
-    requestAnimationFrame(() => setTimeout(() => { if (isPrompt) { inp.focus({ preventScroll: true }); inp.select(); } else $('confirmActionModal').focus({ preventScroll: true }); }, 60));
+    const inp = $('actionModalInput');
+    inp.classList.toggle('hidden', !isPrompt);
+    inp.value = initialValue;
+    lockScroll();
+    const m = $('actionModal');
+    m.classList.add('open');
+    requestAnimationFrame(() => setTimeout(() => {
+      if (isPrompt) { inp.focus({ preventScroll: true }); inp.select(); }
+      else $('confirmActionModal').focus({ preventScroll: true });
+    }, 60));
   });
 }
+
 $('closeActionModal').addEventListener('click', () => closeActionModal(null));
 $('cancelActionModal').addEventListener('click', () => closeActionModal(null));
 $('actionModal').addEventListener('click', e => { if (e.target === $('actionModal')) closeActionModal(null); });
-$('confirmActionModal').addEventListener('click', () => { const inp = $('actionModalInput'); closeActionModal(!inp.classList.contains('hidden') ? inp.value : true); });
-$('actionModalInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); closeActionModal($('actionModalInput').value); } });
+$('confirmActionModal').addEventListener('click', () => {
+  const inp = $('actionModalInput');
+  if (!inp.classList.contains('hidden')) closeActionModal(inp.value);
+  else closeActionModal(true);
+});
+$('actionModalInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); closeActionModal($('actionModalInput').value); }
+});
 
 function updateStatsAndFiles() {
   filesLoaded = fileCounts.size;
@@ -1578,131 +1689,269 @@ function updateStatsAndFiles() {
   $('searchesSub').innerHTML = `<span class="num-ltr">${searches.toLocaleString(numLocale)}</span> ${tr('استعلام', 'queries')}`;
   renderFileList(fileCounts);
 }
-function getFileExt(name) { const m = String(name || '').split('.').pop(); return (m || 'FILE').toUpperCase(); }
+
+function getFileExt(name) {
+  const m = String(name || '').split('.').pop();
+  return (m || 'FILE').toUpperCase();
+}
 
 function renderFileList(counts) {
   const box = $('fileTags');
   if (!counts.size) { box.innerHTML = ''; return; }
-  const frag = document.createDocumentFragment(), locale = language === 'ar' ? 'ar' : 'en-US', dtLocale = language === 'ar' ? 'ar-SA' : 'en-US';
+  const frag = document.createDocumentFragment();
+  const locale = language === 'ar' ? 'ar' : 'en-US';
+  const dtLocale = language === 'ar' ? 'ar-SA' : 'en-US';
+
   counts.forEach((cnt, name) => {
     const meta = fileMeta.get(name) || { alias: '', hidden: false, updatedAt: '' };
-    const label = meta.alias || name, ext = getFileExt(name);
-    const dt = meta.updatedAt ? new Date(meta.updatedAt).toLocaleString(dtLocale, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
-    const row = document.createElement('div'); row.className = `file-row ${meta.hidden ? 'muted' : ''}`;
-    const top = document.createElement('div'); top.className = 'file-row-top';
-    const info = document.createElement('div'); info.className = 'file-row-info'; info.innerHTML = makeGlassIcon('files', 'sm glow');
-    const extEl = document.createElement('span'); extEl.className = 'file-ext'; extEl.textContent = ext;
-    const nameEl = document.createElement('span'); nameEl.className = 'file-row-name'; nameEl.title = name; nameEl.textContent = label;
+    const label = meta.alias || name;
+    const ext = getFileExt(name);
+    const dt = meta.updatedAt
+      ? new Date(meta.updatedAt).toLocaleString(dtLocale, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+      : '—';
+
+    const row = document.createElement('div');
+    row.className = `file-row ${meta.hidden ? 'muted' : ''}`;
+
+    const top = document.createElement('div');
+    top.className = 'file-row-top';
+
+    const info = document.createElement('div');
+    info.className = 'file-row-info';
+    info.innerHTML = makeGlassIcon('files', 'sm glow');
+    const extEl = document.createElement('span');
+    extEl.className = 'file-ext';
+    extEl.textContent = ext;
+    const nameEl = document.createElement('span');
+    nameEl.className = 'file-row-name';
+    nameEl.title = name;
+    nameEl.textContent = label;
     info.append(extEl, nameEl);
-    const delBtn = document.createElement('button'); delBtn.className = 'file-del-btn'; delBtn.type = 'button'; delBtn.title = tr('حذف هذا الملف', 'Delete this file'); delBtn.innerHTML = makeGlassIcon('trash', 'sm danger');
+
+    const delBtn = document.createElement('button');
+    delBtn.className = 'file-del-btn';
+    delBtn.type = 'button';
+    delBtn.title = tr('حذف هذا الملف', 'Delete this file');
+    delBtn.innerHTML = makeGlassIcon('trash', 'sm danger');
     delBtn.addEventListener('click', () => deleteSingleFile(name));
+
     top.append(info, delBtn);
-    const metaRow = document.createElement('div'); metaRow.className = 'file-row-meta';
-    const metaText = document.createElement('span'); metaText.innerHTML = `<span class="num-ltr">${cnt.toLocaleString(locale)}</span> ${tr('سجل', 'rec')} · <span class="num-ltr">${escapeHtml(dt)}</span>`;
-    const btns = document.createElement('div'); btns.className = 'file-row-btns';
-    const renameBtn = document.createElement('button'); renameBtn.className = 'mini-action'; renameBtn.type = 'button'; renameBtn.textContent = tr('إعادة تسمية', 'Rename'); renameBtn.addEventListener('click', () => renameFile(name));
-    const toggleBtn = document.createElement('button'); toggleBtn.className = 'mini-action'; toggleBtn.type = 'button'; toggleBtn.textContent = meta.hidden ? tr('إظهار', 'Show') : tr('إخفاء', 'Hide'); toggleBtn.addEventListener('click', () => toggleFileHidden(name));
-    btns.append(renameBtn, toggleBtn); metaRow.append(metaText, btns); row.append(top, metaRow); frag.appendChild(row);
+
+    const metaRow = document.createElement('div');
+    metaRow.className = 'file-row-meta';
+    const metaText = document.createElement('span');
+    metaText.innerHTML = `<span class="num-ltr">${cnt.toLocaleString(locale)}</span> ${tr('سجل', 'rec')} · <span class="num-ltr">${escapeHtml(dt)}</span>`;
+
+    const btns = document.createElement('div');
+    btns.className = 'file-row-btns';
+    const renameBtn = document.createElement('button');
+    renameBtn.className = 'mini-action';
+    renameBtn.type = 'button';
+    renameBtn.textContent = tr('إعادة تسمية', 'Rename');
+    renameBtn.addEventListener('click', () => renameFile(name));
+
+    const toggleBtn = document.createElement('button');
+    toggleBtn.className = 'mini-action';
+    toggleBtn.type = 'button';
+    toggleBtn.textContent = meta.hidden ? tr('إظهار', 'Show') : tr('إخفاء', 'Hide');
+    toggleBtn.addEventListener('click', () => toggleFileHidden(name));
+
+    btns.append(renameBtn, toggleBtn);
+    metaRow.append(metaText, btns);
+    row.append(top, metaRow);
+    frag.appendChild(row);
   });
-  box.replaceChildren(frag); attachPressEffects();
+
+  box.replaceChildren(frag);
+  attachPressEffects();
 }
 
 async function renameFile(fileName) {
   if (importing || !fileName) return;
   const cur = fileMeta.get(fileName) || { alias: '', hidden: false, updatedAt: new Date().toISOString() };
-  const next = await showActionModal({ title: tr('إعادة تسمية الملف', 'Rename file'), desc: fileName, confirmText: tr('حفظ الاسم', 'Save name'), initialValue: cur.alias || fileName, isPrompt: true });
+  const next = await showActionModal({
+    title: tr('إعادة تسمية الملف', 'Rename file'),
+    desc: fileName,
+    confirmText: tr('حفظ الاسم', 'Save name'),
+    initialValue: cur.alias || fileName,
+    isPrompt: true
+  });
   if (next === null) return;
-  const trimmed = String(next).trim(); if (!trimmed) return;
-  const prevMeta = new Map(fileMeta), nextMeta = { ...cur, alias: trimmed === fileName ? '' : trimmed };
-  fileMeta.set(fileName, nextMeta); updateStatsAndFiles();
-  try { await saveMetaEntry(fileName, nextMeta); setStatus('fileStatus', tr('تم تحديث اسم الملف.', 'File name updated.'), false); }
-  catch (err) { console.error(err); fileMeta = prevMeta; updateStatsAndFiles(); }
+  const trimmed = String(next).trim();
+  if (!trimmed) return;
+  const prevMeta = new Map(fileMeta);
+  const nextMeta = { ...cur, alias: trimmed === fileName ? '' : trimmed };
+  fileMeta.set(fileName, nextMeta);
+  updateStatsAndFiles();
+  try {
+    await saveMetaEntry(fileName, nextMeta);
+    setStatus('fileStatus', tr('تم تحديث اسم الملف.', 'File name updated.'), false);
+  } catch (err) {
+    console.error(err);
+    fileMeta = prevMeta;
+    updateStatsAndFiles();
+  }
 }
+
 async function toggleFileHidden(fileName) {
   if (importing || !fileName) return;
   const cur = fileMeta.get(fileName) || { alias: '', hidden: false, updatedAt: new Date().toISOString() };
-  const prevMeta = new Map(fileMeta), nextMeta = { ...cur, hidden: !cur.hidden };
-  fileMeta.set(fileName, nextMeta); await rebuildIndexChunked(); updateStatsAndFiles();
-  try { await saveMetaEntry(fileName, nextMeta); } catch (err) { console.error(err); fileMeta = prevMeta; await rebuildIndexChunked(); updateStatsAndFiles(); }
+  const prevMeta = new Map(fileMeta);
+  const nextMeta = { ...cur, hidden: !cur.hidden };
+  fileMeta.set(fileName, nextMeta);
+  await rebuildIndexChunked();
+  updateStatsAndFiles();
+  try {
+    await saveMetaEntry(fileName, nextMeta);
+  } catch (err) {
+    console.error(err);
+    fileMeta = prevMeta;
+    await rebuildIndexChunked();
+    updateStatsAndFiles();
+  }
 }
+
 async function deleteSingleFile(fileName) {
   if (importing || !fileName) return;
-  const ok = await showActionModal({ title: tr('حذف الملف', 'Delete file'), desc: tr('هل تريد حذف الملف: ', 'Delete file: ') + fileName + ' ؟', confirmText: tr('حذف', 'Delete'), isPrompt: false });
+  const ok = await showActionModal({
+    title: tr('حذف الملف', 'Delete file'),
+    desc: tr('هل تريد حذف الملف: ', 'Delete file: ') + fileName + ' ؟',
+    confirmText: tr('حذف', 'Delete'),
+    isPrompt: false
+  });
   if (!ok) return;
   const prevRecords = records, prevMeta = new Map(fileMeta);
-  records = records.filter(r => r._file !== fileName); fileMeta.delete(fileName);
-  await rebuildIndexChunked(); updateStatsAndFiles(); $('resultCard').style.display = 'none'; $('emptyCard').style.display = 'block';
+  records = records.filter(r => r._file !== fileName);
+  fileMeta.delete(fileName);
+  await rebuildIndexChunked();
+  updateStatsAndFiles();
+  $('resultCard').style.display = 'none';
+  $('emptyCard').style.display = 'block';
   try {
     const db = await openDB();
     await new Promise((resolve, reject) => {
       const tx = db.transaction([STORE, META_STORE], 'readwrite');
       deleteStoreByFile(tx.objectStore(STORE), fileName).then(() => tx.objectStore(META_STORE).delete(fileName), reject);
-      tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
     });
     setStatus('fileStatus', tr('تم حذف الملف: ', 'Deleted file: ') + fileName, false);
-  } catch (err) { console.error(err); records = prevRecords; fileMeta = prevMeta; await rebuildIndexChunked(); updateStatsAndFiles(); }
+  } catch (err) {
+    console.error(err);
+    records = prevRecords;
+    fileMeta = prevMeta;
+    await rebuildIndexChunked();
+    updateStatsAndFiles();
+  }
 }
 
 async function parseRowsInBatches(rows, fileName, sheetName, added, onBatchRatio) {
-  let mappingOverride = null; const total = rows.length || 1;
+  let mappingOverride = null;
+  const total = rows.length || 1;
   for (let start = 0; start < rows.length; start += WORKER_BATCH_ROWS) {
     const slice = rows.slice(start, start + WORKER_BATCH_ROWS);
     if (start > 0) slice.unshift(rows[0]);
     let res = await runParserWorker('rows', slice, fileName, sheetName, mappingOverride);
     if (res.needsMapping && res.headers?.length) {
       const chosen = await openMapperModal(fileName, sheetName, res.headers);
-      if (chosen) { mappingOverride = chosen; learnFromMapping(res.headers, chosen); res = await runParserWorker('rows', slice, fileName, sheetName, mappingOverride); }
+      if (chosen) {
+        mappingOverride = chosen;
+        learnFromMapping(res.headers, chosen);
+        res = await runParserWorker('rows', slice, fileName, sheetName, mappingOverride);
+      }
     }
-    if (res.records?.length) { appendItems(added, res.records); learnFromMapping(res.headers, res.mapping); }
+    if (res.records?.length) {
+      appendItems(added, res.records);
+      learnFromMapping(res.headers, res.mapping);
+    }
     if (onBatchRatio) onBatchRatio(Math.min(1, (start + slice.length) / total), res.records?.length || 0);
     await yieldFrame();
   }
 }
+
 async function readCsvWithRealProgress(file, onByteRatio) {
-  if (!file.stream || typeof TextDecoder === 'undefined') { const txt = await file.text(); if (onByteRatio) onByteRatio(1); return txt; }
-  const reader = file.stream().getReader(), decoder = new TextDecoder('utf-8', { fatal: false }), total = file.size || 1;
+  if (!file.stream || typeof TextDecoder === 'undefined') {
+    const txt = await file.text();
+    if (onByteRatio) onByteRatio(1);
+    return txt;
+  }
+  const reader = file.stream().getReader();
+  const decoder = new TextDecoder('utf-8', { fatal: false });
+  const total = file.size || 1;
   let readBytes = 0, text = '';
-  while (true) { const { done, value } = await reader.read(); if (done) break; readBytes += value.byteLength; text += decoder.decode(value, { stream: true }); if (onByteRatio) onByteRatio(Math.min(1, readBytes / total)); }
-  text += decoder.decode(); if (onByteRatio) onByteRatio(1); return text;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    readBytes += value.byteLength;
+    text += decoder.decode(value, { stream: true });
+    if (onByteRatio) onByteRatio(Math.min(1, readBytes / total));
+  }
+  text += decoder.decode();
+  if (onByteRatio) onByteRatio(1);
+  return text;
 }
+
 async function parseFile(file, onFileProgress) {
-  const lowerName = file.name.toLowerCase(), extracted = [];
+  const lowerName = file.name.toLowerCase();
+  const extracted = [];
   if (lowerName.endsWith('.csv')) {
-    const txt = await readCsvWithRealProgress(file, r => { if (onFileProgress) onFileProgress(r * 0.35, 0, tr('قراءة CSV...', 'Reading CSV...')); });
+    const txt = await readCsvWithRealProgress(file, r => {
+      if (onFileProgress) onFileProgress(r * 0.35, 0, tr('قراءة CSV...', 'Reading CSV...'));
+    });
     let res = await runParserWorker('csv', txt, file.name, 'CSV', null);
-    if (res.needsMapping && res.headers?.length) { const chosen = await openMapperModal(file.name, 'CSV', res.headers); if (chosen) { learnFromMapping(res.headers, chosen); res = await runParserWorker('csv', txt, file.name, 'CSV', chosen); } }
+    if (res.needsMapping && res.headers?.length) {
+      const chosen = await openMapperModal(file.name, 'CSV', res.headers);
+      if (chosen) {
+        learnFromMapping(res.headers, chosen);
+        res = await runParserWorker('csv', txt, file.name, 'CSV', chosen);
+      }
+    }
     if (res.records?.length) { appendItems(extracted, res.records); learnFromMapping(res.headers, res.mapping); }
     if (onFileProgress) onFileProgress(1, extracted.length, tr('اكتمل تحليل CSV', 'CSV parsed'));
     return extracted;
   }
+
   const buffer = await file.arrayBuffer();
   if (onFileProgress) onFileProgress(0.15, 0, tr('قراءة الملف...', 'Reading file...'));
+
   if (/\.(xlsx|xls|xlsm)$/.test(lowerName)) {
     if (typeof XLSX === 'undefined') throw new Error('Excel reader unavailable.');
     const wb = XLSX.read(buffer, { type: 'array', dense: true, cellFormula: false, cellHTML: false, cellNF: false });
-    const sheets = wb.SheetNames || [], totalSheets = sheets.length || 1;
+    const sheets = wb.SheetNames || [];
+    const totalSheets = sheets.length || 1;
     for (let s = 0; s < sheets.length; s++) {
-      const sheetName = sheets[s]; if (/metadata|gvdata|properties|summary/i.test(sheetName)) continue;
-      const ws = wb.Sheets[sheetName]; if (!ws) continue;
+      const sheetName = sheets[s];
+      if (/metadata|gvdata|properties|summary/i.test(sheetName)) continue;
+      const ws = wb.Sheets[sheetName];
+      if (!ws) continue;
       const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', raw: false, blankrows: false });
       const before = extracted.length;
-      await parseRowsInBatches(rows, file.name, sheetName, extracted, (br, cnt) => { if (onFileProgress) onFileProgress(0.2 + ((s + br) / totalSheets) * 0.8, cnt, sheetName); });
+      await parseRowsInBatches(rows, file.name, sheetName, extracted, (br, cnt) => {
+        const ratio = 0.2 + ((s + br) / totalSheets) * 0.8;
+        if (onFileProgress) onFileProgress(ratio, cnt, sheetName);
+      });
       if (onFileProgress) onFileProgress(0.2 + ((s + 1) / totalSheets) * 0.8, extracted.length - before, sheetName);
     }
     return extracted;
   }
+
   if (lowerName.endsWith('.docx')) {
     if (typeof mammoth === 'undefined') throw new Error('Word reader unavailable');
     const result = await mammoth.convertToHtml({ arrayBuffer: buffer });
-    const tables = Array.from(new DOMParser().parseFromString(result.value, 'text/html').querySelectorAll('table')), totalTables = tables.length || 1;
+    const doc = new DOMParser().parseFromString(result.value, 'text/html');
+    const tables = Array.from(doc.querySelectorAll('table'));
+    const totalTables = tables.length || 1;
     for (let i = 0; i < tables.length; i++) {
       const rows = Array.from(tables[i].querySelectorAll('tr')).map(rowEl => Array.from(rowEl.querySelectorAll('th,td')).map(c => c.textContent.trim()));
       const before = extracted.length;
-      await parseRowsInBatches(rows, file.name, 'Table ' + (i + 1), extracted, (br, cnt) => { if (onFileProgress) onFileProgress(0.25 + ((i + br) / totalTables) * 0.75, cnt, 'Table ' + (i + 1)); });
+      await parseRowsInBatches(rows, file.name, 'Table ' + (i + 1), extracted, (br, cnt) => {
+        if (onFileProgress) onFileProgress(0.25 + ((i + br) / totalTables) * 0.75, cnt, 'Table ' + (i + 1));
+      });
       if (onFileProgress) onFileProgress(0.25 + ((i + 1) / totalTables) * 0.75, extracted.length - before, 'Table ' + (i + 1));
     }
     return extracted;
   }
+
   if (lowerName.endsWith('.pdf')) {
     if (typeof pdfjsLib === 'undefined') throw new Error('PDF reader unavailable');
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -1710,184 +1959,380 @@ async function parseFile(file, onFileProgress) {
     for (let pageNo = 1; pageNo <= pdf.numPages; pageNo++) {
       const page = await pdf.getPage(pageNo), content = await page.getTextContent(), lines = {};
       for (let i = 0; i < content.items.length; i++) {
-        const item = content.items[i]; if (!item.str || !item.str.trim()) continue;
+        const item = content.items[i];
+        if (!item.str || !item.str.trim()) continue;
         const y = Math.round(item.transform[5] / 3) * 3;
         (lines[y] || (lines[y] = [])).push({ x: item.transform[4], text: item.str.trim() });
       }
       const rows = Object.keys(lines).sort((a, b) => Number(b) - Number(a)).map(y => lines[y].sort((a, b) => a.x - b.x).map(v => v.text));
       const before = extracted.length;
-      await parseRowsInBatches(rows, file.name, 'Page ' + pageNo, extracted, (br, cnt) => { if (onFileProgress) onFileProgress(0.2 + ((pageNo - 1 + br) / pdf.numPages) * 0.8, cnt, 'Page ' + pageNo); });
+      await parseRowsInBatches(rows, file.name, 'Page ' + pageNo, extracted, (br, cnt) => {
+        if (onFileProgress) onFileProgress(0.2 + ((pageNo - 1 + br) / pdf.numPages) * 0.8, cnt, 'Page ' + pageNo);
+      });
       if (onFileProgress) onFileProgress(0.2 + (pageNo / pdf.numPages) * 0.8, extracted.length - before, 'Page ' + pageNo);
     }
     return extracted;
   }
+
   throw new Error('Unsupported file type');
 }
 
-function clearProgressTimer() { if (progressHideTimer) { clearTimeout(progressHideTimer); progressHideTimer = null; } }
+function clearProgressTimer() {
+  if (progressHideTimer) { clearTimeout(progressHideTimer); progressHideTimer = null; }
+}
+
 function applyProgressDom(p) {
-  const box = $('importProgress'); box.classList.remove('leaving'); box.classList.add('show');
+  const box = $('importProgress');
+  box.classList.remove('leaving');
+  box.classList.add('show');
   const clamped = Math.max(0, Math.min(100, p.percent || 0));
-  setTopProgress(clamped, true); $('progressPercent').textContent = Math.round(clamped) + '%'; $('progressFill').style.width = clamped + '%';
+  setTopProgress(clamped, true);
+  $('progressPercent').textContent = Math.round(clamped) + '%';
+  $('progressFill').style.width = clamped + '%';
   $('progressFileCount').textContent = tr('الملفات: ', 'Files: ') + p.completed + ' / ' + p.total;
   $('progressRecordCount').textContent = tr('السجلات: ', 'Records: ') + Number(p.count || 0).toLocaleString('en-US');
-  $('progressFileName').textContent = p.fileName || '—'; $('progressTitle').textContent = p.title || tr('جاري معالجة الملفات...', 'Processing files...');
+  $('progressFileName').textContent = p.fileName || '—';
+  $('progressTitle').textContent = p.title || tr('جاري معالجة الملفات...', 'Processing files...');
   $('progressState').textContent = p.state || tr('جاري العمل', 'Working');
-  $('progressSpinner').style.display = clamped >= 100 ? 'none' : 'block'; $('progressCheck').style.display = 'none';
+  $('progressSpinner').style.display = clamped >= 100 ? 'none' : 'block';
+  $('progressCheck').style.display = 'none';
   $('progressTitle').classList.remove('progress-success', 'progress-error');
 }
+
 function setImportProgress(percent, completed, total, count, fileName, title, state) {
-  clearProgressTimer(); pendingProgress = { percent, completed, total, count, fileName, title, state };
+  clearProgressTimer();
+  pendingProgress = { percent, completed, total, count, fileName, title, state };
   if (progressRenderRaf) return;
-  progressRenderRaf = requestAnimationFrame(() => { progressRenderRaf = null; if (pendingProgress) applyProgressDom(pendingProgress); });
+  progressRenderRaf = requestAnimationFrame(() => {
+    progressRenderRaf = null;
+    if (pendingProgress) applyProgressDom(pendingProgress);
+  });
 }
+
 function finishImportProgress(success, message, count, total) {
-  clearProgressTimer(); if (progressRenderRaf) { cancelAnimationFrame(progressRenderRaf); progressRenderRaf = null; } pendingProgress = null;
-  const box = $('importProgress'); box.classList.remove('leaving'); box.classList.add('show');
-  $('progressSpinner').style.display = 'none'; $('progressCheck').style.display = success ? 'inline' : 'none';
-  $('progressTitle').textContent = message; $('progressTitle').classList.toggle('progress-success', success); $('progressTitle').classList.toggle('progress-error', !success);
-  $('progressPercent').textContent = success ? '100%' : '!'; $('progressState').textContent = success ? tr('اكتمل', 'Completed') : tr('تعذر الإكمال', 'Failed');
+  clearProgressTimer();
+  if (progressRenderRaf) { cancelAnimationFrame(progressRenderRaf); progressRenderRaf = null; }
+  pendingProgress = null;
+  const box = $('importProgress');
+  box.classList.remove('leaving');
+  box.classList.add('show');
+  $('progressSpinner').style.display = 'none';
+  $('progressCheck').style.display = success ? 'inline' : 'none';
+  $('progressTitle').textContent = message;
+  $('progressTitle').classList.toggle('progress-success', success);
+  $('progressTitle').classList.toggle('progress-error', !success);
+  $('progressPercent').textContent = success ? '100%' : '!';
+  $('progressState').textContent = success ? tr('اكتمل', 'Completed') : tr('تعذر الإكمال', 'Failed');
   $('progressRecordCount').textContent = tr('السجلات: ', 'Records: ') + Number(count || 0).toLocaleString('en-US');
   $('progressFileCount').textContent = tr('الملفات: ', 'Files: ') + total + ' / ' + total;
-  $('progressFill').style.width = success ? '100%' : '0%'; setTopProgress(success ? 100 : 0, success);
+  $('progressFill').style.width = success ? '100%' : '0%';
+  setTopProgress(success ? 100 : 0, success);
   const delay = success ? 1300 : 1200;
-  progressHideTimer = setTimeout(() => { setTopProgress(0, false); box.classList.add('leaving'); box.classList.remove('show'); progressHideTimer = setTimeout(() => box.classList.remove('leaving'), 460); }, delay);
+  progressHideTimer = setTimeout(() => {
+    setTopProgress(0, false);
+    box.classList.add('leaving');
+    box.classList.remove('show');
+    progressHideTimer = setTimeout(() => box.classList.remove('leaving'), 460);
+  }, delay);
 }
-function setFilesCollapsed(collapsed) { const area = $('filesArea'), btn = $('toggleFilesCardBtn'); if (!area || !btn) return; area.classList.toggle('collapsed', collapsed); btn.textContent = collapsed ? tr('توسيع', 'Expand') : tr('طي', 'Collapse'); }
+
+function setFilesCollapsed(collapsed) {
+  const area = $('filesArea'), btn = $('toggleFilesCardBtn');
+  if (!area || !btn) return;
+  area.classList.toggle('collapsed', collapsed);
+  btn.textContent = collapsed ? tr('توسيع', 'Expand') : tr('طي', 'Collapse');
+}
 
 async function handleIncomingFiles(files) {
   if (importing || !files || !files.length) return;
-  importing = true; $('excelFiles').disabled = true; $('forgetBtn').disabled = true;
+  importing = true;
+  $('excelFiles').disabled = true;
+  $('forgetBtn').disabled = true;
   setStatus('fileStatus', tr('جاري بدء معالجة الملفات...', 'Starting file processing...'), false);
-  const recordsByFile = new Map(); let totalExtracted = 0; const ok = [], failed = [], totalFiles = files.length;
+  const recordsByFile = new Map();
+  let totalExtracted = 0;
+  const ok = [];
+  const failed = [];
+  const totalFiles = files.length;
   setImportProgress(0, 0, totalFiles, 0, files[0].name, tr('جاري تجهيز الملفات...', 'Preparing files...'), tr('بدء', 'Starting'));
   try {
     for (let i = 0; i < totalFiles; i++) {
-      const f = files[i]; let extractedRows = [];
+      const f = files[i];
+      let extractedRows = [];
       try {
         extractedRows = await parseFile(f, (ratio, _, stateLabel) => {
           const overall = ((i + ratio) / totalFiles) * 72;
           setImportProgress(overall, ok.length, totalFiles, totalExtracted + extractedRows.length, f.name, tr('قراءة وتحليل ', 'Parsing ') + (i + 1) + ' / ' + totalFiles, stateLabel);
         });
-        if (extractedRows.length) { recordsByFile.set(f.name, extractedRows); totalExtracted += extractedRows.length; ok.push(f.name); }
-        else failed.push(f.name + ' — ' + tr('لا توجد سجلات مطابقة', 'No matching rows'));
-      } catch (err) { failed.push(f.name + ' — ' + (err && err.message ? err.message : 'Read error')); }
+        if (extractedRows.length) {
+          recordsByFile.set(f.name, extractedRows);
+          totalExtracted += extractedRows.length;
+          ok.push(f.name);
+        } else failed.push(f.name + ' — ' + tr('لا توجد سجلات مطابقة', 'No matching rows'));
+      } catch (err) {
+        failed.push(f.name + ' — ' + (err && err.message ? err.message : 'Read error'));
+      }
       await yieldFrame();
     }
     if (ok.length) {
-      const names = new Set(ok), replacedCount = records.filter(r => names.has(r._file)).length;
+      const names = new Set(ok);
+      const replacedCount = records.filter(r => names.has(r._file)).length;
       const candidate = records.filter(r => !names.has(r._file));
-      ok.forEach(n => appendItems(candidate, recordsByFile.get(n) || [])); records = candidate;
+      ok.forEach(n => appendItems(candidate, recordsByFile.get(n) || []));
+      records = candidate;
       const now = new Date().toISOString();
       ok.forEach(n => { const prev = fileMeta.get(n) || { alias: '', hidden: false }; fileMeta.set(n, { ...prev, updatedAt: now }); });
+
       setImportProgress(74, ok.length, totalFiles, totalExtracted, ok[0], tr('حفظ في قاعدة البيانات...', 'Saving to IndexedDB...'), tr('تخزين', 'Saving'));
-      await saveRecordsForFiles(ok, recordsByFile, (done, total, fname) => { setImportProgress(74 + (done / Math.max(total, 1)) * 16, ok.length, totalFiles, totalExtracted, fname, tr('حفظ الحزم...', 'Saving chunks...'), `${done}/${total}`); });
+      await saveRecordsForFiles(ok, recordsByFile, (done, total, fname) => {
+        const saveRatio = 74 + (done / Math.max(total, 1)) * 16;
+        setImportProgress(saveRatio, ok.length, totalFiles, totalExtracted, fname, tr('حفظ الحزم...', 'Saving chunks...'), `${done}/${total}`);
+      });
+
       setImportProgress(91, ok.length, totalFiles, totalExtracted, ok[0], tr('بناء الفهارس...', 'Building indexes...'), tr('فهرسة', 'Indexing'));
-      await rebuildIndexChunked(r => { setImportProgress(91 + r * 9, ok.length, totalFiles, totalExtracted, ok[ok.length - 1], tr('بناء الفهارس...', 'Building indexes...'), Math.round(r * 100) + '%'); });
+      await rebuildIndexChunked(r => {
+        setImportProgress(91 + r * 9, ok.length, totalFiles, totalExtracted, ok[ok.length - 1], tr('بناء الفهارس...', 'Building indexes...'), Math.round(r * 100) + '%');
+      });
       updateStatsAndFiles();
+
       const replaceNote = replacedCount ? tr(' (تم تحديث ' + replacedCount.toLocaleString('en-US') + ' سجل سابق)', ' (replaced ' + replacedCount.toLocaleString('en-US') + ' previous)') : '';
       const failNote = failed.length ? ' | ' + failed.join(' | ') : '';
       setStatus('fileStatus', tr('تم تحميل ', 'Loaded ') + ok.length + tr(' ملف. الإجمالي: ', ' file(s). Total: ') + records.length.toLocaleString('en-US') + replaceNote + failNote, Boolean(failed.length));
       finishImportProgress(true, tr('اكتمل الرفع والحفظ بنجاح', 'Upload completed'), totalExtracted, totalFiles);
       if (window.innerWidth <= 900) setTimeout(() => setFilesCollapsed(true), 1400);
-    } else { finishImportProgress(false, tr('لم يتم استخراج أي سجلات', 'No records extracted'), 0, totalFiles); setStatus('fileStatus', failed.join(' | '), true); }
-  } catch (err) { finishImportProgress(false, tr('حدث خطأ أثناء المعالجة', 'Processing error'), totalExtracted, totalFiles); setStatus('fileStatus', (err && err.message) || 'Error', true); }
-  finally { importing = false; $('excelFiles').disabled = false; $('forgetBtn').disabled = false; $('excelFiles').value = ''; }
+    } else {
+      finishImportProgress(false, tr('لم يتم استخراج أي سجلات', 'No records extracted'), 0, totalFiles);
+      setStatus('fileStatus', failed.join(' | '), true);
+    }
+  } catch (err) {
+    finishImportProgress(false, tr('حدث خطأ أثناء المعالجة', 'Processing error'), totalExtracted, totalFiles);
+    setStatus('fileStatus', (err && err.message) || 'Error', true);
+  } finally {
+    importing = false;
+    $('excelFiles').disabled = false;
+    $('forgetBtn').disabled = false;
+    $('excelFiles').value = '';
+  }
 }
 
 $('excelFiles').addEventListener('change', e => handleIncomingFiles(Array.from(e.target.files || [])));
 $('toggleFilesCardBtn').addEventListener('click', () => setFilesCollapsed(!$('filesArea').classList.contains('collapsed')));
 
 const filesArea = $('filesArea');
-['dragenter', 'dragover'].forEach(ev => filesArea.addEventListener(ev, e => { if (importing) return; e.preventDefault(); filesArea.classList.add('drag-over'); }));
-['dragleave', 'drop'].forEach(ev => filesArea.addEventListener(ev, e => { e.preventDefault(); filesArea.classList.remove('drag-over'); }));
-filesArea.addEventListener('drop', e => { if (importing) return; const dropped = Array.from(e.dataTransfer?.files || []); if (dropped.length) handleIncomingFiles(dropped); });
+['dragenter', 'dragover'].forEach(ev => filesArea.addEventListener(ev, e => {
+  if (importing) return;
+  e.preventDefault();
+  filesArea.classList.add('drag-over');
+}));
+['dragleave', 'drop'].forEach(ev => filesArea.addEventListener(ev, e => {
+  e.preventDefault();
+  filesArea.classList.remove('drag-over');
+}));
+filesArea.addEventListener('drop', e => {
+  if (importing) return;
+  const dropped = Array.from(e.dataTransfer?.files || []);
+  if (dropped.length) handleIncomingFiles(dropped);
+});
 
 function findCoordinate(text) {
   const s = digits(text).replace(/[،;|\s]+/g, ',').replace(/,+/g, ',').replace(/^,|,$/g, '');
   const m = s.match(/(-?\d{1,2}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)/);
-  if (m) { const lat = Number(m[1]), lon = Number(m[2]); if (Math.abs(lat) <= 90 && Math.abs(lon) <= 180) return [lat, lon]; }
+  if (m) {
+    const lat = Number(m[1]), lon = Number(m[2]);
+    if (Math.abs(lat) <= 90 && Math.abs(lon) <= 180) return [lat, lon];
+  }
   return null;
 }
+
 function haversineKm(a, b) {
   const R = 6371, dLat = (b[0] - a[0]) * Math.PI / 180, dLon = (b[1] - a[1]) * Math.PI / 180;
   const x = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * Math.PI / 180) * Math.cos(b[0] * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
   return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
 }
+
 function updateGpsUi(pair) {
   const statusEl = $('gpsStatus'), badgeEl = $('gpsPriority');
-  if (!pair) { statusEl.textContent = tr('لا توجد إحداثيات صالحة لحساب المسافة.', 'No valid coordinates for distance calculation.'); badgeEl.classList.add('hidden'); return; }
-  if (!userCoords) { statusEl.textContent = tr('احسب المسافة بين موقعك الحالي والعداد لترتيب الأولوية الميدانية.', 'Calculate distance between your GPS location and the meter for field priority.'); badgeEl.classList.add('hidden'); return; }
-  const km = haversineKm(userCoords, pair), distText = km < 1 ? Math.round(km * 1000) + ' ' + tr('متر', 'm') : km.toFixed(2) + ' ' + tr('كم', 'km');
+  if (!pair) {
+    statusEl.textContent = tr('لا توجد إحداثيات صالحة لحساب المسافة.', 'No valid coordinates for distance calculation.');
+    badgeEl.classList.add('hidden');
+    return;
+  }
+  if (!userCoords) {
+    statusEl.textContent = tr('احسب المسافة بين موقعك الحالي والعداد لترتيب الأولوية الميدانية.', 'Calculate distance between your GPS location and the meter for field priority.');
+    badgeEl.classList.add('hidden');
+    return;
+  }
+  const km = haversineKm(userCoords, pair);
+  const distText = km < 1 ? Math.round(km * 1000) + ' ' + tr('متر', 'm') : km.toFixed(2) + ' ' + tr('كم', 'km');
   statusEl.textContent = tr('المسافة التقريبية: ', 'Approx. distance: ') + distText;
   badgeEl.classList.remove('hidden', 'near', 'mid');
   if (km <= 1) { badgeEl.classList.add('near'); badgeEl.textContent = tr('أولوية قصوى (قريب)', 'High priority (nearby)'); }
   else if (km <= 5) { badgeEl.classList.add('mid'); badgeEl.textContent = tr('أولوية متوسطة', 'Medium priority'); }
-  else badgeEl.textContent = tr('بعيد نسبياً', 'Far');
+  else { badgeEl.textContent = tr('بعيد نسبياً', 'Far'); }
 }
+
 $('gpsBtn').addEventListener('click', () => {
   if (!navigator.geolocation) { $('gpsStatus').textContent = tr('المتصفح لا يدعم GPS.', 'Geolocation unsupported.'); return; }
   $('gpsStatus').textContent = tr('جاري تحديد موقعك...', 'Detecting GPS location...');
   navigator.geolocation.getCurrentPosition(pos => {
     userCoords = [pos.coords.latitude, pos.coords.longitude];
     if (currentMatches.length > 1) {
-      currentMatches.sort((a, b) => { const ca = findCoordinate(a.coordinates), cb = findCoordinate(b.coordinates); return (ca ? haversineKm(userCoords, ca) : 1e9) - (cb ? haversineKm(userCoords, cb) : 1e9); });
-      currentMatchIndex = 0; renderMatch();
-    } else { const found = currentMatches[currentMatchIndex]; updateGpsUi(found ? findCoordinate(found.coordinates) : null); }
+      currentMatches.sort((a, b) => {
+        const ca = findCoordinate(a.coordinates), cb = findCoordinate(b.coordinates);
+        return (ca ? haversineKm(userCoords, ca) : 1e9) - (cb ? haversineKm(userCoords, cb) : 1e9);
+      });
+      currentMatchIndex = 0;
+      renderMatch();
+    } else {
+      const found = currentMatches[currentMatchIndex];
+      updateGpsUi(found ? findCoordinate(found.coordinates) : null);
+    }
   }, () => { $('gpsStatus').textContent = tr('تعذر الحصول على إذن الموقع.', 'GPS permission denied.'); }, { enableHighAccuracy: true, timeout: 10000 });
 });
 
-function saveRecentSearch(q) { if (!q) return; recentSearches = [q, ...recentSearches.filter(x => x !== q)].slice(0, 6); try { localStorage.setItem(RECENT_KEY, JSON.stringify(recentSearches)); } catch (_) {} renderRecentSearches(); }
+function saveRecentSearch(q) {
+  if (!q) return;
+  recentSearches = [q, ...recentSearches.filter(x => x !== q)].slice(0, 6);
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify(recentSearches)); } catch (_) {}
+  renderRecentSearches();
+}
+
 function renderRecentSearches() {
-  const box = $('recentSearches'); if (!box) return; box.innerHTML = ''; if (!recentSearches.length) return;
+  const box = $('recentSearches');
+  if (!box) return;
+  box.innerHTML = '';
+  if (!recentSearches.length) return;
   const frag = document.createDocumentFragment();
-  recentSearches.forEach(q => { const btn = document.createElement('button'); btn.className = 'recent-chip'; btn.type = 'button'; btn.textContent = q; btn.addEventListener('click', () => { $('subscription').value = q; $('stickyInput').value = q; doSearch(); }); frag.appendChild(btn); });
-  box.appendChild(frag); attachPressEffects();
+  recentSearches.forEach(q => {
+    const btn = document.createElement('button');
+    btn.className = 'recent-chip';
+    btn.type = 'button';
+    btn.textContent = q;
+    btn.addEventListener('click', () => {
+      $('subscription').value = q;
+      $('stickyInput').value = q;
+      doSearch();
+    });
+    frag.appendChild(btn);
+  });
+  box.appendChild(frag);
+  attachPressEffects();
 }
 
 function renderMatch() {
-  const found = currentMatches[currentMatchIndex]; if (!found) return;
-  const meta = fileMeta.get(found._file), displayFile = (meta && meta.alias) || found._file || '—';
+  const found = currentMatches[currentMatchIndex];
+  if (!found) return;
+  const meta = fileMeta.get(found._file);
+  const displayFile = (meta && meta.alias) || found._file || '—';
   const refValue = found.ref || (found._sheet && !/^sheet\d+$/i.test(found._sheet) ? found._sheet : '') || '';
   const coordValue = found.coordinates || parseCoordPair(found.ref) || '';
+
   $('outSub').textContent = found.subscription || '—';
-  $('outMeter').textContent = found.meter || tr('غير متوفر', 'Not available'); $('outMeter').classList.toggle('missing', !found.meter);
-  $('outRef').textContent = refValue || tr('غير متوفر', 'Not available'); $('outRef').classList.toggle('missing', !refValue);
-  $('outCoords').textContent = coordValue || tr('غير متوفرة', 'Not available'); $('outCoords').classList.toggle('missing', !coordValue);
+  $('outMeter').textContent = found.meter || tr('غير متوفر', 'Not available');
+  $('outMeter').classList.toggle('missing', !found.meter);
+  $('outRef').textContent = refValue || tr('غير متوفر', 'Not available');
+  $('outRef').classList.toggle('missing', !refValue);
+  $('outCoords').textContent = coordValue || tr('غير متوفرة', 'Not available');
+  $('outCoords').classList.toggle('missing', !coordValue);
+
   const pair = findCoordinate(coordValue), link = $('mapLink');
-  if (pair) { link.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(pair[0] + ',' + pair[1]); link.classList.remove('hidden'); }
-  else { link.href = '#'; link.classList.add('hidden'); }
+  if (pair) {
+    link.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(pair[0] + ',' + pair[1]);
+    link.classList.remove('hidden');
+  } else {
+    link.href = '#';
+    link.classList.add('hidden');
+  }
   updateGpsUi(pair);
-  const modeLabel = currentMatchMode === 'meter' ? tr('مطابقة برقم العداد', 'Meter match') : currentMatchMode === 'ref' ? tr('مطابقة بالمحول / المرجع', 'TRF / Ref match') : tr('مطابقة برقم الاشتراك', 'Subscription match');
+
+  const modeLabel = currentMatchMode === 'meter'
+    ? tr('مطابقة برقم العداد', 'Meter match')
+    : currentMatchMode === 'ref'
+      ? tr('مطابقة بالمحول / المرجع', 'TRF / Ref match')
+      : tr('مطابقة برقم الاشتراك', 'Subscription match');
   const total = currentMatches.length;
   $('matchBadge').textContent = total > 1 ? `${modeLabel} (${currentMatchIndex + 1}/${total})` : modeLabel;
-  $('prevMatchBtn').classList.toggle('hidden', total <= 1); $('nextMatchBtn').classList.toggle('hidden', total <= 1);
-  $('prevMatchBtn').disabled = total <= 1; $('nextMatchBtn').disabled = total <= 1;
+  $('prevMatchBtn').classList.toggle('hidden', total <= 1);
+  $('nextMatchBtn').classList.toggle('hidden', total <= 1);
+  $('prevMatchBtn').disabled = total <= 1;
+  $('nextMatchBtn').disabled = total <= 1;
   $('sourceInfo').textContent = tr('مصدر البيانات: ', 'Source: ') + displayFile + ' · ' + tr('الورقة: ', 'Sheet: ') + (found._sheet || '—');
 }
 
-function drawRoundedRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
 async function generateResultShareImage(found) {
   const isDark = document.documentElement.dataset.theme === 'dark';
-  const canvas = document.createElement('canvas'); canvas.width = 1080; canvas.height = 1280;
-  const ctx = canvas.getContext('2d'); ctx.direction = language === 'ar' ? 'rtl' : 'ltr';
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1280;
+  const ctx = canvas.getContext('2d');
+  ctx.direction = language === 'ar' ? 'rtl' : 'ltr';
+
   const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-  if (isDark) { bgGrad.addColorStop(0, '#0D2432'); bgGrad.addColorStop(0.55, '#133245'); bgGrad.addColorStop(1, '#091A24'); }
-  else { bgGrad.addColorStop(0, '#EBF6FC'); bgGrad.addColorStop(0.55, '#D3EBF9'); bgGrad.addColorStop(1, '#C2E2F5'); }
-  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  if (isDark) {
+    bgGrad.addColorStop(0, '#0D2432');
+    bgGrad.addColorStop(0.55, '#133245');
+    bgGrad.addColorStop(1, '#091A24');
+  } else {
+    bgGrad.addColorStop(0, '#EBF6FC');
+    bgGrad.addColorStop(0.55, '#D3EBF9');
+    bgGrad.addColorStop(1, '#C2E2F5');
+  }
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const glow = ctx.createRadialGradient(860, 180, 20, 860, 180, 420);
+  glow.addColorStop(0, isDark ? 'rgba(124,180,206,0.24)' : 'rgba(73,135,164,0.22)');
+  glow.addColorStop(1, 'rgba(73,135,164,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
   const cardX = 64, cardY = 84, cardW = 952, cardH = 1112;
-  ctx.save(); ctx.shadowColor = isDark ? 'rgba(0,0,0,0.45)' : 'rgba(26,67,90,0.16)'; ctx.shadowBlur = 44; ctx.shadowOffsetY = 20;
-  drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 44); ctx.fillStyle = isDark ? 'rgba(19,50,69,0.92)' : 'rgba(255,255,255,0.90)'; ctx.fill(); ctx.restore();
+  ctx.save();
+  ctx.shadowColor = isDark ? 'rgba(0,0,0,0.45)' : 'rgba(26,67,90,0.16)';
+  ctx.shadowBlur = 44;
+  ctx.shadowOffsetY = 20;
+  drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 44);
+  ctx.fillStyle = isDark ? 'rgba(19,50,69,0.92)' : 'rgba(255,255,255,0.90)';
+  ctx.fill();
+  ctx.restore();
+
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = isDark ? 'rgba(124,180,206,0.28)' : 'rgba(26,67,90,0.14)';
+  drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 44);
+  ctx.stroke();
+
   const hdrGrad = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + 190);
-  hdrGrad.addColorStop(0, '#1A435A'); hdrGrad.addColorStop(1, '#4987A4');
-  drawRoundedRect(ctx, cardX + 24, cardY + 24, cardW - 48, 176, 30); ctx.fillStyle = hdrGrad; ctx.fill();
-  ctx.textAlign = language === 'ar' ? 'right' : 'left'; ctx.fillStyle = '#FFFFFF'; ctx.font = '700 40px system-ui, -apple-system, sans-serif';
+  hdrGrad.addColorStop(0, '#1A435A');
+  hdrGrad.addColorStop(1, '#4987A4');
+  drawRoundedRect(ctx, cardX + 24, cardY + 24, cardW - 48, 176, 30);
+  ctx.fillStyle = hdrGrad;
+  ctx.fill();
+
+  ctx.textAlign = language === 'ar' ? 'right' : 'left';
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '700 40px system-ui, -apple-system, sans-serif';
   const titleX = language === 'ar' ? cardX + cardW - 60 : cardX + 60;
   ctx.fillText(tr('مستكشف العدادات — نتيجة البحث', 'Meter Explorer — Search Result'), titleX, cardY + 102);
-  ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = '500 26px system-ui, -apple-system, sans-serif';
+
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  ctx.font = '500 26px system-ui, -apple-system, sans-serif';
   ctx.fillText($('matchBadge').textContent || tr('مطابقة بيانات', 'Record Match'), titleX, cardY + 158);
-  const meta = fileMeta.get(found._file), displayFile = (meta && meta.alias) || found._file || '—';
+
+  const meta = fileMeta.get(found._file);
+  const displayFile = (meta && meta.alias) || found._file || '—';
   const coordValue = found.coordinates || parseCoordPair(found.ref) || '';
+  const pair = findCoordinate(coordValue);
+  let distLabel = '';
+  if (pair && userCoords) {
+    const km = haversineKm(userCoords, pair);
+    distLabel = km < 1 ? Math.round(km * 1000) + ' ' + tr('متر', 'm') : km.toFixed(2) + ' ' + tr('كم', 'km');
+  }
+
   const rows = [
     [tr('رقم الاشتراك', 'Subscription No.'), found.subscription || '—'],
     [tr('رقم العداد', 'Meter No.'), found.meter || tr('غير متوفر', 'Not available')],
@@ -1895,73 +2340,152 @@ async function generateResultShareImage(found) {
     [tr('الإحداثيات', 'Coordinates'), coordValue || tr('غير متوفرة', 'Not available')],
     [tr('المصدر والورقة', 'Source & Sheet'), `${displayFile} · ${found._sheet || '—'}`]
   ];
+  if (distLabel) rows.push([tr('المسافة التقريبية', 'Approx. Distance'), distLabel]);
+
   let y = cardY + 244;
   for (const [label, val] of rows) {
     drawRoundedRect(ctx, cardX + 36, y, cardW - 72, 118, 24);
-    ctx.fillStyle = isDark ? 'rgba(13,36,50,0.72)' : 'rgba(211,235,249,0.52)'; ctx.fill();
-    ctx.fillStyle = isDark ? '#9EC5D8' : '#356F8B'; ctx.font = '600 24px system-ui, -apple-system, sans-serif'; ctx.fillText(label, titleX, y + 44);
-    ctx.fillStyle = isDark ? '#F3FAFF' : '#123143'; ctx.font = '700 32px system-ui, -apple-system, sans-serif';
-    ctx.fillText(String(val).length > 44 ? String(val).slice(0, 42) + '…' : String(val), titleX, y + 92);
+    ctx.fillStyle = isDark ? 'rgba(13,36,50,0.72)' : 'rgba(211,235,249,0.52)';
+    ctx.fill();
+    ctx.strokeStyle = isDark ? 'rgba(124,180,206,0.2)' : 'rgba(26,67,90,0.1)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = isDark ? '#9EC5D8' : '#356F8B';
+    ctx.font = '600 24px system-ui, -apple-system, sans-serif';
+    ctx.fillText(label, titleX, y + 44);
+
+    ctx.fillStyle = isDark ? '#F3FAFF' : '#123143';
+    ctx.font = '700 32px system-ui, -apple-system, sans-serif';
+    const clipped = String(val).length > 44 ? String(val).slice(0, 42) + '…' : String(val);
+    ctx.fillText(clipped, titleX, y + 92);
     y += 136;
   }
-  ctx.fillStyle = isDark ? '#9EC5D8' : '#356F8B'; ctx.font = '600 24px system-ui, -apple-system, sans-serif'; ctx.textAlign = 'center';
+
+  ctx.fillStyle = isDark ? '#9EC5D8' : '#356F8B';
+  ctx.font = '600 24px system-ui, -apple-system, sans-serif';
+  ctx.textAlign = 'center';
   ctx.fillText('a7medelta7ir · Meter Explorer', canvas.width / 2, cardY + cardH - 36);
-  return new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Image export failed')), 'image/png', 0.96));
+
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(blob => {
+      if (blob) resolve(blob);
+      else reject(new Error('Image export failed'));
+    }, 'image/png', 0.96);
+  });
 }
 
 async function shareResultToWhatsAppImage() {
   if (sharingImage) return;
-  const found = currentMatches[currentMatchIndex]; if (!found) return;
-  sharingImage = true; const btn = $('shareWaBtn'); if (btn) btn.disabled = true;
+  const found = currentMatches[currentMatchIndex];
+  if (!found) return;
+  sharingImage = true;
+  const btn = $('shareWaBtn');
+  if (btn) btn.disabled = true;
   try {
     const blob = await generateResultShareImage(found);
     const fileName = `meter-result-${digits(found.subscription || found.meter || 'record') || 'record'}.png`;
     const file = new File([blob], fileName, { type: 'image/png' });
     const summary = `${tr('نتيجة البحث', 'Search Result')}: ${found.subscription || '—'} | ${tr('العداد', 'Meter')}: ${found.meter || '—'}`;
+
     if (navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
-      await navigator.share({ title: tr('نتيجة البحث — مستكشف العدادات', 'Meter Explorer Result'), text: summary, files: [file] });
+      await navigator.share({
+        title: tr('نتيجة البحث — مستكشف العدادات', 'Meter Explorer Result'),
+        text: summary,
+        files: [file]
+      });
       setStatus('searchStatus', tr('تمت مشاركة صورة النتيجة.', 'Result image shared.'), false);
     } else {
-      const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = fileName; document.body.appendChild(a); a.click(); a.remove();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
       window.open(`https://wa.me/?text=${encodeURIComponent(summary)}`, '_blank', 'noopener,noreferrer');
       setStatus('searchStatus', tr('تم تنزيل صورة النتيجة وفتح واتساب.', 'Result image downloaded and WhatsApp opened.'), false);
     }
-  } catch (err) { if (err?.name !== 'AbortError') setStatus('searchStatus', tr('تعذر إنشاء أو مشاركة الصورة.', 'Unable to create or share image.'), true); }
-  finally { sharingImage = false; if (btn) btn.disabled = false; }
+  } catch (err) {
+    if (err?.name !== 'AbortError') {
+      setStatus('searchStatus', tr('تعذر إنشاء أو مشاركة الصورة.', 'Unable to create or share image.'), true);
+    }
+  } finally {
+    sharingImage = false;
+    if (btn) btn.disabled = false;
+  }
 }
 
 function doSearch() {
-  const raw = $('subscription').value.trim(), qDigits = digits(raw).trim(), qNorm = norm(raw).trim();
-  $('stickyInput').value = $('subscription').value; searches++; updateStatsAndFiles();
-  $('resultCard').style.display = 'none'; $('resultCard').classList.remove('show-result'); $('emptyCard').style.display = 'block';
-  if (!raw) { setStatus('searchStatus', tr('اكتب رقم الاشتراك أو العداد أو المحول أولاً.', 'Enter a subscription, meter or TRF number first.'), true); $('subscription').focus(); return; }
+  const raw = $('subscription').value.trim();
+  const qDigits = digits(raw).trim();
+  const qNorm = norm(raw).trim();
+  $('stickyInput').value = $('subscription').value;
+  searches++;
+  updateStatsAndFiles();
+  $('resultCard').style.display = 'none';
+  $('resultCard').classList.remove('show-result');
+  $('emptyCard').style.display = 'block';
+  if (!raw) {
+    setStatus('searchStatus', tr('اكتب رقم الاشتراك أو العداد أو المحول أولاً.', 'Enter a subscription, meter or TRF number first.'), true);
+    $('subscription').focus();
+    return;
+  }
   const subList = qDigits ? subIndex.get(qDigits) : null;
   const meterList = !subList?.length && qDigits ? meterIndex.get(qDigits) : null;
   const refList = !subList?.length && !meterList?.length ? (refIndex.get(qNorm) || refIndex.get(qDigits)) : null;
   if (subList && subList.length) { currentMatches = [...subList]; currentMatchMode = 'sub'; }
   else if (meterList && meterList.length) { currentMatches = [...meterList]; currentMatchMode = 'meter'; }
   else if (refList && refList.length) { currentMatches = [...refList]; currentMatchMode = 'ref'; }
-  else { currentMatches = []; setStatus('searchStatus', tr('لم يتم العثور على نتيجة مطابقة.', 'No matching record found.'), true); return; }
-  if (userCoords) currentMatches.sort((a, b) => { const ca = findCoordinate(a.coordinates), cb = findCoordinate(b.coordinates); return (ca ? haversineKm(userCoords, ca) : 1e9) - (cb ? haversineKm(userCoords, cb) : 1e9); });
-  currentMatchIndex = 0; saveRecentSearch(raw); renderMatch();
-  $('resultCard').style.display = 'block'; $('emptyCard').style.display = 'none';
+  else {
+    currentMatches = [];
+    setStatus('searchStatus', tr('لم يتم العثور على نتيجة مطابقة.', 'No matching record found.'), true);
+    return;
+  }
+  if (userCoords) {
+    currentMatches.sort((a, b) => {
+      const ca = findCoordinate(a.coordinates), cb = findCoordinate(b.coordinates);
+      return (ca ? haversineKm(userCoords, ca) : 1e9) - (cb ? haversineKm(userCoords, cb) : 1e9);
+    });
+  }
+  currentMatchIndex = 0;
+  saveRecentSearch(raw);
+  renderMatch();
+  $('resultCard').style.display = 'block';
+  $('emptyCard').style.display = 'none';
   setStatus('searchStatus', tr('اكتمل البحث.', 'Search completed.'), false);
-  void $('resultCard').offsetWidth; $('resultCard').classList.add('show-result');
+  void $('resultCard').offsetWidth;
+  $('resultCard').classList.add('show-result');
   setTimeout(() => animateSectionTransition('resultCard', $('searchBtn'), false), 70);
 }
 
-$('prevMatchBtn').addEventListener('click', () => { if (currentMatches.length < 2) return; currentMatchIndex = (currentMatchIndex - 1 + currentMatches.length) % currentMatches.length; renderMatch(); });
-$('nextMatchBtn').addEventListener('click', () => { if (currentMatches.length < 2) return; currentMatchIndex = (currentMatchIndex + 1) % currentMatches.length; renderMatch(); });
+$('prevMatchBtn').addEventListener('click', () => {
+  if (currentMatches.length < 2) return;
+  currentMatchIndex = (currentMatchIndex - 1 + currentMatches.length) % currentMatches.length;
+  renderMatch();
+});
+$('nextMatchBtn').addEventListener('click', () => {
+  if (currentMatches.length < 2) return;
+  currentMatchIndex = (currentMatchIndex + 1) % currentMatches.length;
+  renderMatch();
+});
 if ($('shareWaBtn')) $('shareWaBtn').addEventListener('click', shareResultToWhatsAppImage);
 
 document.querySelectorAll('.copy-mini').forEach(btn => btn.addEventListener('click', async () => {
-  const target = $(btn.dataset.copy), val = target ? target.textContent.trim() : ''; if (!val || val === '—') return;
+  const target = $(btn.dataset.copy), val = target ? target.textContent.trim() : '';
+  if (!val || val === '—') return;
   try {
     await navigator.clipboard.writeText(val);
     const txt = btn.querySelector('.copy-txt'), ico = btn.querySelector('.copy-ico'), orig = txt ? txt.textContent : btn.textContent;
-    if (txt) txt.textContent = tr('تم النسخ', 'Copied'); if (ico) ico.innerHTML = makeGlassIcon('check', 'sm glow'); btn.classList.add('copied');
-    setTimeout(() => { if (txt) txt.textContent = orig; if (ico) ico.innerHTML = makeGlassIcon('copy', 'sm'); btn.classList.remove('copied'); }, 1200);
+    if (txt) txt.textContent = tr('تم النسخ', 'Copied');
+    if (ico) ico.innerHTML = makeGlassIcon('check', 'sm glow');
+    btn.classList.add('copied');
+    setTimeout(() => {
+      if (txt) txt.textContent = orig;
+      if (ico) ico.innerHTML = makeGlassIcon('copy', 'sm');
+      btn.classList.remove('copied');
+    }, 1200);
   } catch (_) {}
 }));
 
@@ -1971,21 +2495,52 @@ $('stickyInput').addEventListener('input', () => { $('subscription').value = $('
 $('stickyInput').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
 $('stickySearchBtn').addEventListener('click', () => { $('subscription').value = $('stickyInput').value; doSearch(); });
 $('stickyClearBtn').addEventListener('click', () => { $('stickyInput').value = ''; $('clearBtn').click(); });
-$('clearBtn').addEventListener('click', () => { $('subscription').value = ''; $('stickyInput').value = ''; $('resultCard').style.display = 'none'; $('resultCard').classList.remove('show-result'); $('emptyCard').style.display = 'block'; setStatus('searchStatus', tr('تم مسح البحث.', 'Search cleared.'), false); $('subscription').focus(); });
+$('clearBtn').addEventListener('click', () => {
+  $('subscription').value = '';
+  $('stickyInput').value = '';
+  $('resultCard').style.display = 'none';
+  $('resultCard').classList.remove('show-result');
+  $('emptyCard').style.display = 'block';
+  setStatus('searchStatus', tr('تم مسح البحث.', 'Search cleared.'), false);
+  $('subscription').focus();
+});
 
 $('forgetBtn').addEventListener('click', async () => {
   if (importing) return;
-  const ok = await showActionModal({ title: tr('حذف جميع البيانات', 'Delete all data'), desc: tr('هل تريد حذف جميع البيانات المحفوظة من هذا الجهاز؟', 'Delete all saved data from this device?'), confirmText: tr('حذف الكل', 'Delete all'), isPrompt: false });
+  const ok = await showActionModal({
+    title: tr('حذف جميع البيانات', 'Delete all data'),
+    desc: tr('هل تريد حذف جميع البيانات المحفوظة من هذا الجهاز؟', 'Delete all saved data from this device?'),
+    confirmText: tr('حذف الكل', 'Delete all'),
+    isPrompt: false
+  });
   if (!ok) return;
-  clearProgressTimer(); setTopProgress(0, false);
+  clearProgressTimer();
+  setTopProgress(0, false);
   const prevRecords = records, prevMeta = new Map(fileMeta);
-  records = []; fileMeta.clear(); await rebuildIndexChunked(); updateStatsAndFiles();
-  $('resultCard').style.display = 'none'; $('emptyCard').style.display = 'block'; $('importProgress').classList.remove('show', 'leaving');
+  records = [];
+  fileMeta.clear();
+  await rebuildIndexChunked();
+  updateStatsAndFiles();
+  $('resultCard').style.display = 'none';
+  $('emptyCard').style.display = 'block';
+  $('importProgress').classList.remove('show', 'leaving');
   try {
     const db = await openDB();
-    await new Promise((resolve, reject) => { const tx = db.transaction([STORE, META_STORE], 'readwrite'); tx.objectStore(STORE).clear(); tx.objectStore(META_STORE).clear(); tx.oncomplete = resolve; tx.onerror = () => reject(tx.error); });
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction([STORE, META_STORE], 'readwrite');
+      tx.objectStore(STORE).clear();
+      tx.objectStore(META_STORE).clear();
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
     setStatus('fileStatus', tr('تم حذف البيانات المحفوظة.', 'Saved data deleted.'), false);
-  } catch (err) { console.error(err); records = prevRecords; fileMeta = prevMeta; await rebuildIndexChunked(); updateStatsAndFiles(); }
+  } catch (err) {
+    console.error(err);
+    records = prevRecords;
+    fileMeta = prevMeta;
+    await rebuildIndexChunked();
+    updateStatsAndFiles();
+  }
 });
 
 function tr(ar, en) { return language === 'ar' ? ar : en; }
@@ -1993,28 +2548,35 @@ function tr(ar, en) { return language === 'ar' ? ar : en; }
 function applyLanguage() {
   document.documentElement.lang = language;
   document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-  document.querySelectorAll('[data-ar]').forEach(el => { const v = el.getAttribute('data-' + language); if (v !== null) el.textContent = v; });
+  document.querySelectorAll('[data-ar]').forEach(el => {
+    const v = el.getAttribute('data-' + language);
+    if (v !== null) el.textContent = v;
+  });
   $('subscription').placeholder = tr('أدخل رقم الاشتراك أو العداد أو المحول', 'Enter subscription, meter or TRF number');
   $('stickyInput').placeholder = tr('بحث سريع برقم الاشتراك أو العداد أو المحول...', 'Quick search subscription, meter or TRF...');
   $('localPill').textContent = tr('● بحث محلي', '● Local search');
-  $('themeQuick').setAttribute('data-tooltip', tr('الوضع', 'Theme'));
-  $('settingsBtn').setAttribute('data-tooltip', tr('الإعدادات', 'Settings'));
-  $('languageQuick').setAttribute('data-tooltip', tr('اللغة', 'Language'));
-  $('languageQuick').innerHTML = makeGlassIcon('globe', 'sm glow');
-  $('lightMode').classList.toggle('selected', theme === 'light'); $('darkMode').classList.toggle('selected', theme === 'dark'); $('systemMode').classList.toggle('selected', theme === 'system');
-  $('arabicMode').classList.toggle('selected', language === 'ar'); $('englishMode').classList.toggle('selected', language === 'en');
+  $('languageQuick').innerHTML = makeGlassIcon('globe', 'sm');
+  $('lightMode').classList.toggle('selected', theme === 'light');
+  $('darkMode').classList.toggle('selected', theme === 'dark');
+  $('systemMode').classList.toggle('selected', theme === 'system');
+  $('arabicMode').classList.toggle('selected', language === 'ar');
+  $('englishMode').classList.toggle('selected', language === 'en');
   setFilesCollapsed($('filesArea').classList.contains('collapsed'));
-  updateStatsAndFiles(); renderRecentSearches(); attachPressEffects();
+  updateStatsAndFiles();
+  renderRecentSearches();
+  attachPressEffects();
   requestAnimationFrame(() => syncNavIndicator(activeNavIndex));
 }
 
 function applyTheme() {
-  let actual = theme; if (theme === 'system') actual = systemMedia.matches ? 'dark' : 'light';
+  let actual = theme;
+  if (theme === 'system') actual = systemMedia.matches ? 'dark' : 'light';
   document.documentElement.dataset.theme = actual;
-  $('themeQuick').innerHTML = makeGlassIcon(actual === 'dark' ? 'sun' : 'moon', 'sm glow');
+  $('themeQuick').innerHTML = makeGlassIcon(actual === 'dark' ? 'sun' : 'moon', 'sm');
   document.querySelector('meta[name="theme-color"]').content = actual === 'dark' ? '#0D2432' : '#D3EBF9';
   localStorage.setItem('meterTheme', theme);
 }
+
 systemMedia.addEventListener('change', () => { if (theme === 'system') applyTheme(); });
 
 function setActiveNav(idx) {
@@ -2024,12 +2586,40 @@ function setActiveNav(idx) {
   syncNavIndicator(idx);
 }
 
-function openSettings() { clearTimeout(guideSwitchTimer); $('guideModal').classList.remove('open'); lockScroll(); const m = $('settingsModal'); m.classList.add('open'); requestAnimationFrame(() => setTimeout(() => $('closeSettings').focus({ preventScroll: true }), 90)); }
-function closeSettings() { $('settingsModal').classList.remove('open'); unlockScroll(); $('settingsBtn').focus({ preventScroll: true }); }
-function openGuide() { clearTimeout(guideSwitchTimer); const was = $('settingsModal').classList.contains('open'); $('settingsModal').classList.remove('open'); lockScroll(); const show = () => { const m = $('guideModal'); m.classList.add('open'); requestAnimationFrame(() => setTimeout(() => $('closeGuide').focus({ preventScroll: true }), 90)); }; was ? guideSwitchTimer = setTimeout(show, 150) : show(); }
-function closeGuide() { clearTimeout(guideSwitchTimer); $('guideModal').classList.remove('open'); unlockScroll(); localStorage.setItem(GUIDE_KEY, '1'); }
+function openSettings() {
+  clearTimeout(guideSwitchTimer);
+  $('guideModal').classList.remove('open');
+  lockScroll();
+  const m = $('settingsModal');
+  m.classList.add('open');
+  requestAnimationFrame(() => setTimeout(() => $('closeSettings').focus({ preventScroll: true }), 90));
+}
+function closeSettings() {
+  $('settingsModal').classList.remove('open');
+  unlockScroll();
+  $('settingsBtn').focus({ preventScroll: true });
+}
+function openGuide() {
+  clearTimeout(guideSwitchTimer);
+  const was = $('settingsModal').classList.contains('open');
+  $('settingsModal').classList.remove('open');
+  lockScroll();
+  const show = () => {
+    const m = $('guideModal');
+    m.classList.add('open');
+    requestAnimationFrame(() => setTimeout(() => $('closeGuide').focus({ preventScroll: true }), 90));
+  };
+  if (was) guideSwitchTimer = setTimeout(show, 150);
+  else show();
+}
+function closeGuide() {
+  clearTimeout(guideSwitchTimer);
+  $('guideModal').classList.remove('open');
+  unlockScroll();
+  localStorage.setItem(GUIDE_KEY, '1');
+}
 
-$('settingsBtn').innerHTML = makeGlassIcon('settings', 'sm glow');
+$('settingsBtn').innerHTML = makeGlassIcon('settings', 'sm');
 $('closeSettings').addEventListener('click', closeSettings);
 $('settingsModal').addEventListener('click', e => { if (e.target === $('settingsModal')) closeSettings(); });
 $('openGuideBtn').addEventListener('click', openGuide);
@@ -2046,19 +2636,15 @@ document.addEventListener('keydown', e => {
   }
 });
 
-$('settingsBtn').addEventListener('click', e => { triggerHop(e.currentTarget); openSettings(); });
+$('settingsBtn').addEventListener('click', openSettings);
 $('themeQuick').addEventListener('click', e => {
-  const btn = e.currentTarget;
-  triggerHop(btn);
-  triggerRouteVeil(btn);
+  triggerRouteVeil(e.currentTarget);
   const actual = theme === 'system' ? (systemMedia.matches ? 'dark' : 'light') : theme;
   theme = actual === 'dark' ? 'light' : 'dark';
   applyTheme();
 });
 $('languageQuick').addEventListener('click', e => {
-  const btn = e.currentTarget;
-  triggerHop(btn);
-  triggerRouteVeil(btn);
+  triggerRouteVeil(e.currentTarget);
   language = language === 'ar' ? 'en' : 'ar';
   localStorage.setItem('meterLanguage', language);
   applyLanguage();
@@ -2070,7 +2656,8 @@ $('arabicMode').addEventListener('click', () => { language = 'ar'; localStorage.
 $('englishMode').addEventListener('click', () => { language = 'en'; localStorage.setItem('meterLanguage', language); applyLanguage(); });
 
 ['filesStat', 'recordsStat', 'searchesStat'].forEach(id => {
-  const el = $(id); if (!el) return;
+  const el = $(id);
+  if (!el) return;
   el.addEventListener('click', () => {
     if (id === 'searchesStat') { setActiveNav(1); animateSectionTransition('searchArea', el, true); }
     else { setFilesCollapsed(false); setActiveNav(2); animateSectionTransition('filesArea', el, false); }
@@ -2087,21 +2674,37 @@ function handleNavTarget(target, idx, originEl) {
 document.querySelectorAll('.nav,.jump-btn').forEach(b => b.addEventListener('click', e => handleNavTarget(b.dataset.target, Number(b.dataset.index || 0), e.currentTarget)));
 
 window.addEventListener('resize', () => syncNavIndicator(activeNavIndex), { passive: true });
-if (typeof ResizeObserver !== 'undefined' && document.querySelector('.bottom')) new ResizeObserver(() => syncNavIndicator(activeNavIndex)).observe(document.querySelector('.bottom'));
+if (typeof ResizeObserver !== 'undefined' && document.querySelector('.bottom')) {
+  new ResizeObserver(() => syncNavIndicator(activeNavIndex)).observe(document.querySelector('.bottom'));
+}
 window.addEventListener('scroll', () => {
-  if (document.body.classList.contains('modal-locked') || performance.now() < scrollLockUntil || scrollRaf || $('mapperModal').classList.contains('open') || $('actionModal').classList.contains('open') || $('settingsModal').classList.contains('open') || $('guideModal').classList.contains('open')) return;
+  if (
+    document.body.classList.contains('modal-locked') ||
+    performance.now() < scrollLockUntil ||
+    scrollRaf ||
+    $('mapperModal').classList.contains('open') ||
+    $('actionModal').classList.contains('open') ||
+    $('settingsModal').classList.contains('open') ||
+    $('guideModal').classList.contains('open')
+  ) return;
   scrollRaf = requestAnimationFrame(() => {
-    const y = window.scrollY, searchRect = $('searchArea').getBoundingClientRect();
+    const y = window.scrollY;
+    const searchRect = $('searchArea').getBoundingClientRect();
     $('stickySearch').classList.toggle('visible', y > 220 && searchRect.bottom < 70);
     const filesTop = $('filesArea').getBoundingClientRect().top, searchTop = $('searchArea').getBoundingClientRect().top;
     let nextIdx = 0;
-    if (y < 180) nextIdx = 0; else if (window.innerWidth <= 900 && filesTop < window.innerHeight * 0.42) nextIdx = 2; else if (searchTop < window.innerHeight * 0.55) nextIdx = 1;
+    if (y < 180) nextIdx = 0;
+    else if (window.innerWidth <= 900 && filesTop < window.innerHeight * 0.42) nextIdx = 2;
+    else if (searchTop < window.innerHeight * 0.55) nextIdx = 1;
     if (nextIdx !== activeNavIndex) setActiveNav(nextIdx);
     scrollRaf = null;
   });
 }, { passive: true });
 
-attachPressEffects(); applyTheme(); applyLanguage(); loadRecords();
+attachPressEffects();
+applyTheme();
+applyLanguage();
+loadRecords();
 if (!localStorage.getItem(GUIDE_KEY)) setTimeout(() => openGuide(), 450);
 })();
 </script>
