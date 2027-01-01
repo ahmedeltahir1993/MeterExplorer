@@ -140,9 +140,9 @@ body.modal-locked{overflow:hidden;touch-action:none}
 }
 .sticky-search .mini-btn.ghost{background:var(--surface-raised);color:var(--ink);border-color:var(--border-light)}
 
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{-webkit-tap-highlight-color:transparent}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 button:disabled{opacity:.5;cursor:not-allowed}
 
 .route-veil{
@@ -420,7 +420,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 }
 .modal-backdrop.open{opacity:1;visibility:visible;pointer-events:auto}
 .modal{
- width:min(100%,460px);max-height:88dvh;overflow-y:auto;background:var(--surface);
+ width:min(100%,480px);max-height:88dvh;overflow-y:auto;background:var(--surface);
  border:1px solid var(--border-light);border-radius:28px;padding:22px;box-shadow:var(--neu-out);
  transform:translate3d(0,12px,0) scale(.985);opacity:0;transition:transform .3s var(--smooth-modal),opacity .22s var(--smooth-modal);
 }
@@ -439,12 +439,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .segmented button.selected .g-ico{background:rgba(255,255,255,.22);color:#FFFFFF;border-color:rgba(255,255,255,.36);box-shadow:none}
 .modal-note{font-size:11.5px;color:var(--ink-soft);line-height:1.85;margin-top:12px}
 
-.modal-input{
+.modal-input,.modal-select{
  width:100%;border:1px solid var(--border-light);border-radius:16px;
  background:var(--surface-raised);box-shadow:var(--neu-in);color:var(--ink);
- padding:12px 14px;font-size:14px;outline:0;margin:6px 0 14px;
+ padding:11px 14px;font-size:13.5px;outline:0;margin:4px 0 12px;
 }
-.modal-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.mapper-row{margin-bottom:6px}
+.mapper-row label{display:block;font-size:12px;font-weight:700;color:var(--ink-soft)}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
 
 .guide-list{display:flex;flex-direction:column;gap:10px;margin:10px 0 16px}
 .guide-step{
@@ -517,7 +519,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 <div class="sticky-search" id="stickySearch" aria-label="Quick search bar">
  <span id="stickyGlassIcon"></span>
- <input id="stickyInput" autocomplete="off" placeholder="بحث سريع برقم الاشتراك أو العداد...">
+ <input id="stickyInput" autocomplete="off" placeholder="بحث سريع برقم الاشتراك أو العداد أو المحول...">
  <button class="mini-btn" id="stickySearchBtn" type="button" data-ar="بحث" data-en="Search">بحث</button>
  <button class="mini-btn ghost" id="stickyClearBtn" type="button" data-ar="مسح" data-en="Clear">مسح</button>
 </div>
@@ -528,7 +530,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <div class="brand-mark" id="brandIcon" title="Meter Explorer"></div>
   <div>
    <h1 data-ar="مستكشف العدادات" data-en="Meter Explorer">مستكشف العدادات</h1>
-   <p data-ar="منصة ذكية للبحث عن بيانات الاشتراكات" data-en="Smart subscription records explorer">منصة ذكية للبحث عن بيانات الاشتراكات</p>
+   <p data-ar="منصة ذكية للبحث عن بيانات الاشتراكات والمحولات" data-en="Smart subscription & transformer records explorer">منصة ذكية للبحث عن بيانات الاشتراكات والمحولات</p>
   </div>
  </div>
  <div class="top-actions">
@@ -596,18 +598,18 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <section class="card" id="searchArea">
    <div class="card-head">
     <h2><span id="searchIcon"></span><span data-ar="البحث عن اشتراك" data-en="Search subscription">البحث عن اشتراك</span></h2>
-    <span class="subtle" data-ar="اشتراك أو رقم عداد" data-en="Subscription or meter">اشتراك أو رقم عداد</span>
+    <span class="subtle" data-ar="اشتراك أو عداد أو محول" data-en="Subscription, meter or TRF">اشتراك أو عداد أو محول</span>
    </div>
    <div class="searchbox">
     <span id="glassIcon"></span>
-    <input id="subscription" autocomplete="off" placeholder="أدخل رقم الاشتراك أو العداد" aria-label="Subscription or meter number">
+    <input id="subscription" autocomplete="off" placeholder="أدخل رقم الاشتراك أو العداد أو المحول" aria-label="Subscription, meter or transformer number">
    </div>
    <div class="recent-bar" id="recentSearches" aria-label="Recent searches"></div>
    <div class="actions">
     <button class="btn search-action" id="searchBtn"><span id="searchBtnIcon"></span><span data-ar="بحث عن الاشتراك" data-en="Search subscription">بحث عن الاشتراك</span></button>
     <button class="btn secondary" id="clearBtn"><span id="clearIcon"></span><span data-ar="مسح" data-en="Clear">مسح</span></button>
    </div>
-   <div class="status" id="searchStatus">ارفع ملفات البيانات أولاً، ثم ابحث برقم الاشتراك أو العداد.</div>
+   <div class="status" id="searchStatus">ارفع ملفات البيانات أولاً، ثم ابحث برقم الاشتراك أو العداد أو المحول.</div>
   </section>
 
   <section class="card result" id="resultCard">
@@ -621,14 +623,18 @@ button:disabled{opacity:.5;cursor:not-allowed}
    </div>
    <div class="result-grid">
     <div class="field">
-     <div class="field-top"><small data-ar="رقم الاشتراك" data-en="Subscription number">رقم الاشتراك</small><button class="copy-mini" type="button" data-copy="outSub"><span class="copy-ico"></span><span class="copy-txt" data-ar="نسخ" data-en="Copy">نسخ</span></button></div>
+     <div class="field-top"><small data-ar="رقم الاشتراك / المرجع" data-en="Subscription / Reference">رقم الاشتراك / المرجع</small><button class="copy-mini" type="button" data-copy="outSub"><span class="copy-ico"></span><span class="copy-txt" data-ar="نسخ" data-en="Copy">نسخ</span></button></div>
      <strong id="outSub">—</strong>
     </div>
     <div class="field">
      <div class="field-top"><small data-ar="رقم العداد الجديد" data-en="New meter number">رقم العداد الجديد</small><button class="copy-mini" type="button" data-copy="outMeter"><span class="copy-ico"></span><span class="copy-txt" data-ar="نسخ" data-en="Copy">نسخ</span></button></div>
      <strong id="outMeter">—</strong>
     </div>
-    <div class="field full">
+    <div class="field">
+     <div class="field-top"><small data-ar="المحول / المغذي / الموقع" data-en="TRF / Feeder / Site">المحول / المغذي / الموقع</small><button class="copy-mini" type="button" data-copy="outRef"><span class="copy-ico"></span><span class="copy-txt" data-ar="نسخ" data-en="Copy">نسخ</span></button></div>
+     <strong id="outRef">—</strong>
+    </div>
+    <div class="field">
      <div class="field-top"><small data-ar="الإحداثيات" data-en="Coordinates">الإحداثيات</small><button class="copy-mini" type="button" data-copy="outCoords"><span class="copy-ico"></span><span class="copy-txt" data-ar="نسخ" data-en="Copy">نسخ</span></button></div>
      <strong id="outCoords">—</strong>
     </div>
@@ -669,9 +675,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
    </div>
    <div class="files-body" id="filesBody">
     <p class="notice"
-    data-ar="اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word (DOCX). تتم قراءة البيانات عبر Worker محلياً وتُحفظ على هذا الجهاز مع إمكانية إعادة التسمية أو الإخفاء المؤقت."
-    data-en="Select or drop Excel, CSV, PDF or Word (DOCX) files. Parsed locally via Worker and saved on this device with rename and temporary toggle.">
-    اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word (DOCX). تتم قراءة البيانات عبر Worker محلياً وتُحفظ على هذا الجهاز مع إمكانية إعادة التسمية أو الإخفاء المؤقت.
+    data-ar="اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word (DOCX). يتعرّف النظام تلقائياً على قوالب الاشتراكات والمحولات ويتعلّم الأعمدة الجديدة."
+    data-en="Select or drop Excel, CSV, PDF or Word (DOCX) files. Auto-detects subscription and transformer templates and learns new headers.">
+    اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word (DOCX). يتعرّف النظام تلقائياً على قوالب الاشتراكات والمحولات ويتعلّم الأعمدة الجديدة.
     </p>
     <div class="file-actions">
      <label class="btn filelabel" for="excelFiles"><span id="uploadIcon"></span><span data-ar="اختيار ملفات" data-en="Choose files">اختيار ملفات</span></label>
@@ -723,6 +729,25 @@ button:disabled{opacity:.5;cursor:not-allowed}
  </div>
 </div>
 
+<div class="modal-backdrop" id="mapperModal">
+ <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mapperTitle">
+  <div class="modal-title">
+   <h2 id="mapperTitle">ربط الأعمدة تلقائياً وحفظها</h2>
+   <button class="icon-btn" id="closeMapperModal" aria-label="Close"></button>
+  </div>
+  <p class="notice" id="mapperDesc"></p>
+  <div class="mapper-row"><label for="mapSub">عمود الاشتراك / المرجع</label><select class="modal-select" id="mapSub"></select></div>
+  <div class="mapper-row"><label for="mapMeter">عمود رقم العداد</label><select class="modal-select" id="mapMeter"></select></div>
+  <div class="mapper-row"><label for="mapRef">عمود المحول / المغذي / الموقع</label><select class="modal-select" id="mapRef"></select></div>
+  <div class="mapper-row"><label for="mapLat">عمود خط العرض (Lat / Y)</label><select class="modal-select" id="mapLat"></select></div>
+  <div class="mapper-row"><label for="mapLon">عمود خط الطول (Longt / X)</label><select class="modal-select" id="mapLon"></select></div>
+  <div class="modal-actions">
+   <button class="btn secondary" id="cancelMapperModal" type="button">إلغاء</button>
+   <button class="btn" id="confirmMapperModal" type="button">حفظ وتطبيق</button>
+  </div>
+ </div>
+</div>
+
 <div class="modal-backdrop" id="settingsModal">
  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
   <div class="modal-title">
@@ -759,8 +784,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
    <button class="icon-btn" id="closeGuide" aria-label="Close"></button>
   </div>
   <div class="guide-list">
-   <div class="guide-step"><div class="guide-num">1</div><div><b data-ar="رفع ملفات البيانات" data-en="Upload data files">رفع ملفات البيانات</b><p data-ar="اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word. تُحفظ محلياً على جهازك ويمكنك إعادة تسميتها أو إخفاؤها مؤقتاً." data-en="Pick or drop Excel, CSV, PDF or Word files. Saved locally with rename and temporary toggle.">اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word. تُحفظ محلياً على جهازك ويمكنك إعادة تسميتها أو إخفاؤها مؤقتاً.</p></div></div>
-   <div class="guide-step"><div class="guide-num">2</div><div><b data-ar="البحث والنسخ السريع" data-en="Search & quick copy">البحث والنسخ السريع</b><p data-ar="ابحث برقم الاشتراك أو العداد، تنقّل بين النتائج المتعددة، احسب المسافة عبر GPS، أو افتح Google Maps." data-en="Search by subscription or meter, cycle matches, calculate GPS distance, or open Google Maps.">ابحث برقم الاشتراك أو العداد، تنقّل بين النتائج المتعددة، احسب المسافة عبر GPS، أو افتح Google Maps.</p></div></div>
+   <div class="guide-step"><div class="guide-num">1</div><div><b data-ar="رفع ملفات البيانات" data-en="Upload data files">رفع ملفات البيانات</b><p data-ar="اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word. يتعرّف النظام تلقائياً على الأعمدة ويحفظ ما يتعلّمه." data-en="Pick or drop Excel, CSV, PDF or Word files. Auto-detects columns and remembers learned headers.">اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word. يتعرّف النظام تلقائياً على الأعمدة ويحفظ ما يتعلّمه.</p></div></div>
+   <div class="guide-step"><div class="guide-num">2</div><div><b data-ar="البحث والنسخ السريع" data-en="Search & quick copy">البحث والنسخ السريع</b><p data-ar="ابحث برقم الاشتراك أو العداد أو المحول، تنقّل بين النتائج، احسب المسافة عبر GPS، أو افتح Google Maps." data-en="Search by subscription, meter or TRF, cycle matches, calculate GPS distance, or open Google Maps.">ابحث برقم الاشتراك أو العداد أو المحول، تنقّل بين النتائج، احسب المسافة عبر GPS، أو افتح Google Maps.</p></div></div>
    <div class="guide-step"><div class="guide-num">3</div><div><b data-ar="تثبيت التطبيق على الشاشة الرئيسية" data-en="Install on Home Screen">تثبيت التطبيق على الشاشة الرئيسية</b><p data-ar="في أندرويد (Chrome): القائمة (⋮) ← «تثبيت التطبيق». في آيفون (Safari): المشاركة ← «إضافة إلى الشاشة الرئيسية»." data-en="Android (Chrome): Menu (⋮) → Install app. iPhone (Safari): Share → Add to Home Screen.">في أندرويد (Chrome): القائمة (⋮) ← «تثبيت التطبيق». في آيفون (Safari): المشاركة ← «إضافة إلى الشاشة الرئيسية».</p></div></div>
   </div>
   <button class="btn full" id="gotItGuideBtn"><span id="checkBtnIcon"></span><span data-ar="فهمت، ابدأ الاستخدام" data-en="Got it, start using">فهمت، ابدأ الاستخدام</span></button>
@@ -773,17 +798,27 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 <script>
 'use strict';
-const DB_NAME='MeterExplorerDB',STORE='records',META_STORE='fileMeta',GUIDE_KEY='meterGuideSeen_v1',RECENT_KEY='meterRecentSearches_v1',RING_LEN=157.08;
-let records=[],fileMeta=new Map(),fileCounts=new Map(),subIndex=new Map(),meterIndex=new Map(),recentSearches=[];
+const DB_NAME='MeterExplorerDB',STORE='records',META_STORE='fileMeta',GUIDE_KEY='meterGuideSeen_v1',RECENT_KEY='meterRecentSearches_v1',LEARNED_ALIASES_KEY='meterLearnedAliases_v1',RING_LEN=157.08,CHUNK_SIZE=2500;
+let records=[],fileMeta=new Map(),fileCounts=new Map(),subIndex=new Map(),meterIndex=new Map(),refIndex=new Map(),recentSearches=[];
 let currentMatches=[],currentMatchIndex=0,currentMatchMode='sub',userCoords=null;
 let searches=0,filesLoaded=0,importing=false,progressHideTimer=null,activeNavIndex=0,veilTimer=null,guideSwitchTimer=null,scrollRaf=null,scrollLockUntil=0,savedScrollY=0;
-let actionResolver=null,dbPromise=null;
+let actionResolver=null,mapperResolver=null,dbPromise=null,sharedParserWorker=null,workerSeq=0;
+const workerPending=new Map();
 let language=localStorage.getItem('meterLanguage')||'ar';
 let theme=localStorage.getItem('meterTheme')||'light';
 const $=id=>document.getElementById(id);
 const systemMedia=matchMedia('(prefers-color-scheme: dark)');
 
 try{recentSearches=JSON.parse(localStorage.getItem(RECENT_KEY)||'[]')||[];}catch(_){recentSearches=[];}
+
+const BASE_ALIASES={
+ sub:['subno','subscriptionnumber','subscriptionno','subscription','contractaccount','accountnumber','accountno','contract','رقمالاشتراك','الاشتراك','رقمالحساب'],
+ meter:['newmeternumber','meternumber','newmeter','meterno','meterid','serial','رقمالعداد','العدادالجديد','العداد'],
+ ref:['trfno','flid','feeder','feedar','الموقع','location'],
+ coord:['coordinates','coordinate','gps','latlng','الاحداثيات','الموقع'],
+ lat:['lat','latitude','latitudecaptured','y','ycoordinates','ycoordinate','خطالعرض'],
+ lon:['longt','lon','lng','longitude','longitudecaptured','x','xcoordinates','xcoordinate','خطالطول']
+};
 
 function yieldFrame(){
  return new Promise(resolve=>{
@@ -848,7 +883,7 @@ putRingIcon('filesRingIcon','folder');putRingIcon('recordsRingIcon','files');put
  'resultIcon:files:sm glow','gpsIcon:gps:sm','mapIcon:map:sm','mapArrowIcon:arrow:sm',
  'emptyIcon:search:lg glow','homeNavIcon:home:sm','searchNavIcon:search:sm','filesNavIcon:files:sm',
  'settingsNavIcon:settings:sm','settingsTitleIcon:settings:sm glow','closeSettings:x:sm',
- 'closeActionModal:x:sm','closeGuide:x:sm','guideBtnIcon:book:sm','guideTitleIcon:book:sm glow','progressFileIcon:files:sm glow',
+ 'closeActionModal:x:sm','closeMapperModal:x:sm','closeGuide:x:sm','guideBtnIcon:book:sm','guideTitleIcon:book:sm glow','progressFileIcon:files:sm glow',
  'lightModeIcon:sun:sm','darkModeIcon:moon:sm','systemModeIcon:auto:sm',
  'arabicModeIcon:globe:sm','englishModeIcon:globe:sm','checkBtnIcon:check:sm',
  'prevIcon:chevronRight:sm','nextIcon:chevronLeft:sm'
@@ -920,29 +955,269 @@ function setRingProgress(ringEl,ratio){
  if(ringEl)ringEl.style.strokeDashoffset=(RING_LEN*(1-p)).toFixed(2);
 }
 
-function norm(v){return String(v??'').trim().toLowerCase().replace(/[\s_\-ـ:：()（）{}.,]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');}
+function norm(v){return String(v??'').trim().toLowerCase().replace(/[\s_\-ـ:：()（）{}.,/\\]+/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');}
 function digits(v){return String(v??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳٤٥٦٧٨٩'.indexOf(d));}
-function findCol(headers,kind){
- const normalized=headers.map(norm);
- if(kind==='meter'){
-  const preferred=['newmeternumber','newmeterno','newmeterid','newmeter'];
-  for(const k of preferred){const i=normalized.findIndex(h=>h===k);if(i>=0)return i;}
-  for(const k of preferred){const i=normalized.findIndex(h=>h.includes(k));if(i>=0)return i;}
-  const fallback=['meternumber','meterno','meterid','serialnumber','serialno','رقمالعداد','العداد'];
-  for(const k of fallback){const i=normalized.findIndex(h=>h===k);if(i>=0)return i;}
-  for(const k of fallback){const i=normalized.findIndex(h=>h.includes(k));if(i>=0)return i;}
-  return -1;
- }
- const keys={sub:['subscriptionnumber','subscriptionno','subscriptionid','accountnumber','accountno','رقمالاشتراك','الاشتراك','رقمالحساب','رقمالخدمه','servicepoint'],coord:['coordinates','coordinate','gps','latlong','الاحداثيات','احداثيات','الموقع','location']}[kind]||[];
- for(const k of keys){const i=normalized.findIndex(h=>h===k);if(i>=0)return i;}
- for(const k of keys){const i=normalized.findIndex(h=>h.includes(k));if(i>=0)return i;}
- return -1;
-}
 function appendItems(target,source){for(let i=0;i<source.length;i++)target.push(source[i]);}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
+function loadAliases(){
+ const learned={sub:[],meter:[],ref:[],coord:[],lat:[],lon:[]};
+ try{
+  const raw=JSON.parse(localStorage.getItem(LEARNED_ALIASES_KEY)||'{}');
+  for(const k of Object.keys(learned))if(Array.isArray(raw[k]))learned[k]=raw[k];
+ }catch(_){}
+ const merged={};
+ for(const k of Object.keys(BASE_ALIASES)){
+  merged[k]=Array.from(new Set([...BASE_ALIASES[k],...(learned[k]||[])]));
+ }
+ return {merged,learned};
+}
+function learnHeaderAlias(kind,headerText){
+ const nh=norm(headerText);
+ if(!nh||!BASE_ALIASES[kind])return;
+ const {merged,learned}=loadAliases();
+ if(merged[kind].includes(nh))return;
+ learned[kind].push(nh);
+ try{localStorage.setItem(LEARNED_ALIASES_KEY,JSON.stringify(learned));}catch(_){}
+}
+function normalizeLatLon(rawLat,rawLon){
+ const a=Number(digits(rawLat).replace(/[^\d.-]/g,''));
+ const b=Number(digits(rawLon).replace(/[^\d.-]/g,''));
+ if(!Number.isFinite(a)||!Number.isFinite(b))return '';
+ if(Math.abs(a)<=90&&Math.abs(b)<=180){
+  if(a>=39&&a<=56&&b>=16&&b<=33)return `${b}, ${a}`;
+  return `${a}, ${b}`;
+ }
+ if(Math.abs(b)<=90&&Math.abs(a)<=180)return `${b}, ${a}`;
+ return '';
+}
+function parseCoordPair(raw){
+ const s=String(raw??'').trim().replace(/[،;|\s]+/g,',');
+ const m=s.match(/^(-?\d{1,3}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)$/);
+ if(!m)return '';
+ return normalizeLatLon(m[1],m[2]);
+}
+
+function matchHeaders(headers,aliasesMap){
+ const nhs=(headers||[]).map(norm);
+ const findByKind=kind=>{
+  const aliases=aliasesMap[kind]||[];
+  for(const alias of aliases){const i=nhs.findIndex(h=>h===alias);if(i>=0)return i;}
+  for(const alias of aliases){const i=nhs.findIndex(h=>h.includes(alias));if(i>=0)return i;}
+  return -1;
+ };
+ return {sub:findByKind('sub'),meter:findByKind('meter'),ref:findByKind('ref'),coord:findByKind('coord'),lat:findByKind('lat'),lon:findByKind('lon')};
+}
+
+function rowsToRecordsWithAliases(rows,fileName,sheetName,aliasesMap,savedMapping=null){
+ if(!rows||!rows.length)return {records:[],headers:[],headerIndex:0,mapping:{},needsMapping:false};
+ let headerIndex=0,best=-1;
+ for(let i=0;i<Math.min(rows.length,25);i++){
+  const m=matchHeaders(rows[i]||[],aliasesMap);
+  const score=(m.sub>=0?4:0)+(m.meter>=0?3:0)+(m.ref>=0?2:0)+((m.lat>=0&&m.lon>=0)?3:0)+(m.coord>=0?2:0);
+  if(score>best){best=score;headerIndex=i;}
+ }
+ const headers=(rows[headerIndex]||[]).map((h,i)=>String(h??'').trim()||`Col ${i+1}`);
+ const auto=matchHeaders(headers,aliasesMap);
+ const mapping={
+  sub:savedMapping?.sub!==undefined?savedMapping.sub:auto.sub,
+  meter:savedMapping?.meter!==undefined?savedMapping.meter:auto.meter,
+  ref:savedMapping?.ref!==undefined?savedMapping.ref:auto.ref,
+  coord:savedMapping?.coord!==undefined?savedMapping.coord:auto.coord,
+  lat:savedMapping?.lat!==undefined?savedMapping.lat:auto.lat,
+  lon:savedMapping?.lon!==undefined?savedMapping.lon:auto.lon
+ };
+ if(mapping.sub<0&&mapping.meter<0&&mapping.ref<0){
+  return {records:[],headers,headerIndex,mapping,needsMapping:true};
+ }
+ const out=[];
+ for(let i=headerIndex+1;i<rows.length;i++){
+  const r=rows[i]||[];
+  const sub=mapping.sub>=0?String(r[mapping.sub]??'').trim():'';
+  const meter=mapping.meter>=0?String(r[mapping.meter]??'').trim():'';
+  const ref=mapping.ref>=0?String(r[mapping.ref]??'').trim():'';
+  const keyVal=sub||meter||ref;
+  if(!keyVal)continue;
+  let coordinates='';
+  if(mapping.lat>=0&&mapping.lon>=0){coordinates=normalizeLatLon(r[mapping.lat],r[mapping.lon]);}
+  else if(mapping.coord>=0){coordinates=parseCoordPair(r[mapping.coord])||String(r[mapping.coord]??'').trim();}
+  out.push({subscription:keyVal,meter,ref,coordinates,_file:fileName,_sheet:sheetName});
+ }
+ return {records:out,headers,headerIndex,mapping,needsMapping:false};
+}
+
+function getParserWorker(){
+ if(typeof Worker==='undefined')return null;
+ if(sharedParserWorker)return sharedParserWorker;
+ const code=`
+  const BASE=${JSON.stringify(BASE_ALIASES)};
+  const norm=v=>String(v??'').trim().toLowerCase().replace(/[\\s_\\-ـ:：()（）{}.,/\\\\]+/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
+  const digits=v=>String(v??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳٤٥٦٧٨٩'.indexOf(d));
+  function normalizeLatLon(rawLat,rawLon){
+   const a=Number(digits(rawLat).replace(/[^\\d.-]/g,''));
+   const b=Number(digits(rawLon).replace(/[^\\d.-]/g,''));
+   if(!Number.isFinite(a)||!Number.isFinite(b))return '';
+   if(Math.abs(a)<=90&&Math.abs(b)<=180){
+    if(a>=39&&a<=56&&b>=16&&b<=33)return b+', '+a;
+    return a+', '+b;
+   }
+   if(Math.abs(b)<=90&&Math.abs(a)<=180)return b+', '+a;
+   return '';
+  }
+  function parseCoordPair(raw){
+   const s=String(raw??'').trim().replace(/[،;|\\s]+/g,',');
+   const m=s.match(/^(-?\\d{1,3}(?:\\.\\d+)?),(-?\\d{1,3}(?:\\.\\d+)?)$/);
+   if(!m)return '';
+   return normalizeLatLon(m[1],m[2]);
+  }
+  function matchHeaders(headers,aliasesMap){
+   const nhs=(headers||[]).map(norm);
+   const findByKind=kind=>{
+    const aliases=aliasesMap[kind]||[];
+    for(const alias of aliases){const i=nhs.findIndex(h=>h===alias);if(i>=0)return i;}
+    for(const alias of aliases){const i=nhs.findIndex(h=>h.includes(alias));if(i>=0)return i;}
+    return -1;
+   };
+   return {sub:findByKind('sub'),meter:findByKind('meter'),ref:findByKind('ref'),coord:findByKind('coord'),lat:findByKind('lat'),lon:findByKind('lon')};
+  }
+  function parseRows(rows,fileName,sheetName,aliasesMap,savedMapping){
+   if(!rows||!rows.length)return {records:[],headers:[],headerIndex:0,mapping:{},needsMapping:false};
+   const mapObj=aliasesMap||BASE;
+   let headerIndex=0,best=-1;
+   for(let i=0;i<Math.min(rows.length,25);i++){
+    const m=matchHeaders(rows[i]||[],mapObj);
+    const score=(m.sub>=0?4:0)+(m.meter>=0?3:0)+(m.ref>=0?2:0)+((m.lat>=0&&m.lon>=0)?3:0)+(m.coord>=0?2:0);
+    if(score>best){best=score;headerIndex=i;}
+   }
+   const headers=(rows[headerIndex]||[]).map((h,i)=>String(h??'').trim()||('Col '+(i+1)));
+   const auto=matchHeaders(headers,mapObj);
+   const mapping={
+    sub:savedMapping?.sub!==undefined?savedMapping.sub:auto.sub,
+    meter:savedMapping?.meter!==undefined?savedMapping.meter:auto.meter,
+    ref:savedMapping?.ref!==undefined?savedMapping.ref:auto.ref,
+    coord:savedMapping?.coord!==undefined?savedMapping.coord:auto.coord,
+    lat:savedMapping?.lat!==undefined?savedMapping.lat:auto.lat,
+    lon:savedMapping?.lon!==undefined?savedMapping.lon:auto.lon
+   };
+   if(mapping.sub<0&&mapping.meter<0&&mapping.ref<0){
+    return {records:[],headers,headerIndex,mapping,needsMapping:true};
+   }
+   const out=[];
+   for(let i=headerIndex+1;i<rows.length;i++){
+    const r=rows[i]||[];
+    const sub=mapping.sub>=0?String(r[mapping.sub]??'').trim():'';
+    const meter=mapping.meter>=0?String(r[mapping.meter]??'').trim():'';
+    const ref=mapping.ref>=0?String(r[mapping.ref]??'').trim():'';
+    const keyVal=sub||meter||ref;
+    if(!keyVal)continue;
+    let coordinates='';
+    if(mapping.lat>=0&&mapping.lon>=0)coordinates=normalizeLatLon(r[mapping.lat],r[mapping.lon]);
+    else if(mapping.coord>=0)coordinates=parseCoordPair(r[mapping.coord])||String(r[mapping.coord]??'').trim();
+    out.push({subscription:keyVal,meter,ref,coordinates,_file:fileName,_sheet:sheetName});
+   }
+   return {records:out,headers,headerIndex,mapping,needsMapping:false};
+  }
+  function splitCsvLine(line,sep){
+   const res=[];let cur='',inQ=false;
+   for(let i=0;i<line.length;i++){
+    const ch=line[i];
+    if(ch==='"'){inQ=!inQ;continue;}
+    if(ch===sep&&!inQ){res.push(cur.trim());cur='';continue;}
+    cur+=ch;
+   }
+   res.push(cur.trim());return res;
+  }
+  self.onmessage=function(e){
+   const {id,mode,payload,fileName,sheetName,aliasesMap,savedMapping}=e.data;
+   try{
+    let rows=payload;
+    if(mode==='csv'){
+     const lines=String(payload||'').split(/\\r?\\n/).filter(Boolean);
+     const sep=(lines[0]||'').includes(';')?';':((lines[0]||'').includes('\\t')?'\\t':',');
+     rows=lines.map(l=>splitCsvLine(l,sep));
+    }
+    self.postMessage({id,result:parseRows(rows,fileName,sheetName,aliasesMap,savedMapping)});
+   }catch(_){self.postMessage({id,result:{records:[],headers:[],headerIndex:0,mapping:{},needsMapping:false}});}
+  };`;
+ const url=URL.createObjectURL(new Blob([code],{type:'application/javascript'}));
+ sharedParserWorker=new Worker(url);
+ URL.revokeObjectURL(url);
+ sharedParserWorker.onmessage=e=>{
+  const {id,result}=e.data||{};
+  const fn=workerPending.get(id);
+  if(fn){workerPending.delete(id);fn(result||{records:[],headers:[],mapping:{},needsMapping:false});}
+ };
+ sharedParserWorker.onerror=()=>{
+  workerPending.forEach(fn=>fn({records:[],headers:[],mapping:{},needsMapping:false}));
+  workerPending.clear();
+  sharedParserWorker=null;
+ };
+ return sharedParserWorker;
+}
+
+function runParserWorker(mode,payload,fileName,sheetName,savedMapping=null){
+ const {merged}=loadAliases();
+ const w=getParserWorker();
+ if(!w){
+  let rows=payload;
+  if(mode==='csv'){
+   const lines=String(payload||'').split(/\r?\n/).filter(Boolean);
+   const sep=(lines[0]||'').includes(';')?';':((lines[0]||'').includes('\t')?'\t':',');
+   rows=lines.map(l=>l.split(sep).map(x=>x.trim()));
+  }
+  return Promise.resolve(rowsToRecordsWithAliases(rows,fileName,sheetName,merged,savedMapping));
+ }
+ const id=++workerSeq;
+ return new Promise(resolve=>{
+  workerPending.set(id,resolve);
+  w.postMessage({id,mode,payload,fileName,sheetName,aliasesMap:merged,savedMapping});
+ });
+}
+
+function openMapperModal(fileName,sheetName,headers){
+ return new Promise(resolve=>{
+  mapperResolver=resolve;
+  $('mapperDesc').textContent=`${fileName} (${sheetName}) — اختر الأعمدة المناسبة وسيتم حفظها تلقائياً للملفات المشابهة.`;
+  const opts=['<option value="-1">— غير متوفر —</option>'].concat(
+   headers.map((h,i)=>`<option value="${i}">${escapeHtml(h)}</option>`)
+  ).join('');
+  ['mapSub','mapMeter','mapRef','mapLat','mapLon'].forEach(id=>{$(id).innerHTML=opts;});
+  $('mapSub').value='0';
+  lockScroll();
+  $('mapperModal').classList.add('open');
+ });
+}
+function closeMapperModal(val){
+ $('mapperModal').classList.remove('open');
+ unlockScroll();
+ const r=mapperResolver;mapperResolver=null;
+ if(r)r(val);
+}
+$('closeMapperModal').addEventListener('click',()=>closeMapperModal(null));
+$('cancelMapperModal').addEventListener('click',()=>closeMapperModal(null));
+$('mapperModal').addEventListener('click',e=>{if(e.target===$('mapperModal'))closeMapperModal(null);});
+$('confirmMapperModal').addEventListener('click',()=>{
+ closeMapperModal({
+  sub:Number($('mapSub').value),
+  meter:Number($('mapMeter').value),
+  ref:Number($('mapRef').value),
+  lat:Number($('mapLat').value),
+  lon:Number($('mapLon').value),
+  coord:-1
+ });
+});
+
+function learnFromMapping(headers,mapping){
+ if(!mapping)return;
+ if(mapping.sub>=0&&headers[mapping.sub])learnHeaderAlias('sub',headers[mapping.sub]);
+ if(mapping.meter>=0&&headers[mapping.meter])learnHeaderAlias('meter',headers[mapping.meter]);
+ if(mapping.ref>=0&&headers[mapping.ref])learnHeaderAlias('ref',headers[mapping.ref]);
+ if(mapping.lat>=0&&headers[mapping.lat])learnHeaderAlias('lat',headers[mapping.lat]);
+ if(mapping.lon>=0&&headers[mapping.lon])learnHeaderAlias('lon',headers[mapping.lon]);
+}
+
 async function rebuildIndexChunked(){
- const nextSub=new Map(),nextMeter=new Map(),nextCounts=new Map();
+ const nextSub=new Map(),nextMeter=new Map(),nextRef=new Map(),nextCounts=new Map();
  const chunk=4000;
  for(let i=0;i<records.length;i++){
   const r=records[i];
@@ -953,9 +1228,13 @@ async function rebuildIndexChunked(){
   if(sk){if(!nextSub.has(sk))nextSub.set(sk,[]);nextSub.get(sk).push(r);}
   const mk=digits(r.meter).trim();
   if(mk){if(!nextMeter.has(mk))nextMeter.set(mk,[]);nextMeter.get(mk).push(r);}
+  const rk=norm(r.ref).trim();
+  if(rk){if(!nextRef.has(rk))nextRef.set(rk,[]);nextRef.get(rk).push(r);}
+  const rkd=digits(r.ref).trim();
+  if(rkd&&rkd!==rk){if(!nextRef.has(rkd))nextRef.set(rkd,[]);nextRef.get(rkd).push(r);}
   if(i>0&&i%chunk===0)await yieldFrame();
  }
- subIndex=nextSub;meterIndex=nextMeter;fileCounts=nextCounts;
+ subIndex=nextSub;meterIndex=nextMeter;refIndex=nextRef;fileCounts=nextCounts;
 }
 
 function openDB(){
@@ -997,7 +1276,7 @@ function deleteStoreByFile(store,fileName){
 async function saveRecordsForFiles(affectedFiles){
  const db=await openDB();
  const files=Array.from(affectedFiles||[]);
- const now=new Date().toISOString();
+ const now=Date.now();
  await new Promise((resolve,reject)=>{
   const tx=db.transaction([STORE,META_STORE],'readwrite');
   const s=tx.objectStore(STORE);
@@ -1011,8 +1290,8 @@ async function saveRecordsForFiles(affectedFiles){
    const f=files[idx++];
    deleteStoreByFile(s,f).then(()=>{
     const rows=records.filter(r=>r._file===f);
-    for(let i=0;i<rows.length;i++){
-     s.put({...rows[i],_key:`${f}::${i}::${now}`});
+    for(let i=0,c=0;i<rows.length;i+=CHUNK_SIZE,c++){
+     s.put({_key:`${f}#${c}#${now}`,_file:f,rows:rows.slice(i,i+CHUNK_SIZE)});
     }
     step();
    },reject);
@@ -1048,8 +1327,8 @@ async function loadRecords(){
      const cur=e.target.result;
      if(cur){
       const val=cur.value;
-      delete val._key;
-      out.push(val);
+      if(Array.isArray(val.rows))appendItems(out,val.rows);
+      else{delete val._key;out.push(val);}
       cur.continue();
      }else resolve(out);
     };
@@ -1090,8 +1369,7 @@ function closeActionModal(result){
  const modal=$('actionModal');
  modal.classList.remove('open');
  unlockScroll();
- const resolve=actionResolver;
- actionResolver=null;
+ const resolve=actionResolver;actionResolver=null;
  if(resolve)resolve(result);
 }
 function showActionModal({title,desc,confirmText,initialValue='',isPrompt=false}){
@@ -1104,8 +1382,7 @@ function showActionModal({title,desc,confirmText,initialValue='',isPrompt=false}
   inp.classList.toggle('hidden',!isPrompt);
   inp.value=initialValue;
   lockScroll();
-  const m=$('actionModal');
-  m.classList.add('open');
+  const m=$('actionModal');m.classList.add('open');
   requestAnimationFrame(()=>setTimeout(()=>{
    if(isPrompt){inp.focus({preventScroll:true});inp.select();}
    else $('confirmActionModal').focus({preventScroll:true});
@@ -1127,10 +1404,9 @@ $('actionModalInput').addEventListener('keydown',e=>{
 function updateStatsAndFiles(){
  filesLoaded=fileCounts.size;
  const fileCap=10,recCap=Math.max(1000,Math.pow(10,Math.ceil(Math.log10(Math.max(records.length,1000))))),searchCap=25;
- const fRatio=filesLoaded?Math.max(0.08,filesLoaded/fileCap):0;
- const rRatio=records.length?Math.max(0.08,records.length/recCap):0;
- const sRatio=searches?Math.max(0.08,searches/searchCap):0;
- setRingProgress($('filesRing'),fRatio);setRingProgress($('recordsRing'),rRatio);setRingProgress($('searchesRing'),sRatio);
+ setRingProgress($('filesRing'),filesLoaded?Math.max(0.08,filesLoaded/fileCap):0);
+ setRingProgress($('recordsRing'),records.length?Math.max(0.08,records.length/recCap):0);
+ setRingProgress($('searchesRing'),searches?Math.max(0.08,searches/searchCap):0);
  $('filesPct').textContent=Math.min(100,Math.round((filesLoaded/fileCap)*100))+'%';
  $('recordsPct').textContent=Math.min(100,Math.round((records.length/recCap)*100))+'%';
  $('searchesPct').textContent=Math.min(100,Math.round((searches/searchCap)*100))+'%';
@@ -1179,13 +1455,7 @@ function renderFileList(counts){
 async function renameFile(fileName){
  if(importing||!fileName)return;
  const cur=fileMeta.get(fileName)||{alias:'',hidden:false,updatedAt:new Date().toISOString()};
- const next=await showActionModal({
-  title:tr('إعادة تسمية الملف','Rename file'),
-  desc:fileName,
-  confirmText:tr('حفظ الاسم','Save name'),
-  initialValue:cur.alias||fileName,
-  isPrompt:true
- });
+ const next=await showActionModal({title:tr('إعادة تسمية الملف','Rename file'),desc:fileName,confirmText:tr('حفظ الاسم','Save name'),initialValue:cur.alias||fileName,isPrompt:true});
  if(next===null)return;
  const trimmed=String(next).trim();
  if(!trimmed)return;
@@ -1193,15 +1463,8 @@ async function renameFile(fileName){
  const nextMeta={...cur,alias:trimmed===fileName?'':trimmed};
  fileMeta.set(fileName,nextMeta);
  updateStatsAndFiles();
- try{
-  await saveMetaEntry(fileName,nextMeta);
-  $('fileStatus').textContent=tr('تم تحديث اسم الملف.','File name updated.');
- }catch(err){
-  console.error(err);
-  fileMeta=prevMeta;
-  updateStatsAndFiles();
-  $('fileStatus').textContent=tr('تعذر حفظ الاسم الجديد.','Could not save new file name.');
- }
+ try{await saveMetaEntry(fileName,nextMeta);$('fileStatus').textContent=tr('تم تحديث اسم الملف.','File name updated.');}
+ catch(err){console.error(err);fileMeta=prevMeta;updateStatsAndFiles();}
 }
 
 async function toggleFileHidden(fileName){
@@ -1212,149 +1475,68 @@ async function toggleFileHidden(fileName){
  fileMeta.set(fileName,nextMeta);
  await rebuildIndexChunked();
  updateStatsAndFiles();
- try{
-  await saveMetaEntry(fileName,nextMeta);
- }catch(err){
-  console.error(err);
-  fileMeta=prevMeta;
-  await rebuildIndexChunked();
-  updateStatsAndFiles();
-  $('fileStatus').textContent=tr('تعذر حفظ حالة الإخفاء.','Could not save visibility state.');
- }
+ try{await saveMetaEntry(fileName,nextMeta);}
+ catch(err){console.error(err);fileMeta=prevMeta;await rebuildIndexChunked();updateStatsAndFiles();}
 }
 
 async function deleteSingleFile(fileName){
  if(importing||!fileName)return;
- const ok=await showActionModal({
-  title:tr('حذف الملف','Delete file'),
-  desc:tr('هل تريد حذف الملف: ','Delete file: ')+fileName+' ؟',
-  confirmText:tr('حذف','Delete'),
-  isPrompt:false
- });
+ const ok=await showActionModal({title:tr('حذف الملف','Delete file'),desc:tr('هل تريد حذف الملف: ','Delete file: ')+fileName+' ؟',confirmText:tr('حذف','Delete'),isPrompt:false});
  if(!ok)return;
- const prevRecords=records;
- const prevMeta=new Map(fileMeta);
+ const prevRecords=records,prevMeta=new Map(fileMeta);
  records=records.filter(r=>r._file!==fileName);
  fileMeta.delete(fileName);
  await rebuildIndexChunked();
  updateStatsAndFiles();
- $('resultCard').style.display='none';
- $('emptyCard').style.display='block';
- $('fileStatus').textContent=tr('جاري حذف السجلات...','Deleting records...');
+ $('resultCard').style.display='none';$('emptyCard').style.display='block';
  try{
   const db=await openDB();
   await new Promise((resolve,reject)=>{
    const tx=db.transaction([STORE,META_STORE],'readwrite');
    deleteStoreByFile(tx.objectStore(STORE),fileName).then(()=>tx.objectStore(META_STORE).delete(fileName),reject);
-   tx.oncomplete=resolve;
-   tx.onerror=()=>reject(tx.error);
-   tx.onabort=()=>reject(tx.error||new Error('Abort'));
+   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
   });
   $('fileStatus').textContent=tr('تم حذف الملف: ','Deleted file: ')+fileName;
- }catch(err){
-  console.error(err);
-  records=prevRecords;
-  fileMeta=prevMeta;
-  await rebuildIndexChunked();
-  updateStatsAndFiles();
-  $('fileStatus').textContent=tr('تعذر حذف الملف من التخزين.','Could not delete file from storage.');
- }
+ }catch(err){console.error(err);records=prevRecords;fileMeta=prevMeta;await rebuildIndexChunked();updateStatsAndFiles();}
 }
 
-function rowsToRecords(rows,fileName,sheetName){
- const added=[];if(!rows||!rows.length)return added;
- let headerIndex=0,best=-1;
- for(let i=0;i<Math.min(rows.length,25);i++){
-  const hs=(rows[i]||[]).map(norm);
-  const newScore=['subno','lat','longt','meternumber'].filter(k=>hs.includes(k)).length*3;
-  const oldScore=(findCol(hs,'sub')>=0?1:0)+(findCol(hs,'meter')>=0?1:0)+(hs.some(h=>h.includes('latitude')||h==='lat')?1:0)+(hs.some(h=>h.includes('longitude')||h==='lon')?1:0);
-  const score=Math.max(newScore,oldScore);if(score>best){best=score;headerIndex=i;}
- }
- const headers=rows[headerIndex]||[];
- const newSub=headers.findIndex(h=>norm(h)==='subno'),newLat=headers.findIndex(h=>norm(h)==='lat'),newLon=headers.findIndex(h=>norm(h)==='longt'),newMeter=headers.findIndex(h=>norm(h)==='meternumber');
- if(newSub>=0&&newLat>=0&&newLon>=0&&newMeter>=0){
-  for(let i=headerIndex+1;i<rows.length;i++){
-   const row=rows[i]||[],sub=String(row[newSub]??'').trim();if(!sub)continue;
-   const lat=String(row[newLat]??'').trim(),lon=String(row[newLon]??'').trim(),meter=String(row[newMeter]??'').trim();
-   added.push({subscription:sub,meter,coordinates:lat&&lon?lat+', '+lon:'',_file:fileName,_sheet:sheetName});
+async function processSheetRows(rows,fileName,sheetName,added){
+ let res=await runParserWorker('rows',rows,fileName,sheetName,null);
+ if(res.needsMapping&&res.headers?.length){
+  const chosen=await openMapperModal(fileName,sheetName,res.headers);
+  if(chosen){
+   learnFromMapping(res.headers,chosen);
+   res=await runParserWorker('rows',rows,fileName,sheetName,chosen);
   }
-  return added;
  }
- const si=findCol(headers,'sub'),mi=findCol(headers,'meter'),ci=findCol(headers,'coord');
- const lat=headers.findIndex(h=>{const x=norm(h);return x==='latitude'||x==='lat'||x.includes('latitudecaptured')||x==='خطالعرض';});
- const lon=headers.findIndex(h=>{const x=norm(h);return x==='longitude'||x==='long'||x==='lon'||x.includes('longitudecaptured')||x==='خطالطول';});
- if(si<0)return added;
- for(let i=headerIndex+1;i<rows.length;i++){
-  const row=rows[i]||[],sub=String(row[si]??'').trim();if(!sub)continue;
-  const meter=mi>=0?String(row[mi]??'').trim():'';
-  let coord=ci>=0?String(row[ci]??'').trim():'';
-  if(!coord&&lat>=0&&lon>=0){const la=String(row[lat]??'').trim(),lo=String(row[lon]??'').trim();if(la&&lo)coord=la+', '+lo;}
-  if(!coord){const pair=row.map(v=>String(v??'').trim()).find(v=>/^-?\d{1,2}(?:\.\d+)?\s*[,،]\s*-?\d{1,3}(?:\.\d+)?$/.test(v));if(pair)coord=pair;}
-  added.push({subscription:sub,meter,coordinates:coord,_file:fileName,_sheet:sheetName});
+ if(res.records?.length){
+  appendItems(added,res.records);
+  learnFromMapping(res.headers,res.mapping);
  }
- return added;
-}
-function textToRows(text){return text.split(/\r?\n/).map(line=>line.split(/\t+|\s{2,}|[|;]/).map(x=>x.trim()).filter(Boolean)).filter(r=>r.length);}
-
-function parseSheetInWorker(rows,fileName,sheetName){
- return new Promise(resolve=>{
-  if(typeof Worker==='undefined'){resolve(rowsToRecords(rows,fileName,sheetName));return;}
-  const code=`
-   self.onmessage=function(e){
-    const {rows,fileName,sheetName}=e.data;
-    const norm=v=>String(v??'').trim().toLowerCase().replace(/[\\s_\\-ـ:：()（）{}.,]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
-    const findCol=(headers,kind)=>{
-     const n=headers.map(norm);
-     if(kind==='meter'){
-      for(const k of ['newmeternumber','newmeterno','newmeterid','newmeter','meternumber','meterno','meterid','رقمالعداد','العداد']){const i=n.findIndex(h=>h.includes(k));if(i>=0)return i;}
-      return -1;
-     }
-     const keys=kind==='sub'?['subscriptionnumber','subscriptionno','subscriptionid','accountnumber','accountno','رقمالاشتراك','الاشتراك','رقمالحساب','servicepoint']:['coordinates','coordinate','gps','latlong','الاحداثيات','احداثيات','الموقع'];
-     for(const k of keys){const i=n.findIndex(h=>h.includes(k));if(i>=0)return i;}
-     return -1;
-    };
-    let headerIndex=0,best=-1;
-    for(let i=0;i<Math.min(rows.length,25);i++){
-     const hs=(rows[i]||[]).map(norm);
-     const s=['subno','lat','longt','meternumber'].filter(k=>hs.includes(k)).length*3+(findCol(hs,'sub')>=0?1:0)+(findCol(hs,'meter')>=0?1:0);
-     if(s>best){best=s;headerIndex=i;}
-    }
-    const headers=rows[headerIndex]||[];
-    const nSub=headers.findIndex(h=>norm(h)==='subno'),nLat=headers.findIndex(h=>norm(h)==='lat'),nLon=headers.findIndex(h=>norm(h)==='longt'),nMeter=headers.findIndex(h=>norm(h)==='meternumber');
-    const out=[];
-    if(nSub>=0&&nLat>=0&&nLon>=0&&nMeter>=0){
-     for(let i=headerIndex+1;i<rows.length;i++){
-      const r=rows[i]||[],sub=String(r[nSub]??'').trim();if(!sub)continue;
-      const lat=String(r[nLat]??'').trim(),lon=String(r[nLon]??'').trim(),meter=String(r[nMeter]??'').trim();
-      out.push({subscription:sub,meter,coordinates:lat&&lon?lat+', '+lon:'',_file:fileName,_sheet:sheetName});
-     }
-     self.postMessage(out);return;
-    }
-    const si=findCol(headers,'sub'),mi=findCol(headers,'meter'),ci=findCol(headers,'coord');
-    if(si<0){self.postMessage([]);return;}
-    for(let i=headerIndex+1;i<rows.length;i++){
-     const r=rows[i]||[],sub=String(r[si]??'').trim();if(!sub)continue;
-     out.push({subscription:sub,meter:mi>=0?String(r[mi]??'').trim():'',coordinates:ci>=0?String(r[ci]??'').trim():'',_file:fileName,_sheet:sheetName});
-    }
-    self.postMessage(out);
-   };`;
-  const url=URL.createObjectURL(new Blob([code],{type:'application/javascript'}));
-  const w=new Worker(url);
-  const done=res=>{w.terminate();URL.revokeObjectURL(url);resolve(res);};
-  w.onmessage=e=>done(e.data||[]);
-  w.onerror=()=>done(rowsToRecords(rows,fileName,sheetName));
-  w.postMessage({rows,fileName,sheetName});
- });
 }
 
 async function parseFile(file){
- const data=await file.arrayBuffer(),name=file.name.toLowerCase(),added=[];
- if(/\.(xlsx|xls|xlsm|csv)$/.test(name)){
+ const name=file.name.toLowerCase(),added=[];
+ if(name.endsWith('.csv')){
+  const txt=await file.text();
+  let res=await runParserWorker('csv',txt,file.name,'CSV',null);
+  if(res.needsMapping&&res.headers?.length){
+   const chosen=await openMapperModal(file.name,'CSV',res.headers);
+   if(chosen){
+    learnFromMapping(res.headers,chosen);
+    res=await runParserWorker('csv',txt,file.name,'CSV',chosen);
+   }
+  }
+  if(res.records?.length){appendItems(added,res.records);learnFromMapping(res.headers,res.mapping);}
+  return added;
+ }
+ const data=await file.arrayBuffer();
+ if(/\.(xlsx|xls|xlsm)$/.test(name)){
   if(typeof XLSX==='undefined')throw new Error('Excel reader unavailable.');
-  const wb=XLSX.read(data,{type:'array',raw:false,cellText:true,cellNF:true});
+  const wb=XLSX.read(data,{type:'array',dense:true,cellFormula:false,cellHTML:false,cellNF:false});
   for(const sheetName of wb.SheetNames){
    const rows=XLSX.utils.sheet_to_json(wb.Sheets[sheetName],{header:1,defval:'',raw:false,blankrows:false});
-   appendItems(added,await parseSheetInWorker(rows,file.name,sheetName));
+   await processSheetRows(rows,file.name,sheetName,added);
   }
   return added;
  }
@@ -1365,11 +1547,7 @@ async function parseFile(file){
   const tables=Array.from(doc.querySelectorAll('table'));
   for(let i=0;i<tables.length;i++){
    const rows=Array.from(tables[i].querySelectorAll('tr')).map(tr=>Array.from(tr.querySelectorAll('th,td')).map(c=>c.textContent.trim()));
-   appendItems(added,await parseSheetInWorker(rows,file.name,'Table '+(i+1)));
-  }
-  if(!added.length){
-   const lines=doc.body.innerText.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-   appendItems(added,await parseSheetInWorker(textToRows(lines.join('\n')),file.name,'Document text'));
+   await processSheetRows(rows,file.name,'Table '+(i+1),added);
   }
   return added;
  }
@@ -1379,9 +1557,14 @@ async function parseFile(file){
   const pdf=await pdfjsLib.getDocument({data:new Uint8Array(data)}).promise;
   for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){
    const page=await pdf.getPage(pageNo),content=await page.getTextContent(),lines={};
-   content.items.forEach(item=>{if(!item.str||!item.str.trim())return;const y=Math.round(item.transform[5]/3)*3;(lines[y]||(lines[y]=[])).push({x:item.transform[4],text:item.str.trim()});});
+   for(let i=0;i<content.items.length;i++){
+    const item=content.items[i];
+    if(!item.str||!item.str.trim())continue;
+    const y=Math.round(item.transform[5]/3)*3;
+    (lines[y]||(lines[y]=[])).push({x:item.transform[4],text:item.str.trim()});
+   }
    const rows=Object.keys(lines).sort((a,b)=>Number(b)-Number(a)).map(y=>lines[y].sort((a,b)=>a.x-b.x).map(v=>v.text));
-   appendItems(added,await parseSheetInWorker(rows,file.name,'Page '+pageNo));
+   await processSheetRows(rows,file.name,'Page '+pageNo,added);
   }
   return added;
  }
@@ -1462,7 +1645,6 @@ async function handleIncomingFiles(files){
     console.error(saveErr);
     records=prevRecords;fileMeta=prevMeta;await rebuildIndexChunked();updateStatsAndFiles();
     finishImportProgress(false,tr('تعذر الحفظ في قاعدة البيانات','Storage save failed'),all.length,files.length);
-    $('fileStatus').textContent=tr('تمت القراءة لكن فشل الحفظ المحلي.','Parsed, but local storage save failed.');
    }
   }else{
    finishImportProgress(false,tr('لم يتم استخراج أي سجلات','No records extracted'),0,files.length);
@@ -1541,19 +1723,20 @@ function renderRecentSearches(){
 
 function renderMatch(){
  const found=currentMatches[currentMatchIndex];if(!found)return;
- const hasMeter=Boolean(found.meter),hasCoords=Boolean(found.coordinates);
  $('outSub').textContent=found.subscription||'—';
  $('outMeter').textContent=found.meter||tr('غير متوفر','Not available');
- $('outMeter').classList.toggle('missing',!hasMeter);
+ $('outMeter').classList.toggle('missing',!found.meter);
+ $('outRef').textContent=found.ref||tr('غير متوفر','Not available');
+ $('outRef').classList.toggle('missing',!found.ref);
  $('outCoords').textContent=found.coordinates||tr('غير متوفرة','Not available');
- $('outCoords').classList.toggle('missing',!hasCoords);
+ $('outCoords').classList.toggle('missing',!found.coordinates);
 
  const pair=findCoordinate(found.coordinates),link=$('mapLink');
  if(pair){link.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(pair[0]+','+pair[1]);link.classList.remove('hidden');}
  else{link.href='#';link.classList.add('hidden');}
  updateGpsUi(pair);
 
- const modeLabel=currentMatchMode==='meter'?tr('مطابقة برقم العداد','Meter match'):tr('مطابقة برقم الاشتراك','Subscription match');
+ const modeLabel=currentMatchMode==='meter'?tr('مطابقة برقم العداد','Meter match'):currentMatchMode==='ref'?tr('مطابقة بالمحول / المرجع','TRF / Ref match'):tr('مطابقة برقم الاشتراك','Subscription match');
  const total=currentMatches.length;
  $('matchBadge').textContent=total>1?`${modeLabel} (${currentMatchIndex+1}/${total})`:modeLabel;
  $('prevMatchBtn').classList.toggle('hidden',total<=1);$('nextMatchBtn').classList.toggle('hidden',total<=1);
@@ -1564,22 +1747,27 @@ function renderMatch(){
 }
 
 function doSearch(){
- const q=digits($('subscription').value).trim();
+ const raw=$('subscription').value.trim();
+ const qDigits=digits(raw).trim();
+ const qNorm=norm(raw).trim();
  $('stickyInput').value=$('subscription').value;
  searches++;updateStatsAndFiles();
  $('resultCard').style.display='none';$('resultCard').classList.remove('show-result');$('emptyCard').style.display='block';
- if(!q){$('searchStatus').textContent=tr('اكتب رقم الاشتراك أو العداد أولاً.','Enter a subscription or meter number first.');$('subscription').focus();return;}
- const subList=subIndex.get(q),meterList=!subList?.length?meterIndex.get(q):null;
+ if(!raw){$('searchStatus').textContent=tr('اكتب رقم الاشتراك أو العداد أو المحول أولاً.','Enter a subscription, meter or TRF number first.');$('subscription').focus();return;}
+ const subList=qDigits?subIndex.get(qDigits):null;
+ const meterList=!subList?.length&&qDigits?meterIndex.get(qDigits):null;
+ const refList=!subList?.length&&!meterList?.length?(refIndex.get(qNorm)||refIndex.get(qDigits)):null;
  if(subList&&subList.length){currentMatches=[...subList];currentMatchMode='sub';}
  else if(meterList&&meterList.length){currentMatches=[...meterList];currentMatchMode='meter';}
- else{currentMatches=[];$('searchStatus').textContent=tr('لم يتم العثور على رقم الاشتراك أو العداد.','Subscription or meter not found.');return;}
+ else if(refList&&refList.length){currentMatches=[...refList];currentMatchMode='ref';}
+ else{currentMatches=[];$('searchStatus').textContent=tr('لم يتم العثور على نتيجة مطابقة.','No matching record found.');return;}
  if(userCoords){
   currentMatches.sort((a,b)=>{
    const ca=findCoordinate(a.coordinates),cb=findCoordinate(b.coordinates);
    return (ca?haversineKm(userCoords,ca):1e9)-(cb?haversineKm(userCoords,cb):1e9);
   });
  }
- currentMatchIndex=0;saveRecentSearch(q);renderMatch();
+ currentMatchIndex=0;saveRecentSearch(raw);renderMatch();
  $('resultCard').style.display='block';$('emptyCard').style.display='none';
  $('searchStatus').textContent=tr('اكتمل البحث.','Search completed.');
  void $('resultCard').offsetWidth;$('resultCard').classList.add('show-result');
@@ -1613,12 +1801,7 @@ $('clearBtn').addEventListener('click',()=>{
 
 $('forgetBtn').addEventListener('click',async()=>{
  if(importing)return;
- const ok=await showActionModal({
-  title:tr('حذف جميع البيانات','Delete all data'),
-  desc:tr('هل تريد حذف جميع البيانات المحفوظة من هذا الجهاز؟','Delete all saved data from this device?'),
-  confirmText:tr('حذف الكل','Delete all'),
-  isPrompt:false
- });
+ const ok=await showActionModal({title:tr('حذف جميع البيانات','Delete all data'),desc:tr('هل تريد حذف جميع البيانات المحفوظة من هذا الجهاز؟','Delete all saved data from this device?'),confirmText:tr('حذف الكل','Delete all'),isPrompt:false});
  if(!ok)return;
  clearProgressTimer();setTopProgress(0,false);
  const prevRecords=records,prevMeta=new Map(fileMeta);
@@ -1628,19 +1811,15 @@ $('forgetBtn').addEventListener('click',async()=>{
   const db=await openDB();
   await new Promise((resolve,reject)=>{const tx=db.transaction([STORE,META_STORE],'readwrite');tx.objectStore(STORE).clear();tx.objectStore(META_STORE).clear();tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
   $('fileStatus').textContent=tr('تم حذف البيانات المحفوظة.','Saved data deleted.');
- }catch(err){
-  console.error(err);
-  records=prevRecords;fileMeta=prevMeta;await rebuildIndexChunked();updateStatsAndFiles();
-  $('fileStatus').textContent=tr('تعذر حذف البيانات المحفوظة.','Could not delete saved data.');
- }
+ }catch(err){console.error(err);records=prevRecords;fileMeta=prevMeta;await rebuildIndexChunked();updateStatsAndFiles();}
 });
 
 function tr(ar,en){return language==='ar'?ar:en;}
 function applyLanguage(){
  document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';
  document.querySelectorAll('[data-ar]').forEach(el=>{const v=el.getAttribute('data-'+language);if(v!==null)el.textContent=v;});
- $('subscription').placeholder=tr('أدخل رقم الاشتراك أو العداد','Enter subscription or meter number');
- $('stickyInput').placeholder=tr('بحث سريع برقم الاشتراك أو العداد...','Quick search subscription or meter...');
+ $('subscription').placeholder=tr('أدخل رقم الاشتراك أو العداد أو المحول','Enter subscription, meter or TRF number');
+ $('stickyInput').placeholder=tr('بحث سريع برقم الاشتراك أو العداد أو المحول...','Quick search subscription, meter or TRF...');
  $('localPill').textContent=tr('● بحث محلي','● Local search');
  $('languageQuick').innerHTML=makeGlassIcon('globe','sm');
  $('lightMode').classList.toggle('selected',theme==='light');$('darkMode').classList.toggle('selected',theme==='dark');$('systemMode').classList.toggle('selected',theme==='system');
@@ -1677,7 +1856,8 @@ $('openGuideBtn').addEventListener('click',openGuide);$('closeGuide').addEventLi
 
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){
-  if($('actionModal').classList.contains('open'))closeActionModal(null);
+  if($('mapperModal').classList.contains('open'))closeMapperModal(null);
+  else if($('actionModal').classList.contains('open'))closeActionModal(null);
   else if($('guideModal').classList.contains('open'))closeGuide();
   else if($('settingsModal').classList.contains('open'))closeSettings();
  }
@@ -1706,7 +1886,7 @@ document.querySelectorAll('.nav,.jump-btn').forEach(b=>b.addEventListener('click
 window.addEventListener('resize',()=>syncNavIndicator(activeNavIndex),{passive:true});
 if(typeof ResizeObserver!=='undefined'&&document.querySelector('.bottom')){new ResizeObserver(()=>syncNavIndicator(activeNavIndex)).observe(document.querySelector('.bottom'));}
 window.addEventListener('scroll',()=>{
- if(document.body.classList.contains('modal-locked')||performance.now()<scrollLockUntil||scrollRaf||$('actionModal').classList.contains('open')||$('settingsModal').classList.contains('open')||$('guideModal').classList.contains('open'))return;
+ if(document.body.classList.contains('modal-locked')||performance.now()<scrollLockUntil||scrollRaf||$('mapperModal').classList.contains('open')||$('actionModal').classList.contains('open')||$('settingsModal').classList.contains('open')||$('guideModal').classList.contains('open'))return;
  scrollRaf=requestAnimationFrame(()=>{
   const y=window.scrollY;
   const searchRect=$('searchArea').getBoundingClientRect();
