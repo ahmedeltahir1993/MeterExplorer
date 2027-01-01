@@ -314,7 +314,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .file-row{
  display:flex;flex-direction:column;gap:8px;
  background:var(--surface-raised);border:1px solid var(--border-light);box-shadow:var(--neu-in);
- border-radius:18px;padding:11px 13px;animation:cardArrive .32s var(--ease) both;
+ border-radius:18px;padding:11px 13px;
 }
 .file-row.muted{opacity:.62}
 .file-row-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -416,13 +416,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .modal-backdrop{
  position:fixed;inset:0;background:rgba(26,67,90,.36);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
  opacity:0;visibility:hidden;pointer-events:none;display:flex;align-items:center;justify-content:center;
- padding:16px;z-index:30;transition:opacity .3s var(--smooth-modal),visibility .3s linear;
+ padding:16px;z-index:30;transition:opacity .26s var(--smooth-modal),visibility .26s linear;
 }
 .modal-backdrop.open{opacity:1;visibility:visible;pointer-events:auto}
 .modal{
  width:min(100%,460px);max-height:88dvh;overflow-y:auto;background:var(--surface);
  border:1px solid var(--border-light);border-radius:28px;padding:22px;box-shadow:var(--neu-out);
- transform:translate3d(0,12px,0) scale(.985);opacity:0;transition:transform .36s var(--smooth-modal),opacity .26s var(--smooth-modal);
+ transform:translate3d(0,12px,0) scale(.985);opacity:0;transition:transform .3s var(--smooth-modal),opacity .22s var(--smooth-modal);
 }
 .modal-backdrop.open .modal{transform:translate3d(0,0,0) scale(1);opacity:1}
 .modal-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}
@@ -462,7 +462,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
  margin-top:0;max-height:0;padding:0 15px;opacity:0;overflow:hidden;
  transform:translateY(8px) scale(.97);border-radius:20px;background:var(--surface-raised);
  border:1px solid transparent;pointer-events:none;
- transition:max-height .42s var(--ease),padding .42s var(--ease),margin-top .42s var(--ease),opacity .3s ease,transform .42s var(--ease),border-color .3s ease;
+ transition:max-height .36s var(--ease),padding .36s var(--ease),margin-top .36s var(--ease),opacity .26s ease,transform .36s var(--ease),border-color .26s ease;
 }
 .import-progress.show{margin-top:14px;max-height:260px;padding:15px;opacity:1;transform:translateY(0) scale(1);border-color:var(--border-light);box-shadow:var(--neu-in);pointer-events:auto}
 .import-progress.leaving{opacity:0;transform:translateY(-12px) scale(.94);max-height:0;padding:0 15px;margin-top:0}
@@ -471,7 +471,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .progress-spinner{width:17px;height:17px;border:2px solid var(--border-dark);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
 .progress-percent{font-size:20px;font-weight:900;direction:ltr;color:var(--ink);font-variant-numeric:tabular-nums}
 .progress-track{height:9px;border-radius:999px;overflow:hidden;background:rgba(73,135,164,.22)}
-.progress-fill{width:0%;height:100%;border-radius:999px;background:var(--grad-cta);transition:width .25s ease}
+.progress-fill{width:0%;height:100%;border-radius:999px;background:var(--grad-cta);transition:width .2s ease}
 .progress-details{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:9px;color:var(--ink-soft);font-size:11px}
 .progress-file{margin-top:10px;padding:9px 11px;border-radius:14px;background:var(--surface);border:1px solid var(--border-light);display:flex;align-items:center;gap:9px;font-size:11.5px}
 .progress-file-name{min-width:0;overflow-wrap:anywhere;flex:1}
@@ -774,16 +774,23 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <script>
 'use strict';
 const DB_NAME='MeterExplorerDB',STORE='records',META_STORE='fileMeta',GUIDE_KEY='meterGuideSeen_v1',RECENT_KEY='meterRecentSearches_v1',RING_LEN=157.08;
-let records=[],fileMeta=new Map(),subIndex=new Map(),meterIndex=new Map(),recentSearches=[];
+let records=[],fileMeta=new Map(),fileCounts=new Map(),subIndex=new Map(),meterIndex=new Map(),recentSearches=[];
 let currentMatches=[],currentMatchIndex=0,currentMatchMode='sub',userCoords=null;
 let searches=0,filesLoaded=0,importing=false,progressHideTimer=null,activeNavIndex=0,veilTimer=null,guideSwitchTimer=null,scrollRaf=null,scrollLockUntil=0,savedScrollY=0;
-let actionResolver=null;
+let actionResolver=null,dbPromise=null;
 let language=localStorage.getItem('meterLanguage')||'ar';
 let theme=localStorage.getItem('meterTheme')||'light';
 const $=id=>document.getElementById(id);
 const systemMedia=matchMedia('(prefers-color-scheme: dark)');
 
 try{recentSearches=JSON.parse(localStorage.getItem(RECENT_KEY)||'[]')||[];}catch(_){recentSearches=[];}
+
+function yieldFrame(){
+ return new Promise(resolve=>{
+  if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>setTimeout(resolve,0));
+  else setTimeout(resolve,0);
+ });
+}
 
 const brandLogoSvg=`<svg viewBox="0 0 84 84" fill="none" aria-hidden="true">
  <defs>
@@ -934,63 +941,130 @@ function findCol(headers,kind){
 function appendItems(target,source){for(let i=0;i<source.length;i++)target.push(source[i]);}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
-function rebuildIndex(){
- subIndex=new Map();meterIndex=new Map();
- for(const r of records){
+async function rebuildIndexChunked(){
+ const nextSub=new Map(),nextMeter=new Map(),nextCounts=new Map();
+ const chunk=4000;
+ for(let i=0;i<records.length;i++){
+  const r=records[i];
+  if(r._file)nextCounts.set(r._file,(nextCounts.get(r._file)||0)+1);
   const meta=fileMeta.get(r._file);
   if(meta&&meta.hidden)continue;
   const sk=digits(r.subscription).trim();
-  if(sk){if(!subIndex.has(sk))subIndex.set(sk,[]);subIndex.get(sk).push(r);}
+  if(sk){if(!nextSub.has(sk))nextSub.set(sk,[]);nextSub.get(sk).push(r);}
   const mk=digits(r.meter).trim();
-  if(mk){if(!meterIndex.has(mk))meterIndex.set(mk,[]);meterIndex.get(mk).push(r);}
+  if(mk){if(!nextMeter.has(mk))nextMeter.set(mk,[]);nextMeter.get(mk).push(r);}
+  if(i>0&&i%chunk===0)await yieldFrame();
  }
+ subIndex=nextSub;meterIndex=nextMeter;fileCounts=nextCounts;
 }
 
 function openDB(){
- return new Promise((resolve,reject)=>{
-  const r=indexedDB.open(DB_NAME,2);
+ if(dbPromise)return dbPromise;
+ dbPromise=new Promise((resolve,reject)=>{
+  const r=indexedDB.open(DB_NAME,3);
   r.onupgradeneeded=()=>{
    const db=r.result;
-   if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE,{keyPath:'_key'});
+   let store;
+   if(!db.objectStoreNames.contains(STORE))store=db.createObjectStore(STORE,{keyPath:'_key'});
+   else store=r.transaction.objectStore(STORE);
+   if(!store.indexNames.contains('by_file'))store.createIndex('by_file','_file',{unique:false});
    if(!db.objectStoreNames.contains(META_STORE))db.createObjectStore(META_STORE,{keyPath:'file'});
   };
-  r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);
+  r.onsuccess=()=>{
+   const db=r.result;
+   db.onversionchange=()=>{db.close();dbPromise=null;};
+   resolve(db);
+  };
+  r.onerror=()=>{dbPromise=null;reject(r.error);};
+ });
+ return dbPromise;
+}
+
+function deleteStoreByFile(store,fileName){
+ return new Promise((resolve,reject)=>{
+  const idx=store.index('by_file');
+  const range=IDBKeyRange.only(fileName);
+  const req=idx.openCursor(range);
+  req.onsuccess=e=>{
+   const cursor=e.target.result;
+   if(cursor){cursor.delete();cursor.continue();}
+   else resolve();
+  };
+  req.onerror=()=>reject(req.error);
  });
 }
-async function saveRecords(){
+
+async function saveRecordsForFiles(affectedFiles){
  const db=await openDB();
- try{
-  await new Promise((resolve,reject)=>{
-   const tx=db.transaction([STORE,META_STORE],'readwrite');
-   const s=tx.objectStore(STORE);s.clear();
-   for(let i=0;i<records.length;i++)s.put({...records[i],_key:String(i)});
-   const m=tx.objectStore(META_STORE);m.clear();
-   fileMeta.forEach((val,key)=>m.put({file:key,...val}));
-   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Abort'));
-  });
- }finally{db.close();}
+ const files=Array.from(affectedFiles||[]);
+ const now=new Date().toISOString();
+ await new Promise((resolve,reject)=>{
+  const tx=db.transaction([STORE,META_STORE],'readwrite');
+  const s=tx.objectStore(STORE);
+  const m=tx.objectStore(META_STORE);
+  let idx=0;
+  function step(){
+   if(idx>=files.length){
+    fileMeta.forEach((val,key)=>m.put({file:key,...val}));
+    return;
+   }
+   const f=files[idx++];
+   deleteStoreByFile(s,f).then(()=>{
+    const rows=records.filter(r=>r._file===f);
+    for(let i=0;i<rows.length;i++){
+     s.put({...rows[i],_key:`${f}::${i}::${now}`});
+    }
+    step();
+   },reject);
+  }
+  step();
+  tx.oncomplete=resolve;
+  tx.onerror=()=>reject(tx.error);
+  tx.onabort=()=>reject(tx.error||new Error('Abort'));
+ });
 }
-async function saveMetaOnly(){
+
+async function saveMetaEntry(fileName,meta){
  const db=await openDB();
- try{
-  await new Promise((resolve,reject)=>{
-   const tx=db.transaction(META_STORE,'readwrite');
-   const m=tx.objectStore(META_STORE);m.clear();
-   fileMeta.forEach((val,key)=>m.put({file:key,...val}));
-   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Abort'));
-  });
- }finally{db.close();}
+ await new Promise((resolve,reject)=>{
+  const tx=db.transaction(META_STORE,'readwrite');
+  const m=tx.objectStore(META_STORE);
+  if(meta)m.put({file:fileName,...meta});
+  else m.delete(fileName);
+  tx.oncomplete=resolve;
+  tx.onerror=()=>reject(tx.error);
+  tx.onabort=()=>reject(tx.error||new Error('Abort'));
+ });
 }
+
 async function loadRecords(){
  try{
   const db=await openDB();
-  try{
-   records=await new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error);});
-   const metas=await new Promise((resolve,reject)=>{const r=db.transaction(META_STORE).objectStore(META_STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error);});
-   fileMeta=new Map(metas.map(x=>[x.file,{alias:x.alias||'',hidden:Boolean(x.hidden),updatedAt:x.updatedAt||''}]));
-  }finally{db.close();}
-  records.forEach(r=>delete r._key);
-  rebuildIndex();updateStatsAndFiles();
+  const [loadedRecords,metas]=await Promise.all([
+   new Promise((resolve,reject)=>{
+    const out=[];
+    const req=db.transaction(STORE).objectStore(STORE).openCursor();
+    req.onsuccess=e=>{
+     const cur=e.target.result;
+     if(cur){
+      const val=cur.value;
+      delete val._key;
+      out.push(val);
+      cur.continue();
+     }else resolve(out);
+    };
+    req.onerror=()=>reject(req.error);
+   }),
+   new Promise((resolve,reject)=>{
+    const r=db.transaction(META_STORE).objectStore(META_STORE).getAll();
+    r.onsuccess=()=>resolve(r.result||[]);
+    r.onerror=()=>reject(r.error);
+   })
+  ]);
+  records=loadedRecords;
+  fileMeta=new Map(metas.map(x=>[x.file,{alias:x.alias||'',hidden:Boolean(x.hidden),updatedAt:x.updatedAt||''}]));
+  await rebuildIndexChunked();
+  updateStatsAndFiles();
   $('fileStatus').textContent=records.length?tr('تم استرجاع البيانات المحفوظة من هذا الجهاز.','Saved records restored from this device.'):tr('لم تتم إضافة ملفات بعد.','No files have been added yet.');
  }catch(e){console.error(e);}
 }
@@ -1035,7 +1109,7 @@ function showActionModal({title,desc,confirmText,initialValue='',isPrompt=false}
   requestAnimationFrame(()=>setTimeout(()=>{
    if(isPrompt){inp.focus({preventScroll:true});inp.select();}
    else $('confirmActionModal').focus({preventScroll:true});
-  },90));
+  },60));
  });
 }
 $('closeActionModal').addEventListener('click',()=>closeActionModal(null));
@@ -1051,9 +1125,7 @@ $('actionModalInput').addEventListener('keydown',e=>{
 });
 
 function updateStatsAndFiles(){
- const counts=new Map();
- records.forEach(r=>{if(r._file)counts.set(r._file,(counts.get(r._file)||0)+1);});
- filesLoaded=counts.size;
+ filesLoaded=fileCounts.size;
  const fileCap=10,recCap=Math.max(1000,Math.pow(10,Math.ceil(Math.log10(Math.max(records.length,1000))))),searchCap=25;
  const fRatio=filesLoaded?Math.max(0.08,filesLoaded/fileCap):0;
  const rRatio=records.length?Math.max(0.08,records.length/recCap):0;
@@ -1066,36 +1138,41 @@ function updateStatsAndFiles(){
  $('filesSub').innerHTML=`<span class="num-ltr">${filesLoaded.toLocaleString(numLocale)} / ${fileCap}</span>`;
  $('recordsSub').innerHTML=`<span class="num-ltr">${records.length.toLocaleString(numLocale)}</span> ${tr('سجل','rec')}`;
  $('searchesSub').innerHTML=`<span class="num-ltr">${searches.toLocaleString(numLocale)}</span> ${tr('استعلام','queries')}`;
- renderFileList(counts);
+ renderFileList(fileCounts);
 }
 function getFileExt(name){const m=String(name||'').split('.').pop();return (m||'FILE').toUpperCase();}
 
 function renderFileList(counts){
  const box=$('fileTags');
  if(!counts.size){box.innerHTML='';return;}
- box.innerHTML=Array.from(counts.entries()).map(([name,cnt])=>{
+ const frag=document.createDocumentFragment();
+ const locale=language==='ar'?'ar':'en-US';
+ const dtLocale=language==='ar'?'ar-SA':'en-US';
+ counts.forEach((cnt,name)=>{
   const meta=fileMeta.get(name)||{alias:'',hidden:false,updatedAt:''};
   const label=meta.alias||name;
   const ext=getFileExt(name);
-  const dt=meta.updatedAt?new Date(meta.updatedAt).toLocaleString(language==='ar'?'ar-SA':'en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
-  return `
-  <div class="file-row ${meta.hidden?'muted':''}">
+  const dt=meta.updatedAt?new Date(meta.updatedAt).toLocaleString(dtLocale,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+  const row=document.createElement('div');
+  row.className=`file-row ${meta.hidden?'muted':''}`;
+  row.innerHTML=`
    <div class="file-row-top">
     <div class="file-row-info">${makeGlassIcon('files','sm glow')}<span class="file-ext">${escapeHtml(ext)}</span><span class="file-row-name" title="${escapeHtml(name)}">${escapeHtml(label)}</span></div>
     <button class="file-del-btn" type="button" data-file="${escapeHtml(name)}" title="${tr('حذف هذا الملف','Delete this file')}">${makeGlassIcon('trash','sm danger')}</button>
    </div>
    <div class="file-row-meta">
-    <span><span class="num-ltr">${cnt.toLocaleString(language==='ar'?'ar':'en-US')}</span> ${tr('سجل','rec')} · <span class="num-ltr">${escapeHtml(dt)}</span></span>
+    <span><span class="num-ltr">${cnt.toLocaleString(locale)}</span> ${tr('سجل','rec')} · <span class="num-ltr">${escapeHtml(dt)}</span></span>
     <div class="file-row-btns">
      <button class="mini-action" type="button" data-rename="${escapeHtml(name)}">${tr('إعادة تسمية','Rename')}</button>
      <button class="mini-action" type="button" data-toggle="${escapeHtml(name)}">${meta.hidden?tr('إظهار','Show'):tr('إخفاء','Hide')}</button>
     </div>
-   </div>
-  </div>`;
- }).join('');
- box.querySelectorAll('.file-del-btn').forEach(btn=>btn.addEventListener('click',()=>deleteSingleFile(btn.dataset.file)));
- box.querySelectorAll('[data-rename]').forEach(btn=>btn.addEventListener('click',()=>renameFile(btn.dataset.rename)));
- box.querySelectorAll('[data-toggle]').forEach(btn=>btn.addEventListener('click',()=>toggleFileHidden(btn.dataset.toggle)));
+   </div>`;
+  row.querySelector('.file-del-btn').addEventListener('click',()=>deleteSingleFile(name));
+  row.querySelector('[data-rename]').addEventListener('click',()=>renameFile(name));
+  row.querySelector('[data-toggle]').addEventListener('click',()=>toggleFileHidden(name));
+  frag.appendChild(row);
+ });
+ box.replaceChildren(frag);
  attachPressEffects();
 }
 
@@ -1113,10 +1190,11 @@ async function renameFile(fileName){
  const trimmed=String(next).trim();
  if(!trimmed)return;
  const prevMeta=new Map(fileMeta);
- fileMeta.set(fileName,{...cur,alias:trimmed===fileName?'':trimmed});
+ const nextMeta={...cur,alias:trimmed===fileName?'':trimmed};
+ fileMeta.set(fileName,nextMeta);
  updateStatsAndFiles();
  try{
-  await saveMetaOnly();
+  await saveMetaEntry(fileName,nextMeta);
   $('fileStatus').textContent=tr('تم تحديث اسم الملف.','File name updated.');
  }catch(err){
   console.error(err);
@@ -1130,15 +1208,16 @@ async function toggleFileHidden(fileName){
  if(importing||!fileName)return;
  const cur=fileMeta.get(fileName)||{alias:'',hidden:false,updatedAt:new Date().toISOString()};
  const prevMeta=new Map(fileMeta);
- fileMeta.set(fileName,{...cur,hidden:!cur.hidden});
- rebuildIndex();
+ const nextMeta={...cur,hidden:!cur.hidden};
+ fileMeta.set(fileName,nextMeta);
+ await rebuildIndexChunked();
  updateStatsAndFiles();
  try{
-  await saveMetaOnly();
+  await saveMetaEntry(fileName,nextMeta);
  }catch(err){
   console.error(err);
   fileMeta=prevMeta;
-  rebuildIndex();
+  await rebuildIndexChunked();
   updateStatsAndFiles();
   $('fileStatus').textContent=tr('تعذر حفظ حالة الإخفاء.','Could not save visibility state.');
  }
@@ -1157,19 +1236,26 @@ async function deleteSingleFile(fileName){
  const prevMeta=new Map(fileMeta);
  records=records.filter(r=>r._file!==fileName);
  fileMeta.delete(fileName);
- rebuildIndex();
+ await rebuildIndexChunked();
  updateStatsAndFiles();
  $('resultCard').style.display='none';
  $('emptyCard').style.display='block';
  $('fileStatus').textContent=tr('جاري حذف السجلات...','Deleting records...');
  try{
-  await saveRecords();
+  const db=await openDB();
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction([STORE,META_STORE],'readwrite');
+   deleteStoreByFile(tx.objectStore(STORE),fileName).then(()=>tx.objectStore(META_STORE).delete(fileName),reject);
+   tx.oncomplete=resolve;
+   tx.onerror=()=>reject(tx.error);
+   tx.onabort=()=>reject(tx.error||new Error('Abort'));
+  });
   $('fileStatus').textContent=tr('تم حذف الملف: ','Deleted file: ')+fileName;
  }catch(err){
   console.error(err);
   records=prevRecords;
   fileMeta=prevMeta;
-  rebuildIndex();
+  await rebuildIndexChunked();
   updateStatsAndFiles();
   $('fileStatus').textContent=tr('تعذر حذف الملف من التخزين.','Could not delete file from storage.');
  }
@@ -1350,12 +1436,12 @@ async function handleIncomingFiles(files){
  setImportProgress(2,0,files.length,0,files[0].name,tr('جاري تجهيز الملفات...','Preparing files...'),tr('بدء','Starting'));
  try{
   for(let i=0;i<files.length;i++){
-   const f=files[i],base=(i/files.length)*88;
+   const f=files[i],base=(i/files.length)*86;
    setImportProgress(Math.max(3,base+2),i,files.length,all.length,f.name,tr('جاري فحص الملف ','Checking file ')+(i+1)+' / '+files.length,tr('فحص الملف','Checking'));
    try{const a=await parseFile(f);if(a.length){appendItems(all,a);ok.push(f.name);}else failed.push(f.name);}
    catch(err){failed.push(f.name+' — '+(err.message||'Read error'));}
-   setImportProgress(Math.min(88,((i+1)/files.length)*88),i+1,files.length,all.length,f.name,tr('تمت معالجة الملف ','Processed file ')+(i+1)+' / '+files.length,tr('تمت المعالجة','Processed'));
-   await new Promise(r=>setTimeout(r,20));
+   setImportProgress(Math.min(86,((i+1)/files.length)*86),i+1,files.length,all.length,f.name,tr('تمت معالجة الملف ','Processed file ')+(i+1)+' / '+files.length,tr('تمت المعالجة','Processed'));
+   await yieldFrame();
   }
   if(all.length){
    const prevRecords=records,prevMeta=new Map(fileMeta);
@@ -1364,16 +1450,17 @@ async function handleIncomingFiles(files){
    appendItems(candidate,all);records=candidate;
    const now=new Date().toISOString();
    ok.forEach(n=>{const prev=fileMeta.get(n)||{alias:'',hidden:false};fileMeta.set(n,{...prev,updatedAt:now});});
-   rebuildIndex();updateStatsAndFiles();
+   await rebuildIndexChunked();
+   updateStatsAndFiles();
    try{
-    await saveRecords();
+    await saveRecordsForFiles(ok);
     const replaceNote=replacedCount?tr(' (تم تحديث '+replacedCount.toLocaleString('en-US')+' سجل سابق)',' (replaced '+replacedCount.toLocaleString('en-US')+' previous)'):'';
     $('fileStatus').textContent=tr('تم تحميل ','Loaded ')+ok.length+tr(' ملف. الإجمالي: ',' file(s). Total: ')+records.length.toLocaleString('en-US')+replaceNote;
     finishImportProgress(true,tr('اكتمل الرفع والحفظ بنجاح','Upload completed'),all.length,files.length);
     if(window.innerWidth<=900)setTimeout(()=>setFilesCollapsed(true),1400);
    }catch(saveErr){
     console.error(saveErr);
-    records=prevRecords;fileMeta=prevMeta;rebuildIndex();updateStatsAndFiles();
+    records=prevRecords;fileMeta=prevMeta;await rebuildIndexChunked();updateStatsAndFiles();
     finishImportProgress(false,tr('تعذر الحفظ في قاعدة البيانات','Storage save failed'),all.length,files.length);
     $('fileStatus').textContent=tr('تمت القراءة لكن فشل الحفظ المحلي.','Parsed, but local storage save failed.');
    }
@@ -1535,17 +1622,15 @@ $('forgetBtn').addEventListener('click',async()=>{
  if(!ok)return;
  clearProgressTimer();setTopProgress(0,false);
  const prevRecords=records,prevMeta=new Map(fileMeta);
- records=[];fileMeta.clear();rebuildIndex();updateStatsAndFiles();
+ records=[];fileMeta.clear();await rebuildIndexChunked();updateStatsAndFiles();
  $('resultCard').style.display='none';$('emptyCard').style.display='block';$('importProgress').classList.remove('show','leaving');
  try{
   const db=await openDB();
-  try{
-   await new Promise((resolve,reject)=>{const tx=db.transaction([STORE,META_STORE],'readwrite');tx.objectStore(STORE).clear();tx.objectStore(META_STORE).clear();tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
-  }finally{db.close();}
+  await new Promise((resolve,reject)=>{const tx=db.transaction([STORE,META_STORE],'readwrite');tx.objectStore(STORE).clear();tx.objectStore(META_STORE).clear();tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
   $('fileStatus').textContent=tr('تم حذف البيانات المحفوظة.','Saved data deleted.');
  }catch(err){
   console.error(err);
-  records=prevRecords;fileMeta=prevMeta;rebuildIndex();updateStatsAndFiles();
+  records=prevRecords;fileMeta=prevMeta;await rebuildIndexChunked();updateStatsAndFiles();
   $('fileStatus').textContent=tr('تعذر حذف البيانات المحفوظة.','Could not delete saved data.');
  }
 });
@@ -1581,9 +1666,9 @@ function setActiveNav(idx){
  syncNavIndicator(idx);
 }
 
-function openSettings(){clearTimeout(guideSwitchTimer);$('guideModal').classList.remove('open');lockScroll();const m=$('settingsModal');m.classList.add('open');requestAnimationFrame(()=>setTimeout(()=>$('closeSettings').focus({preventScroll:true}),120));}
+function openSettings(){clearTimeout(guideSwitchTimer);$('guideModal').classList.remove('open');lockScroll();const m=$('settingsModal');m.classList.add('open');requestAnimationFrame(()=>setTimeout(()=>$('closeSettings').focus({preventScroll:true}),90));}
 function closeSettings(){$('settingsModal').classList.remove('open');unlockScroll();$('settingsBtn').focus({preventScroll:true});}
-function openGuide(){clearTimeout(guideSwitchTimer);const was=$('settingsModal').classList.contains('open');$('settingsModal').classList.remove('open');lockScroll();const show=()=>{const m=$('guideModal');m.classList.add('open');requestAnimationFrame(()=>setTimeout(()=>$('closeGuide').focus({preventScroll:true}),120));};if(was)guideSwitchTimer=setTimeout(show,170);else show();}
+function openGuide(){clearTimeout(guideSwitchTimer);const was=$('settingsModal').classList.contains('open');$('settingsModal').classList.remove('open');lockScroll();const show=()=>{const m=$('guideModal');m.classList.add('open');requestAnimationFrame(()=>setTimeout(()=>$('closeGuide').focus({preventScroll:true}),90));};if(was)guideSwitchTimer=setTimeout(show,150);else show();}
 function closeGuide(){clearTimeout(guideSwitchTimer);$('guideModal').classList.remove('open');unlockScroll();localStorage.setItem(GUIDE_KEY,'1');}
 
 $('settingsBtn').innerHTML=makeGlassIcon('settings','sm');
