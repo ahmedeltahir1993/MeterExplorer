@@ -1,93 +1,55 @@
-'use strict';
-
-const CACHE_VERSION = 'meter-explorer-v2027.01.02';
-const APP_CACHE = `${CACHE_VERSION}-app`;
-const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
-
+const CACHE_NAME = 'meter-explorer-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './manifest.webmanifest'
+  './manifest.json',
+  './icon.svg'
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(APP_CACHE)
-      .then(cache => cache.addAll(CORE_ASSETS))
-      .catch(() => {})
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(
-        keys
-          .filter(key => key !== APP_CACHE && key !== RUNTIME_CACHE)
-          .map(key => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+    ).then(() => self.clients.claim())
   );
 });
 
-self.addEventListener('message', event => {
-  const data = event.data;
-  if (!data || typeof data !== 'object') return;
-
-  if (data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  } else if (data.type === 'CLEAR_CACHES') {
-    event.waitUntil(
-      caches.keys().then(keys => Promise.all(keys.map(key => caches.delete(key))))
-    );
-  }
-});
-
-function isCacheableResponse(response) {
-  if (!response || response.status !== 200) return false;
-  return response.type === 'basic' || response.type === 'cors';
-}
-
 self.addEventListener('fetch', event => {
-  const { request } = event;
-  if (request.method !== 'GET') return;
+  const req = event.request;
+  if (req.method !== 'GET') return;
 
-  const url = new URL(request.url);
-  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
 
-  if (request.mode === 'navigate') {
+  if (req.mode === 'navigate' || url.pathname.endsWith('/index.html')) {
     event.respondWith(
-      fetch(request)
-        .then(response => {
-          if (isCacheableResponse(response)) {
-            const copy = response.clone();
-            caches.open(APP_CACHE).then(cache => cache.put(request, copy)).catch(() => {});
-          }
-          return response;
+      fetch(req)
+        .then(res => {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
+          return res;
         })
-        .catch(async () => {
-          const cached = await caches.match(request);
-          return cached || caches.match('./index.html') || caches.match('./');
-        })
+        .catch(() => caches.match('./index.html').then(r => r || caches.match('./')))
     );
     return;
   }
 
   event.respondWith(
-    caches.match(request).then(cached => {
-      const networkFetch = fetch(request)
-        .then(response => {
-          if (isCacheableResponse(response)) {
-            const copy = response.clone();
-            const targetCache = url.origin === self.location.origin ? APP_CACHE : RUNTIME_CACHE;
-            caches.open(targetCache).then(cache => cache.put(request, copy)).catch(() => {});
-          }
-          return response;
-        })
-        .catch(() => cached);
-
-      return cached || networkFetch;
+    caches.match(req).then(cached => {
+      if (cached) return cached;
+      return fetch(req).then(res => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      });
     })
   );
 });
