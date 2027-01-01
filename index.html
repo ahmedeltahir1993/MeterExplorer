@@ -210,7 +210,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .stat-title{font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stat-pct{font-size:11px;font-weight:800;color:var(--accent-deep);background:rgba(255,255,255,.72);border-radius:999px;padding:2px 8px;flex:none}
 [data-theme="dark"] .stat-pct{background:rgba(255,255,255,.14)}
-.stat-ring{display:none}
 .stat-body{display:flex;flex-direction:column;gap:2px}
 .stat-sub{font-size:16px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stat-hint{font-size:11px;color:var(--ink-soft)}
@@ -345,7 +344,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 .modal-backdrop{position:fixed;inset:0;background:var(--modal-backdrop);backdrop-filter:blur(10px);opacity:0;visibility:hidden;pointer-events:none;display:flex;align-items:center;justify-content:center;padding:16px;z-index:40;transition:opacity .24s var(--smooth-modal),visibility .24s linear}
 .modal-backdrop.open{opacity:1;visibility:visible;pointer-events:auto}
-.modal{width:100%;max-width:460px;max-height:88dvh;overflow-y:auto;background:var(--glass-card-strong);backdrop-filter:blur(26px);border:1.5px solid var(--glass-border);border-radius:28px;padding:20px;box-shadow:var(--glass-shadow)}
+.modal{width:100%;max-width:480px;max-height:88dvh;overflow-y:auto;background:var(--glass-card-strong);backdrop-filter:blur(26px);border:1.5px solid var(--glass-border);border-radius:28px;padding:20px;box-shadow:var(--glass-shadow)}
 .modal-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px}
 .modal-title h2{font-size:15.5px;margin:0;display:flex;align-items:center;gap:8px}
 .setting{padding:12px 0;border-bottom:1px solid rgba(130,140,180,.18)}.setting:last-child{border:0}
@@ -662,11 +661,53 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 <div class="modal-backdrop" id="guideModal">
  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
-  <div class="modal-title"><h2><span id="guideTitleIcon"></span><span id="guideTitle" data-ar="دليل المستخدم المفصل" data-en="Detailed User Guide">دليل المستخدم المفصل</span></h2><button class="icon-btn" id="closeGuide" aria-label="Close"></button></div>
+  <div class="modal-title">
+   <h2><span id="guideTitleIcon"></span><span id="guideTitle" data-ar="دليل المستخدم المفصل" data-en="Detailed User Guide">دليل المستخدم المفصل</span></h2>
+   <button class="icon-btn" id="closeGuide" aria-label="Close"></button>
+  </div>
   <div class="guide-list">
-   <div class="guide-step"><div class="guide-num">1</div><div><b data-ar="رفع الملفات وربط الأعمدة" data-en="Upload & map columns">رفع الملفات وربط الأعمدة</b><p data-ar="ارفع ملفات Excel أو CSV أو PDF أو DOCX وتُحفظ محلياً." data-en="Upload Excel, CSV, PDF or DOCX files locally.">ارفع ملفات Excel أو CSV أو PDF أو DOCX وتُحفظ محلياً.</p></div></div>
-   <div class="guide-step"><div class="guide-num">2</div><div><b data-ar="البحث والنسخ" data-en="Search & copy">البحث والنسخ</b><p data-ar="ابحث بالاشتراك أو العداد أو المحول وتنقل بين النتائج." data-en="Search by subscription, meter or TRF and cycle matches.">ابحث بالاشتراك أو العداد أو المحول وتنقل بين النتائج.</p></div></div>
-   <div class="guide-step"><div class="guide-num">3</div><div><b data-ar="GPS ومشاركة واتساب" data-en="GPS & WhatsApp">GPS ومشاركة واتساب</b><p data-ar="احسب المسافة وافتح الخريطة أو صدّر بطاقة PNG." data-en="Check distance, open Maps or share PNG.">احسب المسافة وافتح الخريطة أو صدّر بطاقة PNG.</p></div></div>
+   <div class="guide-step">
+    <div class="guide-num">1</div>
+    <div>
+     <b data-ar="رفع الملفات والصيغ المدعومة" data-en="Upload files & supported formats">رفع الملفات والصيغ المدعومة</b>
+     <p data-ar="ارفع أو اسحب ملفات Excel (XLSX, XLS, XLSM) أو CSV أو PDF أو Word (DOCX) بلا حد أقصى. تُخزّن البيانات محلياً في المتصفح عبر IndexedDB لتعمل بسرعة دون رفعها لخادم خارجي." data-en="Upload or drop Excel (XLSX, XLS, XLSM), CSV, PDF, or Word (DOCX) files with no limit. Data stays local in IndexedDB.">ارفع أو اسحب ملفات Excel (XLSX, XLS, XLSM) أو CSV أو PDF أو Word (DOCX) بلا حد أقصى. تُخزّن البيانات محلياً في المتصفح عبر IndexedDB لتعمل بسرعة دون رفعها لخادم خارجي.</p>
+    </div>
+   </div>
+   <div class="guide-step">
+    <div class="guide-num">2</div>
+    <div>
+     <b data-ar="ربط الأعمدة يدوياً وحفظ التعيين" data-en="Manual column mapping & persistence">ربط الأعمدة يدوياً وحفظ التعيين</b>
+     <p data-ar="إذا لم يتعرف المستكشف تلقائياً على عناوين الأعمدة، تفتح نافذة الربط لاختيار الاشتراك، العداد، المحول/المرجع، وخط العرض والطول (Lat/Longt). يُحفظ اختيارك لكل ملف وشيت تلقائياً." data-en="If headers are not auto-detected, map Subscription, Meter, TRF/Ref, and Lat/Longt manually. Mappings are saved per file and sheet.">إذا لم يتعرف المستكشف تلقائياً على عناوين الأعمدة، تفتح نافذة الربط لاختيار الاشتراك، العداد، المحول/المرجع، وخط العرض والطول (Lat/Longt). يُحفظ اختيارك لكل ملف وشيت تلقائياً.</p>
+    </div>
+   </div>
+   <div class="guide-step">
+    <div class="guide-num">3</div>
+    <div>
+     <b data-ar="البحث الذكي والتنقل والنسخ" data-en="Smart search, paging & copy">البحث الذكي والتنقل والنسخ</b>
+     <p data-ar="ابحث برقم الاشتراك أو العداد أو المحول (مع دعم الأرقام العربية والإنجليزية). عند وجود أكثر من مطابقة استخدم أزرار السابق والتالي، وانسخ أي حقل بنقرة واحدة، وارجع لآخر عملياتك من بطاقة السجل." data-en="Search by subscription, meter, or TRF (Arabic/Western digits). Cycle multiple matches, copy any field, and reopen recent queries from History.">ابحث برقم الاشتراك أو العداد أو المحول (مع دعم الأرقام العربية والإنجليزية). عند وجود أكثر من مطابقة استخدم أزرار السابق والتالي، وانسخ أي حقل بنقرة واحدة، وارجع لآخر عملياتك من بطاقة السجل.</p>
+    </div>
+   </div>
+   <div class="guide-step">
+    <div class="guide-num">4</div>
+    <div>
+     <b data-ar="إدارة مصادر البيانات والتحكم بها" data-en="Manage data sources">إدارة مصادر البيانات والتحكم بها</b>
+     <p data-ar="من بطاقة مصادر البيانات يمكنك طي القسم أو توسيعه، إعادة تسمية ملف، إخفاؤه مؤقتاً من نتائج البحث دون حذفه، أو حذف ملف محدد أو حذف جميع البيانات." data-en="Collapse or expand Data sources, rename a file, hide it from search without deleting, or remove individual/all datasets.">من بطاقة مصادر البيانات يمكنك طي القسم أو توسيعه، إعادة تسمية ملف، إخفاؤه مؤقتاً من نتائج البحث دون حذفه، أو حذف ملف محدد أو حذف جميع البيانات.</p>
+    </div>
+   </div>
+   <div class="guide-step">
+    <div class="guide-num">5</div>
+    <div>
+     <b data-ar="GPS والخرائط ومشاركة واتساب" data-en="GPS, Maps & WhatsApp sharing">GPS والخرائط ومشاركة واتساب</b>
+     <p data-ar="اضغط «موقعي والمسافة» لحساب البعد الفعلي وتصنيف القرب (قريب/متوسط/بعيد)، وافتح الإحداثيات في Google Maps، أو صدّر بطاقة نتيجة PNG جاهزة للمشاركة في واتساب." data-en="Tap My GPS & distance for proximity badges, open coordinates in Google Maps, or export a PNG card for WhatsApp.">اضغط «موقعي والمسافة» لحساب البعد الفعلي وتصنيف القرب (قريب/متوسط/بعيد)، وافتح الإحداثيات في Google Maps، أو صدّر بطاقة نتيجة PNG جاهزة للمشاركة في واتساب.</p>
+    </div>
+   </div>
+   <div class="guide-step">
+    <div class="guide-num">6</div>
+    <div>
+     <b data-ar="المظهر واللغة والرجوع للدليل" data-en="Theme, language & reopening guide">المظهر واللغة والرجوع للدليل</b>
+     <p data-ar="بدّل بين الفاتح والداكن والتلقائي والعربية/الإنجليزية من الشريط العلوي أو الإعدادات. يظهر هذا الدليل تلقائياً عند أول فتح فقط، ويمكنك الرجوع إليه دائماً من الإعدادات ← دليل المستخدم المفصل." data-en="Switch Light/Dark/Auto and AR/EN from the header or Settings. This guide auto-opens on first launch and can be reopened anytime from Settings.">بدّل بين الفاتح والداكن والتلقائي والعربية/الإنجليزية من الشريط العلوي أو الإعدادات. يظهر هذا الدليل تلقائياً عند أول فتح فقط، ويمكنك الرجوع إليه دائماً من الإعدادات ← دليل المستخدم المفصل.</p>
+    </div>
+   </div>
   </div>
   <button class="btn full" id="gotItGuideBtn"><span id="checkBtnIcon"></span><span data-ar="فهمت، ابدأ الاستخدام" data-en="Got it, start using">فهمت، ابدأ الاستخدام</span></button>
  </div>
@@ -1524,7 +1565,11 @@ systemMedia.addEventListener('change', () => { if (theme === 'system') applyThem
 const openSettings = () => { lockScroll(); $('settingsModal').classList.add('open'); };
 const closeSettings = () => { $('settingsModal').classList.remove('open'); unlockScroll(); };
 const openGuide = () => { $('settingsModal').classList.remove('open'); lockScroll(); $('guideModal').classList.add('open'); };
-const closeGuide = () => { $('guideModal').classList.remove('open'); unlockScroll(); localStorage.setItem(GUIDE_KEY, '1'); };
+const closeGuide = () => {
+  $('guideModal').classList.remove('open');
+  unlockScroll();
+  try { localStorage.setItem(GUIDE_KEY, '1'); } catch (_) {}
+};
 
 $('settingsBtn').innerHTML = makeGlassIcon('settings', 'sm');
 $('settingsBtn').addEventListener('click', openSettings); $('closeSettings').addEventListener('click', closeSettings);
@@ -1558,7 +1603,11 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 attachPressEffects(); applyTheme(); applyLanguage(); loadRecords();
-if (!localStorage.getItem(GUIDE_KEY)) setTimeout(openGuide, 450);
+if (!localStorage.getItem(GUIDE_KEY)) {
+  setTimeout(() => {
+    if (!$('settingsModal').classList.contains('open')) openGuide();
+  }, 450);
+}
 })();
 </script>
 <script>
