@@ -369,7 +369,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
  border-radius:999px;padding:6px 14px;font-size:11.5px;border:1px solid rgba(255,255,255,.36);
  font-weight:700;box-shadow:var(--shadow-cta);
 }
-.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.result-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .mapbtn{margin-top:0}
 .empty{text-align:center;color:var(--ink-soft);padding:32px 14px;font-size:13.5px;line-height:2;display:grid;place-items:center;gap:10px}
 
@@ -558,7 +558,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </div>
   <div class="stat-body">
    <div class="stat-top"><span class="stat-title" data-ar="ملفات مضافة" data-en="Files added">ملفات مضافة</span><span class="stat-pct" id="filesPct">0%</span></div>
-   <span class="stat-sub" id="filesSub">0 / 10</span>
+   <span class="stat-sub" id="filesSub">0 ملف (بلا حد)</span>
   </div>
  </div>
 
@@ -650,6 +650,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
      <span id="gpsIcon"></span>
      <span data-ar="موقعي والمسافة" data-en="My GPS & distance">موقعي والمسافة</span>
     </button>
+    <button class="btn secondary" id="shareWaBtn" type="button">
+     <span id="shareWaIcon"></span>
+     <span data-ar="مشاركة صورة واتساب" data-en="Share WhatsApp Image">مشاركة صورة واتساب</span>
+    </button>
     <a class="btn mapbtn hidden" id="mapLink" href="#" target="_blank" rel="noopener noreferrer">
      <span id="mapIcon"></span>
      <span data-ar="فتح في Google Maps" data-en="Open in Google Maps">فتح في Google Maps</span>
@@ -675,9 +679,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
    </div>
    <div class="files-body" id="filesBody">
     <p class="notice"
-    data-ar="اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word (DOCX). يتعرّف النظام تلقائياً على قوالب الاشتراكات والمحولات ويتعلّم الأعمدة الجديدة."
-    data-en="Select or drop Excel, CSV, PDF or Word (DOCX) files. Auto-detects subscription and transformer templates and learns new headers.">
-    اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word (DOCX). يتعرّف النظام تلقائياً على قوالب الاشتراكات والمحولات ويتعلّم الأعمدة الجديدة.
+    data-ar="اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word (DOCX) بلا حد أقصى. يتعرّف النظام تلقائياً على قوالب الاشتراكات والمحولات ويتعلّم الأعمدة الجديدة."
+    data-en="Select or drop unlimited Excel, CSV, PDF or Word (DOCX) files. Auto-detects subscription and transformer templates and learns new headers.">
+    اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word (DOCX) بلا حد أقصى. يتعرّف النظام تلقائياً على قوالب الاشتراكات والمحولات ويتعلّم الأعمدة الجديدة.
     </p>
     <div class="file-actions">
      <label class="btn filelabel" for="excelFiles"><span id="uploadIcon"></span><span data-ar="اختيار ملفات" data-en="Choose files">اختيار ملفات</span></label>
@@ -785,7 +789,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </div>
   <div class="guide-list">
    <div class="guide-step"><div class="guide-num">1</div><div><b data-ar="رفع ملفات البيانات" data-en="Upload data files">رفع ملفات البيانات</b><p data-ar="اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word. يتعرّف النظام تلقائياً على الأعمدة ويحفظ ما يتعلّمه." data-en="Pick or drop Excel, CSV, PDF or Word files. Auto-detects columns and remembers learned headers.">اختر أو اسحب ملفات Excel أو CSV أو PDF أو Word. يتعرّف النظام تلقائياً على الأعمدة ويحفظ ما يتعلّمه.</p></div></div>
-   <div class="guide-step"><div class="guide-num">2</div><div><b data-ar="البحث والنسخ السريع" data-en="Search & quick copy">البحث والنسخ السريع</b><p data-ar="ابحث برقم الاشتراك أو العداد أو المحول، تنقّل بين النتائج، احسب المسافة عبر GPS، أو افتح Google Maps." data-en="Search by subscription, meter or TRF, cycle matches, calculate GPS distance, or open Google Maps.">ابحث برقم الاشتراك أو العداد أو المحول، تنقّل بين النتائج، احسب المسافة عبر GPS، أو افتح Google Maps.</p></div></div>
+   <div class="guide-step"><div class="guide-num">2</div><div><b data-ar="البحث والنسخ والمشاركة" data-en="Search, copy & share">البحث والنسخ والمشاركة</b><p data-ar="ابحث برقم الاشتراك أو العداد أو المحول، تنقّل بين النتائج، شارك النتيجة كصورة لواتساب، أو افتح Google Maps." data-en="Search by subscription, meter or TRF, cycle matches, share result image to WhatsApp, or open Google Maps.">ابحث برقم الاشتراك أو العداد أو المحول، تنقّل بين النتائج، شارك النتيجة كصورة لواتساب، أو افتح Google Maps.</p></div></div>
    <div class="guide-step"><div class="guide-num">3</div><div><b data-ar="تثبيت التطبيق على الشاشة الرئيسية" data-en="Install on Home Screen">تثبيت التطبيق على الشاشة الرئيسية</b><p data-ar="في أندرويد (Chrome): القائمة (⋮) ← «تثبيت التطبيق». في آيفون (Safari): المشاركة ← «إضافة إلى الشاشة الرئيسية»." data-en="Android (Chrome): Menu (⋮) → Install app. iPhone (Safari): Share → Add to Home Screen.">في أندرويد (Chrome): القائمة (⋮) ← «تثبيت التطبيق». في آيفون (Safari): المشاركة ← «إضافة إلى الشاشة الرئيسية».</p></div></div>
   </div>
   <button class="btn full" id="gotItGuideBtn"><span id="checkBtnIcon"></span><span data-ar="فهمت، ابدأ الاستخدام" data-en="Got it, start using">فهمت، ابدأ الاستخدام</span></button>
@@ -798,36 +802,100 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 <script>
 'use strict';
-const DB_NAME='MeterExplorerDB',STORE='records',META_STORE='fileMeta',GUIDE_KEY='meterGuideSeen_v1',RECENT_KEY='meterRecentSearches_v1',LEARNED_ALIASES_KEY='meterLearnedAliases_v1',RING_LEN=157.08,CHUNK_SIZE=2500,WORKER_BATCH_ROWS=5000;
-let records=[],fileMeta=new Map(),fileCounts=new Map(),subIndex=new Map(),meterIndex=new Map(),refIndex=new Map(),recentSearches=[];
-let currentMatches=[],currentMatchIndex=0,currentMatchMode='sub',userCoords=null;
-let searches=0,filesLoaded=0,importing=false,progressHideTimer=null,activeNavIndex=0,veilTimer=null,guideSwitchTimer=null,scrollRaf=null,scrollLockUntil=0,savedScrollY=0;
-let actionResolver=null,mapperResolver=null,dbPromise=null,sharedParserWorker=null,workerSeq=0,progressRenderRaf=null,pendingProgress=null;
-const workerPending=new Map();
-let language=localStorage.getItem('meterLanguage')||'ar';
-let theme=localStorage.getItem('meterTheme')||'light';
-const $=id=>document.getElementById(id);
-const systemMedia=matchMedia('(prefers-color-scheme: dark)');
 
-try{recentSearches=JSON.parse(localStorage.getItem(RECENT_KEY)||'[]')||[];}catch(_){recentSearches=[];}
+const DB_NAME = 'MeterExplorerDB';
+const STORE = 'records';
+const META_STORE = 'fileMeta';
+const GUIDE_KEY = 'meterGuideSeen_v1';
+const RECENT_KEY = 'meterRecentSearches_v1';
+const LEARNED_ALIASES_KEY = 'meterLearnedAliases_v1';
+const RING_LEN = 157.08;
+const CHUNK_SIZE = 2500;
+const WORKER_BATCH_ROWS = 5000;
 
-const BASE_ALIASES={
- sub:['subno','subscriptionnumber','subscriptionno','subscription','contractaccount','accountnumber','accountno','contract','رقمالاشتراك','الاشتراك','رقمالحساب'],
- meter:['newmeternumber','meternumber','newmeter','meterno','meterid','serial','رقمالعداد','العدادالجديد','العداد'],
- ref:['trfno','flid','feeder','feedar','الموقع','location'],
- coord:['coordinates','coordinate','gps','latlng','الاحداثيات','الموقع'],
- lat:['lat','latitude','latitudecaptured','y','ycoordinates','ycoordinate','xcoordinates','xcoordinate','خطالعرض'],
- lon:['longt','lon','lng','longitude','longitudecaptured','x','ycoordinates','ycoordinate','خطالطول']
-};
+let records = [];
+let fileMeta = new Map();
+let fileCounts = new Map();
+let subIndex = new Map();
+let meterIndex = new Map();
+let refIndex = new Map();
+let recentSearches = [];
 
-function yieldFrame(){
- return new Promise(resolve=>{
-  if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>setTimeout(resolve,0));
-  else setTimeout(resolve,0);
- });
+let currentMatches = [];
+let currentMatchIndex = 0;
+let currentMatchMode = 'sub';
+let userCoords = null;
+
+let searches = 0;
+let filesLoaded = 0;
+let importing = false;
+let sharingImage = false;
+let progressHideTimer = null;
+let activeNavIndex = 0;
+let veilTimer = null;
+let guideSwitchTimer = null;
+let scrollRaf = null;
+let scrollLockUntil = 0;
+let savedScrollY = 0;
+
+let actionResolver = null;
+let mapperResolver = null;
+let dbPromise = null;
+let sharedParserWorker = null;
+let workerSeq = 0;
+let progressRenderRaf = null;
+let pendingProgress = null;
+const workerPending = new Map();
+
+let language = localStorage.getItem('meterLanguage') || 'ar';
+let theme = localStorage.getItem('meterTheme') || 'light';
+
+const $ = id => document.getElementById(id);
+const systemMedia = matchMedia('(prefers-color-scheme: dark)');
+
+try {
+  recentSearches = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]') || [];
+} catch (_) {
+  recentSearches = [];
 }
 
-const brandLogoSvg=`<svg viewBox="0 0 84 84" fill="none" aria-hidden="true">
+const BASE_ALIASES = {
+  sub: [
+    'subno', 'subscriptionnumber', 'subscriptionno', 'subscription',
+    'contractaccount', 'accountnumber', 'accountno', 'contract',
+    'رقمالاشتراك', 'الاشتراك', 'رقمالحساب'
+  ],
+  meter: [
+    'newmeternumber', 'meternumber', 'newmeter', 'meterno',
+    'meterid', 'serial', 'رقمالعداد', 'العدادالجديد', 'العداد'
+  ],
+  ref: [
+    'trfno', 'fl_id', 'flid', 'feeder', 'feedar', 'الموقع', 'location'
+  ],
+  coord: [
+    'coordinates', 'coordinate', 'gps', 'latlng', 'الاحداثيات', 'الموقع'
+  ],
+  lat: [
+    'lat', 'latitude', 'latitudecaptured', 'y',
+    'ycoordinates', 'ycoordinate', 'xcoordinates', 'xcoordinate', 'خطالعرض'
+  ],
+  lon: [
+    'longt', 'lon', 'lng', 'longitude', 'longitudecaptured', 'x',
+    'ycoordinates', 'ycoordinate', 'خطالطول'
+  ]
+};
+
+function yieldFrame() {
+  return new Promise(resolve => {
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => setTimeout(resolve, 0));
+    } else {
+      setTimeout(resolve, 0);
+    }
+  });
+}
+
+const brandLogoSvg = `<svg viewBox="0 0 84 84" fill="none" aria-hidden="true">
  <defs>
   <linearGradient id="mapLeft" x1="8" y1="22" x2="32" y2="68" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4987A4"/><stop offset="100%" stop-color="#1A435A"/></linearGradient>
   <linearGradient id="mapMid" x1="30" y1="18" x2="54" y2="68" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#D3EBF9"/></linearGradient>
@@ -844,1198 +912,1762 @@ const brandLogoSvg=`<svg viewBox="0 0 84 84" fill="none" aria-hidden="true">
  <circle cx="43" cy="29" r="7.2" fill="#FFFFFF"/><circle cx="43" cy="29" r="3.4" fill="#1A435A"/>
 </svg>`;
 
-const icoDefs=`<defs>
+const icoDefs = `<defs>
  <linearGradient id="duIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#D3EBF9"/></linearGradient>
  <linearGradient id="duMid" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7CB4CE"/><stop offset="100%" stop-color="#4987A4"/></linearGradient>
 </defs>`;
 
-const glyphs={
- search:`${icoDefs}<circle cx="10.8" cy="10.8" r="6.6" fill="url(#duIce)" fill-opacity=".42" stroke="currentColor" stroke-width="2.1"/><circle cx="10.8" cy="10.8" r="3.1" fill="#FFFFFF" fill-opacity=".85"/><path d="m15.7 15.7 4.8 4.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>`,
- arrow:`${icoDefs}<path d="M4 12h14.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="m13.5 6.8 5.2 5.2-5.2 5.2" fill="url(#duIce)" fill-opacity=".3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`,
- chevronLeft:`${icoDefs}<path d="m14.8 6.4-5.8 5.6 5.8 5.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`,
- chevronRight:`${icoDefs}<path d="m9.2 6.4 5.8 5.6-5.8 5.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`,
- x:`${icoDefs}<circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity=".14"/><path d="m8.2 8.2 7.6 7.6M15.8 8.2l-7.6 7.6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>`,
- check:`${icoDefs}<circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".18"/><path d="m6.8 12.4 3.6 3.7 7.1-7.5" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>`,
- copy:`${icoDefs}<rect x="9" y="8.8" width="10.6" height="11.2" rx="2.6" fill="url(#duMid)" fill-opacity=".45" stroke="currentColor" stroke-width="1.8"/><rect x="4.5" y="4" width="10.6" height="11.2" rx="2.6" fill="url(#duIce)" stroke="currentColor" stroke-width="1.8"/>`,
- files:`${icoDefs}<path d="M6.8 3.5h6.5l4.9 4.9V19a2 2 0 0 1-2 2H6.8a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z" fill="url(#duIce)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.2 3.5v5h5" fill="url(#duMid)" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 12.8h7.2M8.5 16.5h4.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>`,
- folder:`${icoDefs}<path d="M3.6 7.2A2.4 2.4 0 0 1 6 4.8h4.2l2 2.2H18a2.4 2.4 0 0 1 2.4 2.4v8.2a2.4 2.4 0 0 1-2.4 2.4H6a2.4 2.4 0 0 1-2.4-2.4V7.2Z" fill="url(#duMid)" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3.6 10.6h16.8v7a2.4 2.4 0 0 1-2.4 2.4H6a2.4 2.4 0 0 1-2.4-2.4v-7Z" fill="url(#duIce)" fill-opacity=".86"/>`,
- upload:`${icoDefs}<path d="M12 4v11.4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="m7.2 8.8 4.8-4.8 4.8 4.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="4.5" y="17.5" width="15" height="3" rx="1.5" fill="url(#duIce)" stroke="currentColor" stroke-width="1.4"/>`,
- trash:`${icoDefs}<path d="M4.5 7h15" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M9.2 7V4.8h5.6V7" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M6.8 7l.9 12.2a2 2 0 0 0 2 1.8h4.6a2 2 0 0 0 2-1.8L17.2 7" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10.5 11v6.2M13.5 11v6.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
- map:`${icoDefs}<path d="m3.6 7.2 5.6-2.5 5.6 2.5 5.6-2.5v13l-5.6 2.5-5.6-2.5-5.6 2.5v-13Z" fill="url(#duIce)" fill-opacity=".55" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.2 4.7v13m5.6-10.5v13" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="2.8" fill="#FFFFFF" stroke="currentColor" stroke-width="1.8"/>`,
- gps:`${icoDefs}<circle cx="12" cy="12" r="6.5" fill="url(#duIce)" fill-opacity=".4" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2.8v2.7M12 18.5v2.7M2.8 12h2.7M18.5 12h2.7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>`,
- home:`${icoDefs}<path d="M12 3.8 3.6 10.8a1.1 1.1 0 0 0 .7 1.9H6v6.8a1.6 1.6 0 0 0 1.6 1.6h2.6v-5.3h3.6v5.3h2.6a1.6 1.6 0 0 0 1.6-1.6v-6.8h1.7a1.1 1.1 0 0 0 .7-1.9L12 3.8Z" fill="url(#duIce)" fill-opacity=".85" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>`,
- settings:`${icoDefs}<circle cx="12" cy="12" r="7.5" fill="url(#duMid)" fill-opacity=".45" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.1" fill="#FFFFFF" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`,
- moon:`${icoDefs}<path d="M19.6 15.2A7.9 7.9 0 0 1 8.8 4.4a7.9 7.9 0 1 0 10.8 10.8Z" fill="url(#duIce)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>`,
- sun:`${icoDefs}<circle cx="12" cy="12" r="4.6" fill="url(#duIce)" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v2.4m0 13.6v2.4M4.8 4.8l1.7 1.7m11 11 1.7 1.7M2.8 12h2.4m13.6 0h2.4M4.8 19.2l1.7-1.7m11-11 1.7-1.7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>`,
- auto:`${icoDefs}<circle cx="12" cy="12" r="8.4" fill="url(#duIce)" stroke="currentColor" stroke-width="1.9"/><path d="M12 3.6a8.4 8.4 0 0 1 0 16.8V3.6Z" fill="currentColor"/>`,
- globe:`${icoDefs}<circle cx="12" cy="12" r="8.5" fill="url(#duIce)" fill-opacity=".45" stroke="currentColor" stroke-width="1.9"/><ellipse cx="12" cy="12" rx="4.2" ry="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M3.6 12h16.8M5.8 7.5h12.4M5.8 16.5h12.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`,
- book:`${icoDefs}<path d="M4.5 5.6A2.2 2.2 0 0 1 6.7 3.6H12v16.8H6.7a2.2 2.2 0 0 1-2.2-2.2V5.6Z" fill="url(#duIce)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19.5 5.6a2.2 2.2 0 0 0-2.2-2.2H12v16.8h5.3a2.2 2.2 0 0 0 2.2-2.2V5.6Z" fill="url(#duMid)" fill-opacity=".55" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>`
+const glyphs = {
+  search: `${icoDefs}<circle cx="10.8" cy="10.8" r="6.6" fill="url(#duIce)" fill-opacity=".42" stroke="currentColor" stroke-width="2.1"/><circle cx="10.8" cy="10.8" r="3.1" fill="#FFFFFF" fill-opacity=".85"/><path d="m15.7 15.7 4.8 4.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>`,
+  arrow: `${icoDefs}<path d="M4 12h14.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="m13.5 6.8 5.2 5.2-5.2 5.2" fill="url(#duIce)" fill-opacity=".3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  chevronLeft: `${icoDefs}<path d="m14.8 6.4-5.8 5.6 5.8 5.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  chevronRight: `${icoDefs}<path d="m9.2 6.4 5.8 5.6-5.8 5.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  x: `${icoDefs}<circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity=".14"/><path d="m8.2 8.2 7.6 7.6M15.8 8.2l-7.6 7.6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>`,
+  check: `${icoDefs}<circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".18"/><path d="m6.8 12.4 3.6 3.7 7.1-7.5" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>`,
+  copy: `${icoDefs}<rect x="9" y="8.8" width="10.6" height="11.2" rx="2.6" fill="url(#duMid)" fill-opacity=".45" stroke="currentColor" stroke-width="1.8"/><rect x="4.5" y="4" width="10.6" height="11.2" rx="2.6" fill="url(#duIce)" stroke="currentColor" stroke-width="1.8"/>`,
+  share: `${icoDefs}<circle cx="18" cy="5.5" r="2.6" fill="url(#duIce)" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.6" fill="url(#duIce)" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18.5" r="2.6" fill="url(#duMid)" stroke="currentColor" stroke-width="1.8"/><path d="m8.4 10.7 7.2-3.9M8.4 13.3l7.2 3.9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+  files: `${icoDefs}<path d="M6.8 3.5h6.5l4.9 4.9V19a2 2 0 0 1-2 2H6.8a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z" fill="url(#duIce)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.2 3.5v5h5" fill="url(#duMid)" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 12.8h7.2M8.5 16.5h4.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>`,
+  folder: `${icoDefs}<path d="M3.6 7.2A2.4 2.4 0 0 1 6 4.8h4.2l2 2.2H18a2.4 2.4 0 0 1 2.4 2.4v8.2a2.4 2.4 0 0 1-2.4 2.4H6a2.4 2.4 0 0 1-2.4-2.4V7.2Z" fill="url(#duMid)" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3.6 10.6h16.8v7a2.4 2.4 0 0 1-2.4 2.4H6a2.4 2.4 0 0 1-2.4-2.4v-7Z" fill="url(#duIce)" fill-opacity=".86"/>`,
+  upload: `${icoDefs}<path d="M12 4v11.4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="m7.2 8.8 4.8-4.8 4.8 4.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="4.5" y="17.5" width="15" height="3" rx="1.5" fill="url(#duIce)" stroke="currentColor" stroke-width="1.4"/>`,
+  trash: `${icoDefs}<path d="M4.5 7h15" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M9.2 7V4.8h5.6V7" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M6.8 7l.9 12.2a2 2 0 0 0 2 1.8h4.6a2 2 0 0 0 2-1.8L17.2 7" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10.5 11v6.2M13.5 11v6.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+  map: `${icoDefs}<path d="m3.6 7.2 5.6-2.5 5.6 2.5 5.6-2.5v13l-5.6 2.5-5.6-2.5-5.6 2.5v-13Z" fill="url(#duIce)" fill-opacity=".55" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.2 4.7v13m5.6-10.5v13" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="2.8" fill="#FFFFFF" stroke="currentColor" stroke-width="1.8"/>`,
+  gps: `${icoDefs}<circle cx="12" cy="12" r="6.5" fill="url(#duIce)" fill-opacity=".4" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2.8v2.7M12 18.5v2.7M2.8 12h2.7M18.5 12h2.7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>`,
+  home: `${icoDefs}<path d="M12 3.8 3.6 10.8a1.1 1.1 0 0 0 .7 1.9H6v6.8a1.6 1.6 0 0 0 1.6 1.6h2.6v-5.3h3.6v5.3h2.6a1.6 1.6 0 0 0 1.6-1.6v-6.8h1.7a1.1 1.1 0 0 0 .7-1.9L12 3.8Z" fill="url(#duIce)" fill-opacity=".85" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>`,
+  settings: `${icoDefs}<circle cx="12" cy="12" r="7.5" fill="url(#duMid)" fill-opacity=".45" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.1" fill="#FFFFFF" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`,
+  moon: `${icoDefs}<path d="M19.6 15.2A7.9 7.9 0 0 1 8.8 4.4a7.9 7.9 0 1 0 10.8 10.8Z" fill="url(#duIce)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>`,
+  sun: `${icoDefs}<circle cx="12" cy="12" r="4.6" fill="url(#duIce)" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v2.4m0 13.6v2.4M4.8 4.8l1.7 1.7m11 11 1.7 1.7M2.8 12h2.4m13.6 0h2.4M4.8 19.2l1.7-1.7m11-11 1.7-1.7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>`,
+  auto: `${icoDefs}<circle cx="12" cy="12" r="8.4" fill="url(#duIce)" stroke="currentColor" stroke-width="1.9"/><path d="M12 3.6a8.4 8.4 0 0 1 0 16.8V3.6Z" fill="currentColor"/>`,
+  globe: `${icoDefs}<circle cx="12" cy="12" r="8.5" fill="url(#duIce)" fill-opacity=".45" stroke="currentColor" stroke-width="1.9"/><ellipse cx="12" cy="12" rx="4.2" ry="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M3.6 12h16.8M5.8 7.5h12.4M5.8 16.5h12.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`,
+  book: `${icoDefs}<path d="M4.5 5.6A2.2 2.2 0 0 1 6.7 3.6H12v16.8H6.7a2.2 2.2 0 0 1-2.2-2.2V5.6Z" fill="url(#duIce)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19.5 5.6a2.2 2.2 0 0 0-2.2-2.2H12v16.8h5.3a2.2 2.2 0 0 0 2.2-2.2V5.6Z" fill="url(#duMid)" fill-opacity=".55" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>`
 };
 
-function makeGlassIcon(key,extraClass=''){const g=glyphs[key]||glyphs.files;return `<span class="g-ico ${extraClass}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">${g}</svg></span>`;}
-function putIcon(id,key,extraClass=''){const el=$(id);if(el)el.innerHTML=makeGlassIcon(key,extraClass);}
-function putRingIcon(id,key){const el=$(id);if(el)el.innerHTML=`<svg viewBox="0 0 24 24" fill="none">${glyphs[key]||glyphs.files}</svg>`;}
-
-if($('brandIcon'))$('brandIcon').innerHTML=brandLogoSvg;
-putRingIcon('filesRingIcon','folder');putRingIcon('recordsRingIcon','files');putRingIcon('searchesRingIcon','search');
-['searchIcon:search:sm glow','glassIcon:search:sm','stickyGlassIcon:search:sm','searchBtnIcon:search:sm',
- 'clearIcon:x:sm','folderIcon:folder:sm glow','uploadIcon:upload:sm','deleteIcon:trash:sm',
- 'resultIcon:files:sm glow','gpsIcon:gps:sm','mapIcon:map:sm','mapArrowIcon:arrow:sm',
- 'emptyIcon:search:lg glow','homeNavIcon:home:sm','searchNavIcon:search:sm','filesNavIcon:files:sm',
- 'settingsNavIcon:settings:sm','settingsTitleIcon:settings:sm glow','closeSettings:x:sm',
- 'closeActionModal:x:sm','closeMapperModal:x:sm','closeGuide:x:sm','guideBtnIcon:book:sm','guideTitleIcon:book:sm glow','progressFileIcon:files:sm glow',
- 'lightModeIcon:sun:sm','darkModeIcon:moon:sm','systemModeIcon:auto:sm',
- 'arabicModeIcon:globe:sm','englishModeIcon:globe:sm','checkBtnIcon:check:sm',
- 'prevIcon:chevronRight:sm','nextIcon:chevronLeft:sm'
-].forEach(x=>{const [id,key,cls]=x.split(':');putIcon(id,key,cls||'');});
-document.querySelectorAll('.copy-ico').forEach(el=>{el.innerHTML=makeGlassIcon('copy','sm');});
-
-function attachPressEffects(){
- const selector='.btn,.icon-btn,.nav,.stat,.segmented button,.file-del-btn,.jump-btn,.filelabel,.recent-chip,.pager-btn,.collapse-btn,.mini-action';
- document.querySelectorAll(selector).forEach(el=>{
-  if(el.dataset.pressBound)return;
-  el.dataset.pressBound='1';
-  el.classList.add('press-fx');
-  el.addEventListener('pointerdown',e=>{
-   if(el.disabled)return;
-   const r=el.getBoundingClientRect(),x=e.clientX?e.clientX-r.left:r.width/2,y=e.clientY?e.clientY-r.top:r.height/2,sz=Math.max(r.width,r.height,64);
-   el.style.setProperty('--px',x+'px');el.style.setProperty('--py',y+'px');el.style.setProperty('--ps',sz+'px');
-   el.classList.remove('is-down');void el.offsetWidth;el.classList.add('is-down');
-   const wave=document.createElement('span');wave.className='press-wave';el.appendChild(wave);wave.addEventListener('animationend',()=>wave.remove(),{once:true});
-  });
-  const end=()=>el.classList.remove('is-down');
-  el.addEventListener('pointerup',end);el.addEventListener('pointerleave',end);el.addEventListener('pointercancel',end);
- });
+function makeGlassIcon(key, extraClass = '') {
+  const g = glyphs[key] || glyphs.files;
+  return `<span class="g-ico ${extraClass}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">${g}</svg></span>`;
+}
+function putIcon(id, key, extraClass = '') {
+  const el = $(id);
+  if (el) el.innerHTML = makeGlassIcon(key, extraClass);
+}
+function putRingIcon(id, key) {
+  const el = $(id);
+  if (el) el.innerHTML = `<svg viewBox="0 0 24 24" fill="none">${glyphs[key] || glyphs.files}</svg>`;
 }
 
-function setTopProgress(pct,active){
- const wrap=$('topProgress'),bar=$('topProgressBar');
- if(!wrap||!bar)return;
- wrap.classList.toggle('active',Boolean(active));
- bar.style.width=Math.max(0,Math.min(100,pct||0))+'%';
-}
-function triggerRouteVeil(originEl){
- const veil=$('routeVeil');
- if(!veil||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- if(originEl){const r=originEl.getBoundingClientRect();veil.style.setProperty('--vx',((r.left+r.width/2)/window.innerWidth*100).toFixed(1)+'%');veil.style.setProperty('--vy',((r.top+r.height/2)/window.innerHeight*100).toFixed(1)+'%');}
- clearTimeout(veilTimer);veil.classList.add('active');veilTimer=setTimeout(()=>veil.classList.remove('active'),260);
-}
-function easeInOutCubic(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
-function smoothScrollToY(targetY,duration=540){
- if(scrollRaf)cancelAnimationFrame(scrollRaf);
- const startY=window.scrollY,delta=targetY-startY;
- if(matchMedia('(prefers-reduced-motion:reduce)').matches||Math.abs(delta)<2){window.scrollTo(0,targetY);return;}
- scrollLockUntil=performance.now()+duration+140;
- const startTime=performance.now();
- function step(now){
-  const p=Math.min(1,(now-startTime)/duration);
-  window.scrollTo(0,startY+delta*easeInOutCubic(p));
-  if(p<1)scrollRaf=requestAnimationFrame(step);else scrollRaf=null;
- }
- scrollRaf=requestAnimationFrame(step);
-}
-function animateSectionTransition(id,originEl,focusInput=false){
- const el=$(id);if(!el)return;
- triggerRouteVeil(originEl);
- const targetY=id==='home'?0:Math.max(0,el.getBoundingClientRect().top+window.scrollY-(window.innerWidth<=900?18:24));
- smoothScrollToY(targetY,520);
- el.classList.remove('section-transition','section-pulse');void el.offsetWidth;el.classList.add('section-transition','section-pulse');
- setTimeout(()=>el.classList.remove('section-transition','section-pulse'),960);
- if(focusInput)setTimeout(()=>$('subscription').focus({preventScroll:true}),420);
-}
-function syncNavIndicator(index=activeNavIndex){
- const nav=$('navIndicator'),bar=document.querySelector('.bottom');
- if(!nav||!bar||getComputedStyle(bar).display==='none')return;
- const buttons=Array.from(bar.querySelectorAll('.nav')),target=buttons[index]||buttons[0];
- if(!target)return;
- nav.style.width=`${target.offsetWidth}px`;nav.style.transform=`translate3d(${target.offsetLeft}px,0,0)`;
-}
-function setRingProgress(ringEl,ratio){
- const p=Math.max(0,Math.min(1,Number(ratio)||0));
- if(ringEl)ringEl.style.strokeDashoffset=(RING_LEN*(1-p)).toFixed(2);
-}
+if ($('brandIcon')) $('brandIcon').innerHTML = brandLogoSvg;
+putRingIcon('filesRingIcon', 'folder');
+putRingIcon('recordsRingIcon', 'files');
+putRingIcon('searchesRingIcon', 'search');
 
-function norm(v){return String(v??'').trim().toLowerCase().replace(/[\s_\-ـ:：()（）{}.,/\\]+/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');}
-function digits(v){return String(v??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳٤٥٦٧٨٩'.indexOf(d));}
-function appendItems(target,source){for(let i=0;i<source.length;i++)target.push(source[i]);}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-
-function loadAliases(){
- const learned={sub:[],meter:[],ref:[],coord:[],lat:[],lon:[]};
- try{
-  const raw=JSON.parse(localStorage.getItem(LEARNED_ALIASES_KEY)||'{}');
-  for(const k of Object.keys(learned))if(Array.isArray(raw[k]))learned[k]=raw[k];
- }catch(_){}
- const merged={};
- for(const k of Object.keys(BASE_ALIASES)){
-  merged[k]=Array.from(new Set([...BASE_ALIASES[k],...(learned[k]||[])]));
- }
- return {merged,learned};
-}
-function learnHeaderAlias(kind,headerText){
- const nh=norm(headerText);
- if(!nh||!BASE_ALIASES[kind])return;
- const {merged,learned}=loadAliases();
- if(merged[kind].includes(nh))return;
- learned[kind].push(nh);
- try{localStorage.setItem(LEARNED_ALIASES_KEY,JSON.stringify(learned));}catch(_){}
-}
-
-function parseGeoValue(raw,axis='any'){
- const s=String(raw??'').trim()
-  .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
-  .replace(/[۰-۹]/g,d=>'۰۱۲۳٤٥٦٧٨٩'.indexOf(d))
-  .replace(/\u00a0/g,' ').trim();
- if(!s)return {val:NaN,hemi:''};
- const hemiMatch=s.match(/[NnSsEeWw]/);
- const hemi=hemiMatch?hemiMatch[0].toUpperCase():'';
- const sign=(hemi==='S'||hemi==='W'||s.startsWith('-'))?-1:1;
- const cleaned=s.replace(/[NnSsEeWw°'"،]/g,' ').replace(/\s+/g,' ').trim();
- const parts=cleaned.split(/[\s.]+/).filter(Boolean);
- if(parts.length>=3&&/^\d+$/.test(parts[0])&&/^\d+$/.test(parts[1])){
-  const deg=Number(parts[0]),min=Number(`${parts[1]}.${parts.slice(2).join('')}`);
-  if(Number.isFinite(deg)&&Number.isFinite(min)&&min<60)return {val:sign*(deg+min/60),hemi};
- }
- if(parts.length===2&&/^\d+$/.test(parts[0])){
-  const deg=Number(parts[0]),min=Number(parts[1]);
-  if(Number.isFinite(deg)&&Number.isFinite(min)&&min<60&&axis!=='decimal')return {val:sign*(deg+min/60),hemi};
- }
- const num=Number(cleaned.replace(/[^\d.-]/g,''));
- return {val:Number.isFinite(num)?sign*Math.abs(num):NaN,hemi};
-}
-function normalizeLatLon(rawLat,rawLon){
- const p1=parseGeoValue(rawLat);
- const p2=parseGeoValue(rawLon);
- if(!Number.isFinite(p1.val)||!Number.isFinite(p2.val))return '';
- let lat=p1.val,lon=p2.val;
- if((p1.hemi==='E'||p1.hemi==='W')&&(p2.hemi==='N'||p2.hemi==='S')){lat=p2.val;lon=p1.val;}
- else if(Math.abs(lat)>90&&Math.abs(lon)<=90){[lat,lon]=[lon,lat];}
- else if(lat>=39&&lat<=56&&lon>=16&&lon<=33){[lat,lon]=[lon,lat];}
- if(Math.abs(lat)<=90&&Math.abs(lon)<=180)return `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
- return '';
-}
-function parseCoordPair(raw){
- const s=String(raw??'').trim().replace(/[،;|\s]+/g,',');
- const m=s.match(/^(-?\d{1,3}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)$/);
- if(!m)return '';
- return normalizeLatLon(m[1],m[2]);
-}
-
-function matchHeaders(headers,aliasesMap){
- const nhs=(headers||[]).map(norm);
- const findByKind=kind=>{
-  const aliases=aliasesMap[kind]||[];
-  for(const alias of aliases){const i=nhs.findIndex(h=>h===alias);if(i>=0)return i;}
-  for(const alias of aliases){const i=nhs.findIndex(h=>h.includes(alias));if(i>=0)return i;}
-  return -1;
- };
- return {sub:findByKind('sub'),meter:findByKind('meter'),ref:findByKind('ref'),coord:findByKind('coord'),lat:findByKind('lat'),lon:findByKind('lon')};
-}
-
-function rowsToRecordsWithAliases(rows,fileName,sheetName,aliasesMap,savedMapping=null){
- if(!rows||!rows.length)return {records:[],headers:[],headerIndex:0,mapping:{},needsMapping:false};
- let headerIndex=0,best=-1;
- for(let i=0;i<Math.min(rows.length,25);i++){
-  const m=matchHeaders(rows[i]||[],aliasesMap);
-  const score=(m.sub>=0?4:0)+(m.meter>=0?3:0)+(m.ref>=0?2:0)+((m.lat>=0&&m.lon>=0)?3:0)+(m.coord>=0?2:0);
-  if(score>best){best=score;headerIndex=i;}
- }
- const headers=(rows[headerIndex]||[]).map((h,i)=>String(h??'').trim()||`Col ${i+1}`);
- const auto=matchHeaders(headers,aliasesMap);
- const mapping={
-  sub:savedMapping?.sub!==undefined?savedMapping.sub:auto.sub,
-  meter:savedMapping?.meter!==undefined?savedMapping.meter:auto.meter,
-  ref:savedMapping?.ref!==undefined?savedMapping.ref:auto.ref,
-  coord:savedMapping?.coord!==undefined?savedMapping.coord:auto.coord,
-  lat:savedMapping?.lat!==undefined?savedMapping.lat:auto.lat,
-  lon:savedMapping?.lon!==undefined?savedMapping.lon:auto.lon
- };
- if(mapping.sub<0&&mapping.meter<0&&mapping.ref<0){
-  return {records:[],headers,headerIndex,mapping,needsMapping:true};
- }
- const out=[];
- for(let i=headerIndex+1;i<rows.length;i++){
-  const r=rows[i]||[];
-  const sub=mapping.sub>=0?String(r[mapping.sub]??'').trim():'';
-  const meter=mapping.meter>=0?String(r[mapping.meter]??'').trim():'';
-  const ref=mapping.ref>=0?String(r[mapping.ref]??'').trim():'';
-  const keyVal=sub||meter||ref;
-  if(!keyVal)continue;
-  let coordinates='';
-  if(mapping.lat>=0&&mapping.lon>=0){coordinates=normalizeLatLon(r[mapping.lat],r[mapping.lon]);}
-  else if(mapping.coord>=0){coordinates=parseCoordPair(r[mapping.coord])||String(r[mapping.coord]??'').trim();}
-  out.push({subscription:keyVal,meter,ref,coordinates,_file:fileName,_sheet:sheetName});
- }
- return {records:out,headers,headerIndex,mapping,needsMapping:false};
-}
-
-function getParserWorker(){
- if(typeof Worker==='undefined')return null;
- if(sharedParserWorker)return sharedParserWorker;
- const code=`
-  const BASE=${JSON.stringify(BASE_ALIASES)};
-  const norm=v=>String(v??'').trim().toLowerCase().replace(/[\\s_\\-ـ:：()（）{}.,/\\\\]+/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
-  const digits=v=>String(v??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳٤٥٦٧٨٩'.indexOf(d));
-  function parseGeoValue(raw,axis){
-   const s=String(raw??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳٤٥٦٧٨٩'.indexOf(d)).replace(/\\u00a0/g,' ').trim();
-   if(!s)return {val:NaN,hemi:''};
-   const hemiMatch=s.match(/[NnSsEeWw]/);
-   const hemi=hemiMatch?hemiMatch[0].toUpperCase():'';
-   const sign=(hemi==='S'||hemi==='W'||s.startsWith('-'))?-1:1;
-   const cleaned=s.replace(/[NnSsEeWw°'"،]/g,' ').replace(/\\s+/g,' ').trim();
-   const parts=cleaned.split(/[\\s.]+/).filter(Boolean);
-   if(parts.length>=3&&/^\\d+$/.test(parts[0])&&/^\\d+$/.test(parts[1])){
-    const deg=Number(parts[0]),min=Number(parts[1]+'.'+parts.slice(2).join(''));
-    if(Number.isFinite(deg)&&Number.isFinite(min)&&min<60)return {val:sign*(deg+min/60),hemi};
-   }
-   if(parts.length===2&&/^\\d+$/.test(parts[0])){
-    const deg=Number(parts[0]),min=Number(parts[1]);
-    if(Number.isFinite(deg)&&Number.isFinite(min)&&min<60&&axis!=='decimal')return {val:sign*(deg+min/60),hemi};
-   }
-   const num=Number(cleaned.replace(/[^\\d.-]/g,''));
-   return {val:Number.isFinite(num)?sign*Math.abs(num):NaN,hemi};
-  }
-  function normalizeLatLon(rawLat,rawLon){
-   const p1=parseGeoValue(rawLat);
-   const p2=parseGeoValue(rawLon);
-   if(!Number.isFinite(p1.val)||!Number.isFinite(p2.val))return '';
-   let lat=p1.val,lon=p2.val;
-   if((p1.hemi==='E'||p1.hemi==='W')&&(p2.hemi==='N'||p2.hemi==='S')){lat=p2.val;lon=p1.val;}
-   else if(Math.abs(lat)>90&&Math.abs(lon)<=90){[lat,lon]=[lon,lat];}
-   else if(lat>=39&&lat<=56&&lon>=16&&lon<=33){[lat,lon]=[lon,lat];}
-   if(Math.abs(lat)<=90&&Math.abs(lon)<=180)return lat.toFixed(6)+', '+lon.toFixed(6);
-   return '';
-  }
-  function parseCoordPair(raw){
-   const s=String(raw??'').trim().replace(/[،;|\\s]+/g,',');
-   const m=s.match(/^(-?\\d{1,3}(?:\\.\\d+)?),(-?\\d{1,3}(?:\\.\\d+)?)$/);
-   if(!m)return '';
-   return normalizeLatLon(m[1],m[2]);
-  }
-  function matchHeaders(headers,aliasesMap){
-   const nhs=(headers||[]).map(norm);
-   const findByKind=kind=>{
-    const aliases=aliasesMap[kind]||[];
-    for(const alias of aliases){const i=nhs.findIndex(h=>h===alias);if(i>=0)return i;}
-    for(const alias of aliases){const i=nhs.findIndex(h=>h.includes(alias));if(i>=0)return i;}
-    return -1;
-   };
-   return {sub:findByKind('sub'),meter:findByKind('meter'),ref:findByKind('ref'),coord:findByKind('coord'),lat:findByKind('lat'),lon:findByKind('lon')};
-  }
-  function parseRows(rows,fileName,sheetName,aliasesMap,savedMapping){
-   if(!rows||!rows.length)return {records:[],headers:[],headerIndex:0,mapping:{},needsMapping:false};
-   const mapObj=aliasesMap||BASE;
-   let headerIndex=0,best=-1;
-   for(let i=0;i<Math.min(rows.length,25);i++){
-    const m=matchHeaders(rows[i]||[],mapObj);
-    const score=(m.sub>=0?4:0)+(m.meter>=0?3:0)+(m.ref>=0?2:0)+((m.lat>=0&&m.lon>=0)?3:0)+(m.coord>=0?2:0);
-    if(score>best){best=score;headerIndex=i;}
-   }
-   const headers=(rows[headerIndex]||[]).map((h,i)=>String(h??'').trim()||('Col '+(i+1)));
-   const auto=matchHeaders(headers,mapObj);
-   const mapping={
-    sub:savedMapping?.sub!==undefined?savedMapping.sub:auto.sub,
-    meter:savedMapping?.meter!==undefined?savedMapping.meter:auto.meter,
-    ref:savedMapping?.ref!==undefined?savedMapping.ref:auto.ref,
-    coord:savedMapping?.coord!==undefined?savedMapping.coord:auto.coord,
-    lat:savedMapping?.lat!==undefined?savedMapping.lat:auto.lat,
-    lon:savedMapping?.lon!==undefined?savedMapping.lon:auto.lon
-   };
-   if(mapping.sub<0&&mapping.meter<0&&mapping.ref<0){
-    return {records:[],headers,headerIndex,mapping,needsMapping:true};
-   }
-   const out=[];
-   for(let i=headerIndex+1;i<rows.length;i++){
-    const r=rows[i]||[];
-    const sub=mapping.sub>=0?String(r[mapping.sub]??'').trim():'';
-    const meter=mapping.meter>=0?String(r[mapping.meter]??'').trim():'';
-    const ref=mapping.ref>=0?String(r[mapping.ref]??'').trim():'';
-    const keyVal=sub||meter||ref;
-    if(!keyVal)continue;
-    let coordinates='';
-    if(mapping.lat>=0&&mapping.lon>=0)coordinates=normalizeLatLon(r[mapping.lat],r[mapping.lon]);
-    else if(mapping.coord>=0)coordinates=parseCoordPair(r[mapping.coord])||String(r[mapping.coord]??'').trim();
-    out.push({subscription:keyVal,meter,ref,coordinates,_file:fileName,_sheet:sheetName});
-   }
-   return {records:out,headers,headerIndex,mapping,needsMapping:false};
-  }
-  function splitCsvLine(line,sep){
-   const res=[];let cur='',inQ=false;
-   for(let i=0;i<line.length;i++){
-    const ch=line[i];
-    if(ch==='"'){inQ=!inQ;continue;}
-    if(ch===sep&&!inQ){res.push(cur.trim());cur='';continue;}
-    cur+=ch;
-   }
-   res.push(cur.trim());return res;
-  }
-  self.onmessage=function(e){
-   const {id,mode,payload,fileName,sheetName,aliasesMap,savedMapping}=e.data;
-   try{
-    let rows=payload;
-    if(mode==='csv'){
-     const lines=String(payload||'').split(/\\r?\\n/).filter(Boolean);
-     const sep=(lines[0]||'').includes(';')?';':((lines[0]||'').includes('\\t')?'\\t':',');
-     rows=lines.map(l=>splitCsvLine(l,sep));
-    }
-    self.postMessage({id,result:parseRows(rows,fileName,sheetName,aliasesMap,savedMapping)});
-   }catch(_){self.postMessage({id,result:{records:[],headers:[],mapping:{},needsMapping:false}});}
-  };`;
- const url=URL.createObjectURL(new Blob([code],{type:'application/javascript'}));
- sharedParserWorker=new Worker(url);
- URL.revokeObjectURL(url);
- sharedParserWorker.onmessage=e=>{
-  const {id,result}=e.data||{};
-  const fn=workerPending.get(id);
-  if(fn){workerPending.delete(id);fn(result||{records:[],headers:[],mapping:{},needsMapping:false});}
- };
- sharedParserWorker.onerror=()=>{
-  workerPending.forEach(fn=>fn({records:[],headers:[],mapping:{},needsMapping:false}));
-  workerPending.clear();
-  sharedParserWorker=null;
- };
- return sharedParserWorker;
-}
-
-function runParserWorker(mode,payload,fileName,sheetName,savedMapping=null){
- const {merged}=loadAliases();
- const w=getParserWorker();
- if(!w){
-  let rows=payload;
-  if(mode==='csv'){
-   const lines=String(payload||'').split(/\r?\n/).filter(Boolean);
-   const sep=(lines[0]||'').includes(';')?';':((lines[0]||'').includes('\t')?'\t':',');
-   rows=lines.map(l=>l.split(sep).map(x=>x.trim()));
-  }
-  return Promise.resolve(rowsToRecordsWithAliases(rows,fileName,sheetName,merged,savedMapping));
- }
- const id=++workerSeq;
- return new Promise(resolve=>{
-  workerPending.set(id,resolve);
-  w.postMessage({id,mode,payload,fileName,sheetName,aliasesMap:merged,savedMapping});
- });
-}
-
-function openMapperModal(fileName,sheetName,headers){
- return new Promise(resolve=>{
-  mapperResolver=resolve;
-  $('mapperDesc').textContent=`${fileName} (${sheetName}) — اختر الأعمدة المناسبة وسيتم حفظها تلقائياً للملفات المشابهة.`;
-  const opts=['<option value="-1">— غير متوفر —</option>'].concat(
-   headers.map((h,i)=>`<option value="${i}">${escapeHtml(h)}</option>`)
-  ).join('');
-  ['mapSub','mapMeter','mapRef','mapLat','mapLon'].forEach(id=>{$(id).innerHTML=opts;});
-  $('mapSub').value='0';
-  lockScroll();
-  $('mapperModal').classList.add('open');
- });
-}
-function closeMapperModal(val){
- $('mapperModal').classList.remove('open');
- unlockScroll();
- const r=mapperResolver;mapperResolver=null;
- if(r)r(val);
-}
-$('closeMapperModal').addEventListener('click',()=>closeMapperModal(null));
-$('cancelMapperModal').addEventListener('click',()=>closeMapperModal(null));
-$('mapperModal').addEventListener('click',e=>{if(e.target===$('mapperModal'))closeMapperModal(null);});
-$('confirmMapperModal').addEventListener('click',()=>{
- closeMapperModal({
-  sub:Number($('mapSub').value),
-  meter:Number($('mapMeter').value),
-  ref:Number($('mapRef').value),
-  lat:Number($('mapLat').value),
-  lon:Number($('mapLon').value),
-  coord:-1
- });
+[
+  'searchIcon:search:sm glow', 'glassIcon:search:sm', 'stickyGlassIcon:search:sm', 'searchBtnIcon:search:sm',
+  'clearIcon:x:sm', 'folderIcon:folder:sm glow', 'uploadIcon:upload:sm', 'deleteIcon:trash:sm',
+  'resultIcon:files:sm glow', 'gpsIcon:gps:sm', 'mapIcon:map:sm', 'mapArrowIcon:arrow:sm',
+  'emptyIcon:search:lg glow', 'homeNavIcon:home:sm', 'searchNavIcon:search:sm', 'filesNavIcon:files:sm',
+  'settingsNavIcon:settings:sm', 'settingsTitleIcon:settings:sm glow', 'closeSettings:x:sm',
+  'closeActionModal:x:sm', 'closeMapperModal:x:sm', 'closeGuide:x:sm', 'guideBtnIcon:book:sm',
+  'guideTitleIcon:book:sm glow', 'progressFileIcon:files:sm glow', 'lightModeIcon:sun:sm',
+  'darkModeIcon:moon:sm', 'systemModeIcon:auto:sm', 'arabicModeIcon:globe:sm', 'englishModeIcon:globe:sm',
+  'checkBtnIcon:check:sm', 'prevIcon:chevronRight:sm', 'nextIcon:chevronLeft:sm', 'shareWaIcon:share:sm'
+].forEach(x => {
+  const [id, key, cls] = x.split(':');
+  putIcon(id, key, cls || '');
+});
+document.querySelectorAll('.copy-ico').forEach(el => {
+  el.innerHTML = makeGlassIcon('copy', 'sm');
 });
 
-function learnFromMapping(headers,mapping){
- if(!mapping)return;
- if(mapping.sub>=0&&headers[mapping.sub])learnHeaderAlias('sub',headers[mapping.sub]);
- if(mapping.meter>=0&&headers[mapping.meter])learnHeaderAlias('meter',headers[mapping.meter]);
- if(mapping.ref>=0&&headers[mapping.ref])learnHeaderAlias('ref',headers[mapping.ref]);
- if(mapping.lat>=0&&headers[mapping.lat])learnHeaderAlias('lat',headers[mapping.lat]);
- if(mapping.lon>=0&&headers[mapping.lon])learnHeaderAlias('lon',headers[mapping.lon]);
-}
-
-async function rebuildIndexChunked(onRatio){
- const nextSub=new Map(),nextMeter=new Map(),nextRef=new Map(),nextCounts=new Map();
- const total=records.length||1;
- const chunk=8000;
- for(let i=0;i<records.length;i++){
-  const r=records[i];
-  if(r._file)nextCounts.set(r._file,(nextCounts.get(r._file)||0)+1);
-  const meta=fileMeta.get(r._file);
-  if(meta&&meta.hidden)continue;
-  const sk=digits(r.subscription).trim();
-  if(sk){let arr=nextSub.get(sk);if(!arr){arr=[];nextSub.set(sk,arr);}arr.push(r);}
-  const mk=digits(r.meter).trim();
-  if(mk){let arr=nextMeter.get(mk);if(!arr){arr=[];nextMeter.set(mk,arr);}arr.push(r);}
-  const rk=norm(r.ref).trim();
-  if(rk){let arr=nextRef.get(rk);if(!arr){arr=[];nextRef.set(rk,arr);}arr.push(r);}
-  const rkd=digits(r.ref).trim();
-  if(rkd&&rkd!==rk){let arr=nextRef.get(rkd);if(!arr){arr=[];nextRef.set(rkd,arr);}arr.push(r);}
-  if(i>0&&i%chunk===0){
-   if(onRatio)onRatio(i/total);
-   await yieldFrame();
-  }
- }
- if(onRatio)onRatio(1);
- subIndex=nextSub;meterIndex=nextMeter;refIndex=nextRef;fileCounts=nextCounts;
-}
-
-function openDB(){
- if(dbPromise)return dbPromise;
- dbPromise=new Promise((resolve,reject)=>{
-  const r=indexedDB.open(DB_NAME,3);
-  r.onupgradeneeded=()=>{
-   const db=r.result;
-   let store;
-   if(!db.objectStoreNames.contains(STORE))store=db.createObjectStore(STORE,{keyPath:'_key'});
-   else store=r.transaction.objectStore(STORE);
-   if(!store.indexNames.contains('by_file'))store.createIndex('by_file','_file',{unique:false});
-   if(!db.objectStoreNames.contains(META_STORE))db.createObjectStore(META_STORE,{keyPath:'file'});
-  };
-  r.onsuccess=()=>{
-   const db=r.result;
-   db.onversionchange=()=>{db.close();dbPromise=null;};
-   resolve(db);
-  };
-  r.onerror=()=>{dbPromise=null;reject(r.error);};
- });
- return dbPromise;
-}
-
-function deleteStoreByFile(store,fileName){
- return new Promise((resolve,reject)=>{
-  const idx=store.index('by_file');
-  const range=IDBKeyRange.only(fileName);
-  const req=idx.openCursor(range);
-  req.onsuccess=e=>{
-   const cursor=e.target.result;
-   if(cursor){cursor.delete();cursor.continue();}
-   else resolve();
-  };
-  req.onerror=()=>reject(req.error);
- });
-}
-
-async function saveRecordsForFiles(affectedFiles,recordsByFile,onChunkProgress){
- const db=await openDB();
- const files=Array.from(affectedFiles||[]);
- const now=Date.now();
- const totalChunks=files.reduce((acc,f)=>acc+Math.max(1,Math.ceil((recordsByFile.get(f)?.length||0)/CHUNK_SIZE)),0)||1;
- let doneChunks=0;
-
- for(const f of files){
-  const rows=recordsByFile.get(f)||[];
-  await new Promise((resolve,reject)=>{
-   const tx=db.transaction([STORE,META_STORE],'readwrite');
-   const s=tx.objectStore(STORE);
-   const m=tx.objectStore(META_STORE);
-   const meta=fileMeta.get(f);
-   if(meta)m.put({file:f,...meta});
-   deleteStoreByFile(s,f).then(()=>{
-    const chunks=Math.max(1,Math.ceil(rows.length/CHUNK_SIZE));
-    for(let i=0,c=0;i<rows.length;i+=CHUNK_SIZE,c++){
-     s.put({_key:`${f}#${c}#${now}`,_file:f,rows:rows.slice(i,i+CHUNK_SIZE)});
-    }
-    doneChunks+=chunks;
-    if(onChunkProgress)onChunkProgress(Math.min(doneChunks,totalChunks),totalChunks,f);
-   },reject);
-   tx.oncomplete=resolve;
-   tx.onerror=()=>reject(tx.error);
-   tx.onabort=()=>reject(tx.error||new Error('Abort'));
+function attachPressEffects() {
+  const selector = '.btn,.icon-btn,.nav,.stat,.segmented button,.file-del-btn,.jump-btn,.filelabel,.recent-chip,.pager-btn,.collapse-btn,.mini-action';
+  document.querySelectorAll(selector).forEach(el => {
+    if (el.dataset.pressBound) return;
+    el.dataset.pressBound = '1';
+    el.classList.add('press-fx');
+    el.addEventListener('pointerdown', e => {
+      if (el.disabled) return;
+      const r = el.getBoundingClientRect();
+      const x = e.clientX ? e.clientX - r.left : r.width / 2;
+      const y = e.clientY ? e.clientY - r.top : r.height / 2;
+      const sz = Math.max(r.width, r.height, 64);
+      el.style.setProperty('--px', x + 'px');
+      el.style.setProperty('--py', y + 'px');
+      el.style.setProperty('--ps', sz + 'px');
+      el.classList.remove('is-down');
+      void el.offsetWidth;
+      el.classList.add('is-down');
+      const wave = document.createElement('span');
+      wave.className = 'press-wave';
+      el.appendChild(wave);
+      wave.addEventListener('animationend', () => wave.remove(), { once: true });
+    });
+    const end = () => el.classList.remove('is-down');
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointerleave', end);
+    el.addEventListener('pointercancel', end);
   });
-  await yieldFrame();
- }
 }
 
-async function saveMetaEntry(fileName,meta){
- const db=await openDB();
- await new Promise((resolve,reject)=>{
-  const tx=db.transaction(META_STORE,'readwrite');
-  const m=tx.objectStore(META_STORE);
-  if(meta)m.put({file:fileName,...meta});
-  else m.delete(fileName);
-  tx.oncomplete=resolve;
-  tx.onerror=()=>reject(tx.error);
-  tx.onabort=()=>reject(tx.error||new Error('Abort'));
- });
+function setTopProgress(pct, active) {
+  const wrap = $('topProgress'), bar = $('topProgressBar');
+  if (!wrap || !bar) return;
+  wrap.classList.toggle('active', Boolean(active));
+  bar.style.width = Math.max(0, Math.min(100, pct || 0)) + '%';
 }
 
-async function loadRecords(){
- try{
-  const db=await openDB();
-  const [rawStore,metas]=await Promise.all([
-   new Promise((resolve,reject)=>{
-    const tx=db.transaction(STORE,'readonly');
-    const store=tx.objectStore(STORE);
-    const req=store.getAll?store.getAll():null;
-    if(req){
-     req.onsuccess=()=>resolve(req.result||[]);
-     req.onerror=()=>reject(req.error);
-    }else{
-     const out=[];
-     const curReq=store.openCursor();
-     curReq.onsuccess=e=>{const c=e.target.result;if(c){out.push(c.value);c.continue();}else resolve(out);};
-     curReq.onerror=()=>reject(curReq.error);
-    }
-   }),
-   new Promise((resolve,reject)=>{
-    const r=db.transaction(META_STORE,'readonly').objectStore(META_STORE).getAll();
-    r.onsuccess=()=>resolve(r.result||[]);
-    r.onerror=()=>reject(r.error);
-   })
-  ]);
-  const loadedRecords=[];
-  for(let i=0;i<rawStore.length;i++){
-   const val=rawStore[i];
-   if(Array.isArray(val.rows))appendItems(loadedRecords,val.rows);
-   else{delete val._key;loadedRecords.push(val);}
+function triggerRouteVeil(originEl) {
+  const veil = $('routeVeil');
+  if (!veil || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if (originEl) {
+    const r = originEl.getBoundingClientRect();
+    veil.style.setProperty('--vx', ((r.left + r.width / 2) / window.innerWidth * 100).toFixed(1) + '%');
+    veil.style.setProperty('--vy', ((r.top + r.height / 2) / window.innerHeight * 100).toFixed(1) + '%');
   }
-  records=loadedRecords;
-  fileMeta=new Map(metas.map(x=>[x.file,{alias:x.alias||'',hidden:Boolean(x.hidden),updatedAt:x.updatedAt||''}]));
+  clearTimeout(veilTimer);
+  veil.classList.add('active');
+  veilTimer = setTimeout(() => veil.classList.remove('active'), 260);
+}
+
+function easeInOutCubic(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function smoothScrollToY(targetY, duration = 540) {
+  if (scrollRaf) cancelAnimationFrame(scrollRaf);
+  const startY = window.scrollY;
+  const delta = targetY - startY;
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches || Math.abs(delta) < 2) {
+    window.scrollTo(0, targetY);
+    return;
+  }
+  scrollLockUntil = performance.now() + duration + 140;
+  const startTime = performance.now();
+  function step(now) {
+    const p = Math.min(1, (now - startTime) / duration);
+    window.scrollTo(0, startY + delta * easeInOutCubic(p));
+    if (p < 1) scrollRaf = requestAnimationFrame(step);
+    else scrollRaf = null;
+  }
+  scrollRaf = requestAnimationFrame(step);
+}
+
+function animateSectionTransition(id, originEl, focusInput = false) {
+  const el = $(id);
+  if (!el) return;
+  triggerRouteVeil(originEl);
+  const targetY = id === 'home' ? 0 : Math.max(0, el.getBoundingClientRect().top + window.scrollY - (window.innerWidth <= 900 ? 18 : 24));
+  smoothScrollToY(targetY, 520);
+  el.classList.remove('section-transition', 'section-pulse');
+  void el.offsetWidth;
+  el.classList.add('section-transition', 'section-pulse');
+  setTimeout(() => el.classList.remove('section-transition', 'section-pulse'), 960);
+  if (focusInput) setTimeout(() => $('subscription').focus({ preventScroll: true }), 420);
+}
+
+function syncNavIndicator(index = activeNavIndex) {
+  const nav = $('navIndicator'), bar = document.querySelector('.bottom');
+  if (!nav || !bar || getComputedStyle(bar).display === 'none') return;
+  const buttons = Array.from(bar.querySelectorAll('.nav'));
+  const target = buttons[index] || buttons[0];
+  if (!target) return;
+  nav.style.width = `${target.offsetWidth}px`;
+  nav.style.transform = `translate3d(${target.offsetLeft}px,0,0)`;
+}
+
+function setRingProgress(ringEl, ratio) {
+  const p = Math.max(0, Math.min(1, Number(ratio) || 0));
+  if (ringEl) ringEl.style.strokeDashoffset = (RING_LEN * (1 - p)).toFixed(2);
+}
+
+function norm(v) {
+  return String(v ?? '').trim().toLowerCase()
+    .replace(/[\s_\-ـ:：()（）{}.,/\\]+/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه');
+}
+function digits(v) {
+  return String(v ?? '').trim()
+    .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+    .replace(/[۰-۹]/g, d => '۰۱۲۳٤٥٦٧٨٩'.indexOf(d));
+}
+function appendItems(target, source) {
+  for (let i = 0; i < source.length; i++) target.push(source[i]);
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function loadAliases() {
+  const learned = { sub: [], meter: [], ref: [], coord: [], lat: [], lon: [] };
+  try {
+    const raw = JSON.parse(localStorage.getItem(LEARNED_ALIASES_KEY) || '{}');
+    for (const k of Object.keys(learned)) {
+      if (Array.isArray(raw[k])) learned[k] = raw[k];
+    }
+  } catch (_) {}
+  const merged = {};
+  for (const k of Object.keys(BASE_ALIASES)) {
+    merged[k] = Array.from(new Set([...BASE_ALIASES[k], ...(learned[k] || [])]));
+  }
+  return { merged, learned };
+}
+
+function learnHeaderAlias(kind, headerText) {
+  const nh = norm(headerText);
+  if (!nh || !BASE_ALIASES[kind]) return;
+  const { merged, learned } = loadAliases();
+  if (merged[kind].includes(nh)) return;
+  learned[kind].push(nh);
+  try { localStorage.setItem(LEARNED_ALIASES_KEY, JSON.stringify(learned)); } catch (_) {}
+}
+
+function parseGeoValue(raw, axis = 'any') {
+  const s = String(raw ?? '').trim()
+    .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+    .replace(/[۰-۹]/g, d => '۰۱۲۳٤٥٦٧٨٩'.indexOf(d))
+    .replace(/\u00a0/g, ' ').trim();
+  if (!s) return { val: NaN, hemi: '' };
+  const hemiMatch = s.match(/[NnSsEeWw]/);
+  const hemi = hemiMatch ? hemiMatch[0].toUpperCase() : '';
+  const sign = (hemi === 'S' || hemi === 'W' || s.startsWith('-')) ? -1 : 1;
+  const cleaned = s.replace(/[NnSsEeWw°'"،]/g, ' ').replace(/\s+/g, ' ').trim();
+  const parts = cleaned.split(/[\s.]+/).filter(Boolean);
+  if (parts.length >= 3 && /^\d+$/.test(parts[0]) && /^\d+$/.test(parts[1])) {
+    const deg = Number(parts[0]);
+    const min = Number(`${parts[1]}.${parts.slice(2).join('')}`);
+    if (Number.isFinite(deg) && Number.isFinite(min) && min < 60) {
+      return { val: sign * (deg + min / 60), hemi };
+    }
+  }
+  if (parts.length === 2 && /^\d+$/.test(parts[0])) {
+    const deg = Number(parts[0]);
+    const min = Number(parts[1]);
+    if (Number.isFinite(deg) && Number.isFinite(min) && min < 60 && axis !== 'decimal') {
+      return { val: sign * (deg + min / 60), hemi };
+    }
+  }
+  const num = Number(cleaned.replace(/[^\d.-]/g, ''));
+  return { val: Number.isFinite(num) ? sign * Math.abs(num) : NaN, hemi };
+}
+
+function normalizeLatLon(rawLat, rawLon) {
+  const p1 = parseGeoValue(rawLat);
+  const p2 = parseGeoValue(rawLon);
+  if (!Number.isFinite(p1.val) || !Number.isFinite(p2.val)) return '';
+  let lat = p1.val, lon = p2.val;
+  if ((p1.hemi === 'E' || p1.hemi === 'W') && (p2.hemi === 'N' || p2.hemi === 'S')) {
+    lat = p2.val;
+    lon = p1.val;
+  } else if (Math.abs(lat) > 90 && Math.abs(lon) <= 90) {
+    [lat, lon] = [lon, lat];
+  } else if (lat >= 39 && lat <= 56 && lon >= 16 && lon <= 33) {
+    [lat, lon] = [lon, lat];
+  }
+  if (Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
+    return `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+  }
+  return '';
+}
+
+function parseCoordPair(raw) {
+  const s = String(raw ?? '').trim().replace(/[،;|\s]+/g, ',');
+  const m = s.match(/^(-?\d{1,3}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)$/);
+  if (!m) return '';
+  return normalizeLatLon(m[1], m[2]);
+}
+
+function matchHeaders(headers, aliasesMap) {
+  const nhs = (headers || []).map(norm);
+  const findByKind = kind => {
+    const aliases = aliasesMap[kind] || [];
+    for (const alias of aliases) {
+      const i = nhs.findIndex(h => h === alias);
+      if (i >= 0) return i;
+    }
+    for (const alias of aliases) {
+      const i = nhs.findIndex(h => h.includes(alias));
+      if (i >= 0) return i;
+    }
+    return -1;
+  };
+  return {
+    sub: findByKind('sub'),
+    meter: findByKind('meter'),
+    ref: findByKind('ref'),
+    coord: findByKind('coord'),
+    lat: findByKind('lat'),
+    lon: findByKind('lon')
+  };
+}
+
+function rowsToRecordsWithAliases(rows, fileName, sheetName, aliasesMap, savedMapping = null) {
+  if (!rows || !rows.length) return { records: [], headers: [], headerIndex: 0, mapping: {}, needsMapping: false };
+  let headerIndex = 0, best = -1;
+  for (let i = 0; i < Math.min(rows.length, 25); i++) {
+    const m = matchHeaders(rows[i] || [], aliasesMap);
+    const score = (m.sub >= 0 ? 4 : 0) + (m.meter >= 0 ? 3 : 0) + (m.ref >= 0 ? 2 : 0) + ((m.lat >= 0 && m.lon >= 0) ? 3 : 0) + (m.coord >= 0 ? 2 : 0);
+    if (score > best) { best = score; headerIndex = i; }
+  }
+  const headers = (rows[headerIndex] || []).map((h, i) => String(h ?? '').trim() || `Col ${i + 1}`);
+  const auto = matchHeaders(headers, aliasesMap);
+  const mapping = {
+    sub: savedMapping?.sub !== undefined ? savedMapping.sub : auto.sub,
+    meter: savedMapping?.meter !== undefined ? savedMapping.meter : auto.meter,
+    ref: savedMapping?.ref !== undefined ? savedMapping.ref : auto.ref,
+    coord: savedMapping?.coord !== undefined ? savedMapping.coord : auto.coord,
+    lat: savedMapping?.lat !== undefined ? savedMapping.lat : auto.lat,
+    lon: savedMapping?.lon !== undefined ? savedMapping.lon : auto.lon
+  };
+  if (mapping.sub < 0 && mapping.meter < 0 && mapping.ref < 0) {
+    return { records: [], headers, headerIndex, mapping, needsMapping: true };
+  }
+  const out = [];
+  for (let i = headerIndex + 1; i < rows.length; i++) {
+    const r = rows[i] || [];
+    const sub = mapping.sub >= 0 ? String(r[mapping.sub] ?? '').trim() : '';
+    const meter = mapping.meter >= 0 ? String(r[mapping.meter] ?? '').trim() : '';
+    const ref = mapping.ref >= 0 ? String(r[mapping.ref] ?? '').trim() : '';
+    const keyVal = sub || meter || ref;
+    if (!keyVal) continue;
+    let coordinates = '';
+    if (mapping.lat >= 0 && mapping.lon >= 0) coordinates = normalizeLatLon(r[mapping.lat], r[mapping.lon]);
+    else if (mapping.coord >= 0) coordinates = parseCoordPair(r[mapping.coord]) || String(r[mapping.coord] ?? '').trim();
+    out.push({ subscription: keyVal, meter, ref, coordinates, _file: fileName, _sheet: sheetName });
+  }
+  return { records: out, headers, headerIndex, mapping, needsMapping: false };
+}
+
+function getParserWorker() {
+  if (typeof Worker === 'undefined') return null;
+  if (sharedParserWorker) return sharedParserWorker;
+  const code = `
+   const BASE=${JSON.stringify(BASE_ALIASES)};
+   const norm=v=>String(v??'').trim().toLowerCase().replace(/[\\s_\\-ـ:：()（）{}.,/\\\\]+/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
+   function parseGeoValue(raw,axis){
+    const s=String(raw??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳٤٥٦٧٨٩'.indexOf(d)).replace(/\\u00a0/g,' ').trim();
+    if(!s)return {val:NaN,hemi:''};
+    const hemiMatch=s.match(/[NnSsEeWw]/);
+    const hemi=hemiMatch?hemiMatch[0].toUpperCase():'';
+    const sign=(hemi==='S'||hemi==='W'||s.startsWith('-'))?-1:1;
+    const cleaned=s.replace(/[NnSsEeWw°'"،]/g,' ').replace(/\\s+/g,' ').trim();
+    const parts=cleaned.split(/[\\s.]+/).filter(Boolean);
+    if(parts.length>=3&&/^\\d+$/.test(parts[0])&&/^\\d+$/.test(parts[1])){
+     const deg=Number(parts[0]),min=Number(parts[1]+'.'+parts.slice(2).join(''));
+     if(Number.isFinite(deg)&&Number.isFinite(min)&&min<60)return {val:sign*(deg+min/60),hemi};
+    }
+    if(parts.length===2&&/^\\d+$/.test(parts[0])){
+     const deg=Number(parts[0]),min=Number(parts[1]);
+     if(Number.isFinite(deg)&&Number.isFinite(min)&&min<60&&axis!=='decimal')return {val:sign*(deg+min/60),hemi};
+    }
+    const num=Number(cleaned.replace(/[^\\d.-]/g,''));
+    return {val:Number.isFinite(num)?sign*Math.abs(num):NaN,hemi};
+   }
+   function normalizeLatLon(rawLat,rawLon){
+    const p1=parseGeoValue(rawLat);
+    const p2=parseGeoValue(rawLon);
+    if(!Number.isFinite(p1.val)||!Number.isFinite(p2.val))return '';
+    let lat=p1.val,lon=p2.val;
+    if((p1.hemi==='E'||p1.hemi==='W')&&(p2.hemi==='N'||p2.hemi==='S')){lat=p2.val;lon=p1.val;}
+    else if(Math.abs(lat)>90&&Math.abs(lon)<=90){[lat,lon]=[lon,lat];}
+    else if(lat>=39&&lat<=56&&lon>=16&&lon<=33){[lat,lon]=[lon,lat];}
+    if(Math.abs(lat)<=90&&Math.abs(lon)<=180)return lat.toFixed(6)+', '+lon.toFixed(6);
+    return '';
+   }
+   function parseCoordPair(raw){
+    const s=String(raw??'').trim().replace(/[،;|\\s]+/g,',');
+    const m=s.match(/^(-?\\d{1,3}(?:\\.\\d+)?),(-?\\d{1,3}(?:\\.\\d+)?)$/);
+    if(!m)return '';
+    return normalizeLatLon(m[1],m[2]);
+   }
+   function matchHeaders(headers,aliasesMap){
+    const nhs=(headers||[]).map(norm);
+    const findByKind=kind=>{
+     const aliases=aliasesMap[kind]||[];
+     for(const alias of aliases){const i=nhs.findIndex(h=>h===alias);if(i>=0)return i;}
+     for(const alias of aliases){const i=nhs.findIndex(h=>h.includes(alias));if(i>=0)return i;}
+     return -1;
+    };
+    return {sub:findByKind('sub'),meter:findByKind('meter'),ref:findByKind('ref'),coord:findByKind('coord'),lat:findByKind('lat'),lon:findByKind('lon')};
+   }
+   function parseRows(rows,fileName,sheetName,aliasesMap,savedMapping){
+    if(!rows||!rows.length)return {records:[],headers:[],headerIndex:0,mapping:{},needsMapping:false};
+    const mapObj=aliasesMap||BASE;
+    let headerIndex=0,best=-1;
+    for(let i=0;i<Math.min(rows.length,25);i++){
+     const m=matchHeaders(rows[i]||[],mapObj);
+     const score=(m.sub>=0?4:0)+(m.meter>=0?3:0)+(m.ref>=0?2:0)+((m.lat>=0&&m.lon>=0)?3:0)+(m.coord>=0?2:0);
+     if(score>best){best=score;headerIndex=i;}
+    }
+    const headers=(rows[headerIndex]||[]).map((h,i)=>String(h??'').trim()||('Col '+(i+1)));
+    const auto=matchHeaders(headers,mapObj);
+    const mapping={
+     sub:savedMapping?.sub!==undefined?savedMapping.sub:auto.sub,
+     meter:savedMapping?.meter!==undefined?savedMapping.meter:auto.meter,
+     ref:savedMapping?.ref!==undefined?savedMapping.ref:auto.ref,
+     coord:savedMapping?.coord!==undefined?savedMapping.coord:auto.coord,
+     lat:savedMapping?.lat!==undefined?savedMapping.lat:auto.lat,
+     lon:savedMapping?.lon!==undefined?savedMapping.lon:auto.lon
+    };
+    if(mapping.sub<0&&mapping.meter<0&&mapping.ref<0){
+     return {records:[],headers,headerIndex,mapping,needsMapping:true};
+    }
+    const out=[];
+    for(let i=headerIndex+1;i<rows.length;i++){
+     const r=rows[i]||[];
+     const sub=mapping.sub>=0?String(r[mapping.sub]??'').trim():'';
+     const meter=mapping.meter>=0?String(r[mapping.meter]??'').trim():'';
+     const ref=mapping.ref>=0?String(r[mapping.ref]??'').trim():'';
+     const keyVal=sub||meter||ref;
+     if(!keyVal)continue;
+     let coordinates='';
+     if(mapping.lat>=0&&mapping.lon>=0)coordinates=normalizeLatLon(r[mapping.lat],r[mapping.lon]);
+     else if(mapping.coord>=0)coordinates=parseCoordPair(r[mapping.coord])||String(r[mapping.coord]??'').trim();
+     out.push({subscription:keyVal,meter,ref,coordinates,_file:fileName,_sheet:sheetName});
+    }
+    return {records:out,headers,headerIndex,mapping,needsMapping:false};
+   }
+   function splitCsvLine(line,sep){
+    const res=[];let cur='',inQ=false;
+    for(let i=0;i<line.length;i++){
+     const ch=line[i];
+     if(ch==='"'){inQ=!inQ;continue;}
+     if(ch===sep&&!inQ){res.push(cur.trim());cur='';continue;}
+     cur+=ch;
+    }
+    res.push(cur.trim());return res;
+   }
+   self.onmessage=function(e){
+    const {id,mode,payload,fileName,sheetName,aliasesMap,savedMapping}=e.data;
+    try{
+     let rows=payload;
+     if(mode==='csv'){
+      const lines=String(payload||'').split(/\\r?\\n/).filter(Boolean);
+      const sep=(lines[0]||'').includes(';')?';':((lines[0]||'').includes('\\t')?'\\t':',');
+      rows=lines.map(l=>splitCsvLine(l,sep));
+     }
+     self.postMessage({id,result:parseRows(rows,fileName,sheetName,aliasesMap,savedMapping)});
+    }catch(_){self.postMessage({id,result:{records:[],headers:[],mapping:{},needsMapping:false}});}
+   };`;
+  const url = URL.createObjectURL(new Blob([code], { type: 'application/javascript' }));
+  sharedParserWorker = new Worker(url);
+  URL.revokeObjectURL(url);
+  sharedParserWorker.onmessage = e => {
+    const { id, result } = e.data || {};
+    const fn = workerPending.get(id);
+    if (fn) { workerPending.delete(id); fn(result || { records: [], headers: [], mapping: {}, needsMapping: false }); }
+  };
+  sharedParserWorker.onerror = () => {
+    workerPending.forEach(fn => fn({ records: [], headers: [], mapping: {}, needsMapping: false }));
+    workerPending.clear();
+    sharedParserWorker = null;
+  };
+  return sharedParserWorker;
+}
+
+function runParserWorker(mode, payload, fileName, sheetName, savedMapping = null) {
+  const { merged } = loadAliases();
+  const w = getParserWorker();
+  if (!w) {
+    let rows = payload;
+    if (mode === 'csv') {
+      const lines = String(payload || '').split(/\r?\n/).filter(Boolean);
+      const sep = (lines[0] || '').includes(';') ? ';' : ((lines[0] || '').includes('\t') ? '\t' : ',');
+      rows = lines.map(l => l.split(sep).map(x => x.trim()));
+    }
+    return Promise.resolve(rowsToRecordsWithAliases(rows, fileName, sheetName, merged, savedMapping));
+  }
+  const id = ++workerSeq;
+  return new Promise(resolve => {
+    workerPending.set(id, resolve);
+    w.postMessage({ id, mode, payload, fileName, sheetName, aliasesMap: merged, savedMapping });
+  });
+}
+
+function openMapperModal(fileName, sheetName, headers) {
+  return new Promise(resolve => {
+    mapperResolver = resolve;
+    $('mapperDesc').textContent = `${fileName} (${sheetName}) — اختر الأعمدة المناسبة وسيتم حفظها تلقائياً للملفات المشابهة.`;
+    const opts = ['<option value="-1">— غير متوفر —</option>'].concat(
+      headers.map((h, i) => `<option value="${i}">${escapeHtml(h)}</option>`)
+    ).join('');
+    ['mapSub', 'mapMeter', 'mapRef', 'mapLat', 'mapLon'].forEach(id => { $(id).innerHTML = opts; });
+    $('mapSub').value = '0';
+    lockScroll();
+    $('mapperModal').classList.add('open');
+  });
+}
+
+function closeMapperModal(val) {
+  $('mapperModal').classList.remove('open');
+  unlockScroll();
+  const r = mapperResolver;
+  mapperResolver = null;
+  if (r) r(val);
+}
+
+$('closeMapperModal').addEventListener('click', () => closeMapperModal(null));
+$('cancelMapperModal').addEventListener('click', () => closeMapperModal(null));
+$('mapperModal').addEventListener('click', e => { if (e.target === $('mapperModal')) closeMapperModal(null); });
+$('confirmMapperModal').addEventListener('click', () => {
+  closeMapperModal({
+    sub: Number($('mapSub').value),
+    meter: Number($('mapMeter').value),
+    ref: Number($('mapRef').value),
+    lat: Number($('mapLat').value),
+    lon: Number($('mapLon').value),
+    coord: -1
+  });
+});
+
+function learnFromMapping(headers, mapping) {
+  if (!mapping) return;
+  if (mapping.sub >= 0 && headers[mapping.sub]) learnHeaderAlias('sub', headers[mapping.sub]);
+  if (mapping.meter >= 0 && headers[mapping.meter]) learnHeaderAlias('meter', headers[mapping.meter]);
+  if (mapping.ref >= 0 && headers[mapping.ref]) learnHeaderAlias('ref', headers[mapping.ref]);
+  if (mapping.lat >= 0 && headers[mapping.lat]) learnHeaderAlias('lat', headers[mapping.lat]);
+  if (mapping.lon >= 0 && headers[mapping.lon]) learnHeaderAlias('lon', headers[mapping.lon]);
+}
+
+async function rebuildIndexChunked(onRatio) {
+  const nextSub = new Map(), nextMeter = new Map(), nextRef = new Map(), nextCounts = new Map();
+  const total = records.length || 1;
+  const chunk = 8000;
+  for (let i = 0; i < records.length; i++) {
+    const r = records[i];
+    if (r._file) nextCounts.set(r._file, (nextCounts.get(r._file) || 0) + 1);
+    const meta = fileMeta.get(r._file);
+    if (meta && meta.hidden) continue;
+    const sk = digits(r.subscription).trim();
+    if (sk) { let arr = nextSub.get(sk); if (!arr) { arr = []; nextSub.set(sk, arr); } arr.push(r); }
+    const mk = digits(r.meter).trim();
+    if (mk) { let arr = nextMeter.get(mk); if (!arr) { arr = []; nextMeter.set(mk, arr); } arr.push(r); }
+    const rk = norm(r.ref).trim();
+    if (rk) { let arr = nextRef.get(rk); if (!arr) { arr = []; nextRef.set(rk, arr); } arr.push(r); }
+    const rkd = digits(r.ref).trim();
+    if (rkd && rkd !== rk) { let arr = nextRef.get(rkd); if (!arr) { arr = []; nextRef.set(rkd, arr); } arr.push(r); }
+    if (i > 0 && i % chunk === 0) {
+      if (onRatio) onRatio(i / total);
+      await yieldFrame();
+    }
+  }
+  if (onRatio) onRatio(1);
+  subIndex = nextSub;
+  meterIndex = nextMeter;
+  refIndex = nextRef;
+  fileCounts = nextCounts;
+}
+
+function openDB() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
+    const r = indexedDB.open(DB_NAME, 3);
+    r.onupgradeneeded = () => {
+      const db = r.result;
+      let store;
+      if (!db.objectStoreNames.contains(STORE)) store = db.createObjectStore(STORE, { keyPath: '_key' });
+      else store = r.transaction.objectStore(STORE);
+      if (!store.indexNames.contains('by_file')) store.createIndex('by_file', '_file', { unique: false });
+      if (!db.objectStoreNames.contains(META_STORE)) db.createObjectStore(META_STORE, { keyPath: 'file' });
+    };
+    r.onsuccess = () => {
+      const db = r.result;
+      db.onversionchange = () => { db.close(); dbPromise = null; };
+      resolve(db);
+    };
+    r.onerror = () => { dbPromise = null; reject(r.error); };
+  });
+  return dbPromise;
+}
+
+function deleteStoreByFile(store, fileName) {
+  return new Promise((resolve, reject) => {
+    const idx = store.index('by_file');
+    const range = IDBKeyRange.only(fileName);
+    const req = idx.openCursor(range);
+    req.onsuccess = e => {
+      const cursor = e.target.result;
+      if (cursor) { cursor.delete(); cursor.continue(); }
+      else resolve();
+    };
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveRecordsForFiles(affectedFiles, recordsByFile, onChunkProgress) {
+  const db = await openDB();
+  const files = Array.from(affectedFiles || []);
+  const now = Date.now();
+  const totalChunks = files.reduce((acc, f) => acc + Math.max(1, Math.ceil((recordsByFile.get(f)?.length || 0) / CHUNK_SIZE)), 0) || 1;
+  let doneChunks = 0;
+
+  for (const f of files) {
+    const rows = recordsByFile.get(f) || [];
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction([STORE, META_STORE], 'readwrite');
+      const s = tx.objectStore(STORE);
+      const m = tx.objectStore(META_STORE);
+      const meta = fileMeta.get(f);
+      if (meta) m.put({ file: f, ...meta });
+      deleteStoreByFile(s, f).then(() => {
+        const chunks = Math.max(1, Math.ceil(rows.length / CHUNK_SIZE));
+        for (let i = 0, c = 0; i < rows.length; i += CHUNK_SIZE, c++) {
+          s.put({ _key: `${f}#${c}#${now}`, _file: f, rows: rows.slice(i, i + CHUNK_SIZE) });
+        }
+        doneChunks += chunks;
+        if (onChunkProgress) onChunkProgress(Math.min(doneChunks, totalChunks), totalChunks, f);
+      }, reject);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error('Abort'));
+    });
+    await yieldFrame();
+  }
+}
+
+async function saveMetaEntry(fileName, meta) {
+  const db = await openDB();
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction(META_STORE, 'readwrite');
+    const m = tx.objectStore(META_STORE);
+    if (meta) m.put({ file: fileName, ...meta });
+    else m.delete(fileName);
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error('Abort'));
+  });
+}
+
+async function loadRecords() {
+  try {
+    const db = await openDB();
+    const [rawStore, metas] = await Promise.all([
+      new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE, 'readonly');
+        const store = tx.objectStore(STORE);
+        const req = store.getAll ? store.getAll() : null;
+        if (req) {
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        } else {
+          const out = [];
+          const curReq = store.openCursor();
+          curReq.onsuccess = e => {
+            const c = e.target.result;
+            if (c) { out.push(c.value); c.continue(); }
+            else resolve(out);
+          };
+          curReq.onerror = () => reject(curReq.error);
+        }
+      }),
+      new Promise((resolve, reject) => {
+        const r = db.transaction(META_STORE, 'readonly').objectStore(META_STORE).getAll();
+        r.onsuccess = () => resolve(r.result || []);
+        r.onerror = () => reject(r.error);
+      })
+    ]);
+
+    const loadedRecords = [];
+    for (let i = 0; i < rawStore.length; i++) {
+      const val = rawStore[i];
+      if (Array.isArray(val.rows)) appendItems(loadedRecords, val.rows);
+      else { delete val._key; loadedRecords.push(val); }
+    }
+    records = loadedRecords;
+    fileMeta = new Map(metas.map(x => [x.file, { alias: x.alias || '', hidden: Boolean(x.hidden), updatedAt: x.updatedAt || '' }]));
+    await rebuildIndexChunked();
+    updateStatsAndFiles();
+    $('fileStatus').textContent = records.length
+      ? tr('تم استرجاع البيانات المحفوظة من هذا الجهاز.', 'Saved records restored from this device.')
+      : tr('لم تتم إضافة ملفات بعد.', 'No files have been added yet.');
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+function lockScroll() {
+  if (document.body.classList.contains('modal-locked')) return;
+  savedScrollY = window.scrollY;
+  document.body.classList.add('modal-locked');
+  document.body.style.top = `-${savedScrollY}px`;
+  document.body.style.position = 'fixed';
+  document.body.style.width = '100%';
+}
+function unlockScroll() {
+  if (!document.body.classList.contains('modal-locked')) return;
+  document.body.classList.remove('modal-locked');
+  document.body.style.position = '';
+  document.body.style.top = '';
+  document.body.style.width = '';
+  window.scrollTo(0, savedScrollY);
+}
+
+function closeActionModal(result) {
+  const modal = $('actionModal');
+  modal.classList.remove('open');
+  unlockScroll();
+  const resolve = actionResolver;
+  actionResolver = null;
+  if (resolve) resolve(result);
+}
+
+function showActionModal({ title, desc, confirmText, initialValue = '', isPrompt = false }) {
+  return new Promise(resolve => {
+    actionResolver = resolve;
+    $('actionModalTitle').textContent = title;
+    $('actionModalDesc').textContent = desc;
+    $('confirmActionModal').textContent = confirmText || tr('تأكيد', 'Confirm');
+    const inp = $('actionModalInput');
+    inp.classList.toggle('hidden', !isPrompt);
+    inp.value = initialValue;
+    lockScroll();
+    const m = $('actionModal');
+    m.classList.add('open');
+    requestAnimationFrame(() => setTimeout(() => {
+      if (isPrompt) { inp.focus({ preventScroll: true }); inp.select(); }
+      else $('confirmActionModal').focus({ preventScroll: true });
+    }, 60));
+  });
+}
+
+$('closeActionModal').addEventListener('click', () => closeActionModal(null));
+$('cancelActionModal').addEventListener('click', () => closeActionModal(null));
+$('actionModal').addEventListener('click', e => { if (e.target === $('actionModal')) closeActionModal(null); });
+$('confirmActionModal').addEventListener('click', () => {
+  const inp = $('actionModalInput');
+  if (!inp.classList.contains('hidden')) closeActionModal(inp.value);
+  else closeActionModal(true);
+});
+$('actionModalInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); closeActionModal($('actionModalInput').value); }
+});
+
+function updateStatsAndFiles() {
+  filesLoaded = fileCounts.size;
+  const fileCap = Math.max(10, filesLoaded);
+  const recCap = Math.max(1000, Math.pow(10, Math.ceil(Math.log10(Math.max(records.length, 1000)))));
+  const searchCap = Math.max(25, searches);
+  setRingProgress($('filesRing'), filesLoaded ? 1 : 0);
+  setRingProgress($('recordsRing'), records.length ? Math.max(0.08, records.length / recCap) : 0);
+  setRingProgress($('searchesRing'), searches ? Math.max(0.08, searches / searchCap) : 0);
+  $('filesPct').textContent = filesLoaded ? '∞' : '0%';
+  $('recordsPct').textContent = Math.min(100, Math.round((records.length / recCap) * 100)) + '%';
+  $('searchesPct').textContent = Math.min(100, Math.round((searches / searchCap) * 100)) + '%';
+  const numLocale = language === 'ar' ? 'ar' : 'en-US';
+  $('filesSub').innerHTML = `<span class="num-ltr">${filesLoaded.toLocaleString(numLocale)}</span> ${tr('ملف (بلا حد)', 'files (unlimited)')}`;
+  $('recordsSub').innerHTML = `<span class="num-ltr">${records.length.toLocaleString(numLocale)}</span> ${tr('سجل', 'rec')}`;
+  $('searchesSub').innerHTML = `<span class="num-ltr">${searches.toLocaleString(numLocale)}</span> ${tr('استعلام', 'queries')}`;
+  renderFileList(fileCounts);
+}
+
+function getFileExt(name) {
+  const m = String(name || '').split('.').pop();
+  return (m || 'FILE').toUpperCase();
+}
+
+function renderFileList(counts) {
+  const box = $('fileTags');
+  if (!counts.size) { box.innerHTML = ''; return; }
+  const frag = document.createDocumentFragment();
+  const locale = language === 'ar' ? 'ar' : 'en-US';
+  const dtLocale = language === 'ar' ? 'ar-SA' : 'en-US';
+
+  counts.forEach((cnt, name) => {
+    const meta = fileMeta.get(name) || { alias: '', hidden: false, updatedAt: '' };
+    const label = meta.alias || name;
+    const ext = getFileExt(name);
+    const dt = meta.updatedAt
+      ? new Date(meta.updatedAt).toLocaleString(dtLocale, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+      : '—';
+
+    const row = document.createElement('div');
+    row.className = `file-row ${meta.hidden ? 'muted' : ''}`;
+
+    const top = document.createElement('div');
+    top.className = 'file-row-top';
+
+    const info = document.createElement('div');
+    info.className = 'file-row-info';
+    info.innerHTML = makeGlassIcon('files', 'sm glow');
+    const extEl = document.createElement('span');
+    extEl.className = 'file-ext';
+    extEl.textContent = ext;
+    const nameEl = document.createElement('span');
+    nameEl.className = 'file-row-name';
+    nameEl.title = name;
+    nameEl.textContent = label;
+    info.append(extEl, nameEl);
+
+    const delBtn = document.createElement('button');
+    delBtn.className = 'file-del-btn';
+    delBtn.type = 'button';
+    delBtn.title = tr('حذف هذا الملف', 'Delete this file');
+    delBtn.innerHTML = makeGlassIcon('trash', 'sm danger');
+    delBtn.addEventListener('click', () => deleteSingleFile(name));
+
+    top.append(info, delBtn);
+
+    const metaRow = document.createElement('div');
+    metaRow.className = 'file-row-meta';
+    const metaText = document.createElement('span');
+    metaText.innerHTML = `<span class="num-ltr">${cnt.toLocaleString(locale)}</span> ${tr('سجل', 'rec')} · <span class="num-ltr">${escapeHtml(dt)}</span>`;
+
+    const btns = document.createElement('div');
+    btns.className = 'file-row-btns';
+    const renameBtn = document.createElement('button');
+    renameBtn.className = 'mini-action';
+    renameBtn.type = 'button';
+    renameBtn.textContent = tr('إعادة تسمية', 'Rename');
+    renameBtn.addEventListener('click', () => renameFile(name));
+
+    const toggleBtn = document.createElement('button');
+    toggleBtn.className = 'mini-action';
+    toggleBtn.type = 'button';
+    toggleBtn.textContent = meta.hidden ? tr('إظهار', 'Show') : tr('إخفاء', 'Hide');
+    toggleBtn.addEventListener('click', () => toggleFileHidden(name));
+
+    btns.append(renameBtn, toggleBtn);
+    metaRow.append(metaText, btns);
+    row.append(top, metaRow);
+    frag.appendChild(row);
+  });
+
+  box.replaceChildren(frag);
+  attachPressEffects();
+}
+
+async function renameFile(fileName) {
+  if (importing || !fileName) return;
+  const cur = fileMeta.get(fileName) || { alias: '', hidden: false, updatedAt: new Date().toISOString() };
+  const next = await showActionModal({
+    title: tr('إعادة تسمية الملف', 'Rename file'),
+    desc: fileName,
+    confirmText: tr('حفظ الاسم', 'Save name'),
+    initialValue: cur.alias || fileName,
+    isPrompt: true
+  });
+  if (next === null) return;
+  const trimmed = String(next).trim();
+  if (!trimmed) return;
+  const prevMeta = new Map(fileMeta);
+  const nextMeta = { ...cur, alias: trimmed === fileName ? '' : trimmed };
+  fileMeta.set(fileName, nextMeta);
+  updateStatsAndFiles();
+  try {
+    await saveMetaEntry(fileName, nextMeta);
+    $('fileStatus').textContent = tr('تم تحديث اسم الملف.', 'File name updated.');
+  } catch (err) {
+    console.error(err);
+    fileMeta = prevMeta;
+    updateStatsAndFiles();
+  }
+}
+
+async function toggleFileHidden(fileName) {
+  if (importing || !fileName) return;
+  const cur = fileMeta.get(fileName) || { alias: '', hidden: false, updatedAt: new Date().toISOString() };
+  const prevMeta = new Map(fileMeta);
+  const nextMeta = { ...cur, hidden: !cur.hidden };
+  fileMeta.set(fileName, nextMeta);
   await rebuildIndexChunked();
   updateStatsAndFiles();
-  $('fileStatus').textContent=records.length?tr('تم استرجاع البيانات المحفوظة من هذا الجهاز.','Saved records restored from this device.'):tr('لم تتم إضافة ملفات بعد.','No files have been added yet.');
- }catch(e){console.error(e);}
+  try {
+    await saveMetaEntry(fileName, nextMeta);
+  } catch (err) {
+    console.error(err);
+    fileMeta = prevMeta;
+    await rebuildIndexChunked();
+    updateStatsAndFiles();
+  }
 }
 
-function lockScroll(){
- if(document.body.classList.contains('modal-locked'))return;
- savedScrollY=window.scrollY;
- document.body.classList.add('modal-locked');
- document.body.style.top=`-${savedScrollY}px`;
- document.body.style.position='fixed';
- document.body.style.width='100%';
-}
-function unlockScroll(){
- if(!document.body.classList.contains('modal-locked'))return;
- document.body.classList.remove('modal-locked');
- document.body.style.position='';
- document.body.style.top='';
- document.body.style.width='';
- window.scrollTo(0,savedScrollY);
-}
-
-function closeActionModal(result){
- const modal=$('actionModal');
- modal.classList.remove('open');
- unlockScroll();
- const resolve=actionResolver;actionResolver=null;
- if(resolve)resolve(result);
-}
-function showActionModal({title,desc,confirmText,initialValue='',isPrompt=false}){
- return new Promise(resolve=>{
-  actionResolver=resolve;
-  $('actionModalTitle').textContent=title;
-  $('actionModalDesc').textContent=desc;
-  $('confirmActionModal').textContent=confirmText||tr('تأكيد','Confirm');
-  const inp=$('actionModalInput');
-  inp.classList.toggle('hidden',!isPrompt);
-  inp.value=initialValue;
-  lockScroll();
-  const m=$('actionModal');m.classList.add('open');
-  requestAnimationFrame(()=>setTimeout(()=>{
-   if(isPrompt){inp.focus({preventScroll:true});inp.select();}
-   else $('confirmActionModal').focus({preventScroll:true});
-  },60));
- });
-}
-$('closeActionModal').addEventListener('click',()=>closeActionModal(null));
-$('cancelActionModal').addEventListener('click',()=>closeActionModal(null));
-$('actionModal').addEventListener('click',e=>{if(e.target===$('actionModal'))closeActionModal(null);});
-$('confirmActionModal').addEventListener('click',()=>{
- const inp=$('actionModalInput');
- if(!inp.classList.contains('hidden'))closeActionModal(inp.value);
- else closeActionModal(true);
-});
-$('actionModalInput').addEventListener('keydown',e=>{
- if(e.key==='Enter'){e.preventDefault();closeActionModal($('actionModalInput').value);}
-});
-
-function updateStatsAndFiles(){
- filesLoaded=fileCounts.size;
- const fileCap=10,recCap=Math.max(1000,Math.pow(10,Math.ceil(Math.log10(Math.max(records.length,1000))))),searchCap=25;
- setRingProgress($('filesRing'),filesLoaded?Math.max(0.08,filesLoaded/fileCap):0);
- setRingProgress($('recordsRing'),records.length?Math.max(0.08,records.length/recCap):0);
- setRingProgress($('searchesRing'),searches?Math.max(0.08,searches/searchCap):0);
- $('filesPct').textContent=Math.min(100,Math.round((filesLoaded/fileCap)*100))+'%';
- $('recordsPct').textContent=Math.min(100,Math.round((records.length/recCap)*100))+'%';
- $('searchesPct').textContent=Math.min(100,Math.round((searches/searchCap)*100))+'%';
- const numLocale=language==='ar'?'ar':'en-US';
- $('filesSub').innerHTML=`<span class="num-ltr">${filesLoaded.toLocaleString(numLocale)} / ${fileCap}</span>`;
- $('recordsSub').innerHTML=`<span class="num-ltr">${records.length.toLocaleString(numLocale)}</span> ${tr('سجل','rec')}`;
- $('searchesSub').innerHTML=`<span class="num-ltr">${searches.toLocaleString(numLocale)}</span> ${tr('استعلام','queries')}`;
- renderFileList(fileCounts);
-}
-function getFileExt(name){const m=String(name||'').split('.').pop();return (m||'FILE').toUpperCase();}
-
-function renderFileList(counts){
- const box=$('fileTags');
- if(!counts.size){box.innerHTML='';return;}
- const frag=document.createDocumentFragment();
- const locale=language==='ar'?'ar':'en-US';
- const dtLocale=language==='ar'?'ar-SA':'en-US';
- counts.forEach((cnt,name)=>{
-  const meta=fileMeta.get(name)||{alias:'',hidden:false,updatedAt:''};
-  const label=meta.alias||name;
-  const ext=getFileExt(name);
-  const dt=meta.updatedAt?new Date(meta.updatedAt).toLocaleString(dtLocale,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
-  const row=document.createElement('div');
-  row.className=`file-row ${meta.hidden?'muted':''}`;
-  row.innerHTML=`
-   <div class="file-row-top">
-    <div class="file-row-info">${makeGlassIcon('files','sm glow')}<span class="file-ext">${escapeHtml(ext)}</span><span class="file-row-name" title="${escapeHtml(name)}">${escapeHtml(label)}</span></div>
-    <button class="file-del-btn" type="button" data-file="${escapeHtml(name)}" title="${tr('حذف هذا الملف','Delete this file')}">${makeGlassIcon('trash','sm danger')}</button>
-   </div>
-   <div class="file-row-meta">
-    <span><span class="num-ltr">${cnt.toLocaleString(locale)}</span> ${tr('سجل','rec')} · <span class="num-ltr">${escapeHtml(dt)}</span></span>
-    <div class="file-row-btns">
-     <button class="mini-action" type="button" data-rename="${escapeHtml(name)}">${tr('إعادة تسمية','Rename')}</button>
-     <button class="mini-action" type="button" data-toggle="${escapeHtml(name)}">${meta.hidden?tr('إظهار','Show'):tr('إخفاء','Hide')}</button>
-    </div>
-   </div>`;
-  row.querySelector('.file-del-btn').addEventListener('click',()=>deleteSingleFile(name));
-  row.querySelector('[data-rename]').addEventListener('click',()=>renameFile(name));
-  row.querySelector('[data-toggle]').addEventListener('click',()=>toggleFileHidden(name));
-  frag.appendChild(row);
- });
- box.replaceChildren(frag);
- attachPressEffects();
-}
-
-async function renameFile(fileName){
- if(importing||!fileName)return;
- const cur=fileMeta.get(fileName)||{alias:'',hidden:false,updatedAt:new Date().toISOString()};
- const next=await showActionModal({title:tr('إعادة تسمية الملف','Rename file'),desc:fileName,confirmText:tr('حفظ الاسم','Save name'),initialValue:cur.alias||fileName,isPrompt:true});
- if(next===null)return;
- const trimmed=String(next).trim();
- if(!trimmed)return;
- const prevMeta=new Map(fileMeta);
- const nextMeta={...cur,alias:trimmed===fileName?'':trimmed};
- fileMeta.set(fileName,nextMeta);
- updateStatsAndFiles();
- try{await saveMetaEntry(fileName,nextMeta);$('fileStatus').textContent=tr('تم تحديث اسم الملف.','File name updated.');}
- catch(err){console.error(err);fileMeta=prevMeta;updateStatsAndFiles();}
-}
-
-async function toggleFileHidden(fileName){
- if(importing||!fileName)return;
- const cur=fileMeta.get(fileName)||{alias:'',hidden:false,updatedAt:new Date().toISOString()};
- const prevMeta=new Map(fileMeta);
- const nextMeta={...cur,hidden:!cur.hidden};
- fileMeta.set(fileName,nextMeta);
- await rebuildIndexChunked();
- updateStatsAndFiles();
- try{await saveMetaEntry(fileName,nextMeta);}
- catch(err){console.error(err);fileMeta=prevMeta;await rebuildIndexChunked();updateStatsAndFiles();}
-}
-
-async function deleteSingleFile(fileName){
- if(importing||!fileName)return;
- const ok=await showActionModal({title:tr('حذف الملف','Delete file'),desc:tr('هل تريد حذف الملف: ','Delete file: ')+fileName+' ؟',confirmText:tr('حذف','Delete'),isPrompt:false});
- if(!ok)return;
- const prevRecords=records,prevMeta=new Map(fileMeta);
- records=records.filter(r=>r._file!==fileName);
- fileMeta.delete(fileName);
- await rebuildIndexChunked();
- updateStatsAndFiles();
- $('resultCard').style.display='none';$('emptyCard').style.display='block';
- try{
-  const db=await openDB();
-  await new Promise((resolve,reject)=>{
-   const tx=db.transaction([STORE,META_STORE],'readwrite');
-   deleteStoreByFile(tx.objectStore(STORE),fileName).then(()=>tx.objectStore(META_STORE).delete(fileName),reject);
-   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+async function deleteSingleFile(fileName) {
+  if (importing || !fileName) return;
+  const ok = await showActionModal({
+    title: tr('حذف الملف', 'Delete file'),
+    desc: tr('هل تريد حذف الملف: ', 'Delete file: ') + fileName + ' ؟',
+    confirmText: tr('حذف', 'Delete'),
+    isPrompt: false
   });
-  $('fileStatus').textContent=tr('تم حذف الملف: ','Deleted file: ')+fileName;
- }catch(err){console.error(err);records=prevRecords;fileMeta=prevMeta;await rebuildIndexChunked();updateStatsAndFiles();}
-}
-
-async function parseRowsInBatches(rows,fileName,sheetName,added,onBatchRatio){
- let mappingOverride=null;
- const total=rows.length||1;
- for(let start=0;start<rows.length;start+=WORKER_BATCH_ROWS){
-  const slice=rows.slice(start,start+WORKER_BATCH_ROWS);
-  if(start>0)slice.unshift(rows[0]);
-  let res=await runParserWorker('rows',slice,fileName,sheetName,mappingOverride);
-  if(res.needsMapping&&res.headers?.length){
-   const chosen=await openMapperModal(fileName,sheetName,res.headers);
-   if(chosen){
-    mappingOverride=chosen;
-    learnFromMapping(res.headers,chosen);
-    res=await runParserWorker('rows',slice,fileName,sheetName,mappingOverride);
-   }
-  }
-  if(res.records?.length){
-   appendItems(added,res.records);
-   learnFromMapping(res.headers,res.mapping);
-  }
-  if(onBatchRatio)onBatchRatio(Math.min(1,(start+slice.length)/total),res.records?.length||0);
-  await yieldFrame();
- }
-}
-
-async function readCsvWithRealProgress(file,onByteRatio){
- if(!file.stream||typeof TextDecoder==='undefined'){
-  const txt=await file.text();
-  if(onByteRatio)onByteRatio(1);
-  return txt;
- }
- const reader=file.stream().getReader();
- const decoder=new TextDecoder('utf-8',{fatal:false});
- const total=file.size||1;
- let readBytes=0,text='';
- while(true){
-  const {done,value}=await reader.read();
-  if(done)break;
-  readBytes+=value.byteLength;
-  text+=decoder.decode(value,{stream:true});
-  if(onByteRatio)onByteRatio(Math.min(1,readBytes/total));
- }
- text+=decoder.decode();
- if(onByteRatio)onByteRatio(1);
- return text;
-}
-
-async function parseFile(file,onFileProgress){
- const name=file.name.toLowerCase(),added=[];
- if(name.endsWith('.csv')){
-  const txt=await readCsvWithRealProgress(file,r=>{if(onFileProgress)onFileProgress(r*0.35,0,tr('قراءة CSV...','Reading CSV...'));});
-  let res=await runParserWorker('csv',txt,file.name,'CSV',null);
-  if(res.needsMapping&&res.headers?.length){
-   const chosen=await openMapperModal(file.name,'CSV',res.headers);
-   if(chosen){
-    learnFromMapping(res.headers,chosen);
-    res=await runParserWorker('csv',txt,file.name,'CSV',chosen);
-   }
-  }
-  if(res.records?.length){appendItems(added,res.records);learnFromMapping(res.headers,res.mapping);}
-  if(onFileProgress)onFileProgress(1,added.length,tr('اكتمل تحليل CSV','CSV parsed'));
-  return added;
- }
- const data=await file.arrayBuffer();
- if(onFileProgress)onFileProgress(0.15,0,tr('قراءة الملف...','Reading file...'));
- if(/\.(xlsx|xls|xlsm)$/.test(name)){
-  if(typeof XLSX==='undefined')throw new Error('Excel reader unavailable.');
-  const wb=XLSX.read(data,{type:'array',dense:true,cellFormula:false,cellHTML:false,cellNF:false});
-  const totalSheets=wb.SheetNames.length||1;
-  for(let s=0;s<wb.SheetNames.length;s++){
-   const sheetName=wb.SheetNames[s];
-   if(/metadata|gvdata|properties|summary/i.test(sheetName))continue;
-   const rows=XLSX.utils.sheet_to_json(wb.Sheets[sheetName],{header:1,defval:'',raw:false,blankrows:false});
-   const before=added.length;
-   await parseRowsInBatches(rows,file.name,sheetName,added,(br,cnt)=>{
-    const ratio=0.2+((s+br)/totalSheets)*0.8;
-    if(onFileProgress)onFileProgress(ratio,cnt,sheetName);
-   });
-   if(onFileProgress)onFileProgress(0.2+((s+1)/totalSheets)*0.8,added.length-before,sheetName);
-  }
-  return added;
- }
- if(name.endsWith('.docx')){
-  if(typeof mammoth==='undefined')throw new Error('Word reader unavailable');
-  const result=await mammoth.convertToHtml({arrayBuffer:data});
-  const doc=new DOMParser().parseFromString(result.value,'text/html');
-  const tables=Array.from(doc.querySelectorAll('table'));
-  const totalTables=tables.length||1;
-  for(let i=0;i<tables.length;i++){
-   const rows=Array.from(tables[i].querySelectorAll('tr')).map(tr=>Array.from(tr.querySelectorAll('th,td')).map(c=>c.textContent.trim()));
-   const before=added.length;
-   await parseRowsInBatches(rows,file.name,'Table '+(i+1),added,(br,cnt)=>{
-    if(onFileProgress)onFileProgress(0.25+((i+br)/totalTables)*0.75,cnt,'Table '+(i+1));
-   });
-   if(onFileProgress)onFileProgress(0.25+((i+1)/totalTables)*0.75,added.length-before,'Table '+(i+1));
-  }
-  return added;
- }
- if(name.endsWith('.pdf')){
-  if(typeof pdfjsLib==='undefined')throw new Error('PDF reader unavailable');
-  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-  const pdf=await pdfjsLib.getDocument({data:new Uint8Array(data)}).promise;
-  for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){
-   const page=await pdf.getPage(pageNo),content=await page.getTextContent(),lines={};
-   for(let i=0;i<content.items.length;i++){
-    const item=content.items[i];
-    if(!item.str||!item.str.trim())continue;
-    const y=Math.round(item.transform[5]/3)*3;
-    (lines[y]||(lines[y]=[])).push({x:item.transform[4],text:item.str.trim()});
-   }
-   const rows=Object.keys(lines).sort((a,b)=>Number(b)-Number(a)).map(y=>lines[y].sort((a,b)=>a.x-b.x).map(v=>v.text));
-   const before=added.length;
-   await parseRowsInBatches(rows,file.name,'Page '+pageNo,added,(br,cnt)=>{
-    if(onFileProgress)onFileProgress(0.2+((pageNo-1+br)/pdf.numPages)*0.8,cnt,'Page '+pageNo);
-   });
-   if(onFileProgress)onFileProgress(0.2+(pageNo/pdf.numPages)*0.8,added.length-before,'Page '+pageNo);
-  }
-  return added;
- }
- throw new Error('Unsupported file type');
-}
-
-function clearProgressTimer(){if(progressHideTimer){clearTimeout(progressHideTimer);progressHideTimer=null;}}
-function applyProgressDom(p){
- const box=$('importProgress');box.classList.remove('leaving');box.classList.add('show');
- const clamped=Math.max(0,Math.min(100,p.percent||0));
- setTopProgress(clamped,true);
- $('progressPercent').textContent=Math.round(clamped)+'%';
- $('progressFill').style.width=clamped+'%';
- $('progressFileCount').textContent=tr('الملفات: ','Files: ')+p.completed+' / '+p.total;
- $('progressRecordCount').textContent=tr('السجلات: ','Records: ')+Number(p.count||0).toLocaleString('en-US');
- $('progressFileName').textContent=p.fileName||'—';
- $('progressTitle').textContent=p.title||tr('جاري معالجة الملفات...','Processing files...');
- $('progressState').textContent=p.state||tr('جاري العمل','Working');
- $('progressSpinner').style.display=clamped>=100?'none':'block';
- $('progressCheck').style.display='none';
- $('progressTitle').classList.remove('progress-success','progress-error');
-}
-function setImportProgress(percent,completed,total,count,fileName,title,state){
- clearProgressTimer();
- pendingProgress={percent,completed,total,count,fileName,title,state};
- if(progressRenderRaf)return;
- progressRenderRaf=requestAnimationFrame(()=>{
-  progressRenderRaf=null;
-  if(pendingProgress)applyProgressDom(pendingProgress);
- });
-}
-function finishImportProgress(success,message,count,total){
- clearProgressTimer();
- if(progressRenderRaf){cancelAnimationFrame(progressRenderRaf);progressRenderRaf=null;}
- pendingProgress=null;
- const box=$('importProgress');box.classList.remove('leaving');box.classList.add('show');
- $('progressSpinner').style.display='none';$('progressCheck').style.display=success?'inline':'none';
- $('progressTitle').textContent=message;
- $('progressTitle').classList.toggle('progress-success',success);$('progressTitle').classList.toggle('progress-error',!success);
- $('progressPercent').textContent=success?'100%':'!';
- $('progressState').textContent=success?tr('اكتمل','Completed'):tr('تعذر الإكمال','Failed');
- $('progressRecordCount').textContent=tr('السجلات: ','Records: ')+Number(count||0).toLocaleString('en-US');
- $('progressFileCount').textContent=tr('الملفات: ','Files: ')+total+' / '+total;
- $('progressFill').style.width=success?'100%':'0%';
- setTopProgress(success?100:0,success);
- const delay=success?1300:900;
- progressHideTimer=setTimeout(()=>{
-  setTopProgress(0,false);box.classList.add('leaving');box.classList.remove('show');
-  progressHideTimer=setTimeout(()=>box.classList.remove('leaving'),460);
- },delay);
-}
-
-function setFilesCollapsed(collapsed){
- const area=$('filesArea'),btn=$('toggleFilesCardBtn');
- if(!area||!btn)return;
- area.classList.toggle('collapsed',collapsed);
- btn.textContent=collapsed?tr('توسيع','Expand'):tr('طي','Collapse');
-}
-
-async function handleIncomingFiles(files){
- if(importing||!files||!files.length)return;
- importing=true;$('excelFiles').disabled=true;$('forgetBtn').disabled=true;
- const recordsByFile=new Map();
- let totalExtracted=0,ok=[],failed=[];
- const totalFiles=files.length;
- setImportProgress(0,0,totalFiles,0,files[0].name,tr('جاري تجهيز الملفات...','Preparing files...'),tr('بدء','Starting'));
- try{
-  for(let i=0;i<totalFiles;i++){
-   const f=files[i];
-   try{
-    const a=await parseFile(f,(ratio,_,stateLabel)=>{
-     const overall=((i+ratio)/totalFiles)*72;
-     setImportProgress(overall,ok.length,totalFiles,totalExtracted+a.length,f.name,tr('قراءة وتحليل ','Parsing ')+(i+1)+' / '+totalFiles,stateLabel);
+  if (!ok) return;
+  const prevRecords = records, prevMeta = new Map(fileMeta);
+  records = records.filter(r => r._file !== fileName);
+  fileMeta.delete(fileName);
+  await rebuildIndexChunked();
+  updateStatsAndFiles();
+  $('resultCard').style.display = 'none';
+  $('emptyCard').style.display = 'block';
+  try {
+    const db = await openDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction([STORE, META_STORE], 'readwrite');
+      deleteStoreByFile(tx.objectStore(STORE), fileName).then(() => tx.objectStore(META_STORE).delete(fileName), reject);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
     });
-    if(a.length){
-     recordsByFile.set(f.name,a);
-     totalExtracted+=a.length;
-     ok.push(f.name);
-    }else failed.push(f.name);
-   }catch(err){failed.push(f.name+' — '+(err.message||'Read error'));}
-   await yieldFrame();
+    $('fileStatus').textContent = tr('تم حذف الملف: ', 'Deleted file: ') + fileName;
+  } catch (err) {
+    console.error(err);
+    records = prevRecords;
+    fileMeta = prevMeta;
+    await rebuildIndexChunked();
+    updateStatsAndFiles();
   }
-  if(ok.length){
-   const prevRecords=records,prevMeta=new Map(fileMeta);
-   const names=new Set(ok),replacedCount=records.filter(r=>names.has(r._file)).length;
-   const candidate=records.filter(r=>!names.has(r._file));
-   ok.forEach(n=>appendItems(candidate,recordsByFile.get(n)||[]));
-   records=candidate;
-   const now=new Date().toISOString();
-   ok.forEach(n=>{const prev=fileMeta.get(n)||{alias:'',hidden:false};fileMeta.set(n,{...prev,updatedAt:now});});
+}
 
-   setImportProgress(74,ok.length,totalFiles,totalExtracted,ok[0],tr('حفظ في قاعدة البيانات...','Saving to IndexedDB...'),tr('تخزين','Saving'));
-   await saveRecordsForFiles(ok,recordsByFile,(done,total,fname)=>{
-    const saveRatio=74+(done/Math.max(total,1))*16;
-    setImportProgress(saveRatio,ok.length,totalFiles,totalExtracted,fname,tr('حفظ الحزم...','Saving chunks...'),`${done}/${total}`);
-   });
-
-   setImportProgress(91,ok.length,totalFiles,totalExtracted,ok[0],tr('بناء الفهارس...','Building indexes...'),tr('فهرسة','Indexing'));
-   await rebuildIndexChunked(r=>{
-    setImportProgress(91+r*9,ok.length,totalFiles,totalExtracted,ok[ok.length-1],tr('بناء الفهارس...','Building indexes...'),Math.round(r*100)+'%');
-   });
-   updateStatsAndFiles();
-
-   const replaceNote=replacedCount?tr(' (تم تحديث '+replacedCount.toLocaleString('en-US')+' سجل سابق)',' (replaced '+replacedCount.toLocaleString('en-US')+' previous)'):'';
-   $('fileStatus').textContent=tr('تم تحميل ','Loaded ')+ok.length+tr(' ملف. الإجمالي: ',' file(s). Total: ')+records.length.toLocaleString('en-US')+replaceNote;
-   finishImportProgress(true,tr('اكتمل الرفع والحفظ بنجاح','Upload completed'),totalExtracted,totalFiles);
-   if(window.innerWidth<=900)setTimeout(()=>setFilesCollapsed(true),1400);
-  }else{
-   finishImportProgress(false,tr('لم يتم استخراج أي سجلات','No records extracted'),0,totalFiles);
-   $('fileStatus').textContent=failed.join(' | ');
+async function parseRowsInBatches(rows, fileName, sheetName, added, onBatchRatio) {
+  let mappingOverride = null;
+  const total = rows.length || 1;
+  for (let start = 0; start < rows.length; start += WORKER_BATCH_ROWS) {
+    const slice = rows.slice(start, start + WORKER_BATCH_ROWS);
+    if (start > 0) slice.unshift(rows[0]);
+    let res = await runParserWorker('rows', slice, fileName, sheetName, mappingOverride);
+    if (res.needsMapping && res.headers?.length) {
+      const chosen = await openMapperModal(fileName, sheetName, res.headers);
+      if (chosen) {
+        mappingOverride = chosen;
+        learnFromMapping(res.headers, chosen);
+        res = await runParserWorker('rows', slice, fileName, sheetName, mappingOverride);
+      }
+    }
+    if (res.records?.length) {
+      appendItems(added, res.records);
+      learnFromMapping(res.headers, res.mapping);
+    }
+    if (onBatchRatio) onBatchRatio(Math.min(1, (start + slice.length) / total), res.records?.length || 0);
+    await yieldFrame();
   }
- }catch(err){
-  finishImportProgress(false,tr('حدث خطأ أثناء المعالجة','Processing error'),totalExtracted,totalFiles);
-  $('fileStatus').textContent=err.message||'Error';
- }finally{importing=false;$('excelFiles').disabled=false;$('forgetBtn').disabled=false;$('excelFiles').value='';}
 }
 
-$('excelFiles').addEventListener('change',e=>handleIncomingFiles(Array.from(e.target.files||[])));
-$('toggleFilesCardBtn').addEventListener('click',()=>setFilesCollapsed(!$('filesArea').classList.contains('collapsed')));
-
-const filesArea=$('filesArea');
-['dragenter','dragover'].forEach(ev=>filesArea.addEventListener(ev,e=>{if(importing)return;e.preventDefault();filesArea.classList.add('drag-over');}));
-['dragleave','drop'].forEach(ev=>filesArea.addEventListener(ev,e=>{e.preventDefault();filesArea.classList.remove('drag-over');}));
-filesArea.addEventListener('drop',e=>{if(importing)return;const dropped=Array.from(e.dataTransfer?.files||[]);if(dropped.length)handleIncomingFiles(dropped);});
-
-function findCoordinate(text){
- const s=String(text||'').replace(/[،;]/g,',');
- const m=s.match(/(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)/);
- if(m){const lat=Number(m[1]),lon=Number(m[2]);if(Math.abs(lat)<=90&&Math.abs(lon)<=180)return [lat,lon];}
- return null;
-}
-function haversineKm(a,b){
- const R=6371,dLat=(b[0]-a[0])*Math.PI/180,dLon=(b[1]-a[1])*Math.PI/180;
- const x=Math.sin(dLat/2)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLon/2)**2;
- return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
-}
-function updateGpsUi(pair){
- const statusEl=$('gpsStatus'),badgeEl=$('gpsPriority');
- if(!pair){statusEl.textContent=tr('لا توجد إحداثيات صالحة لحساب المسافة.','No valid coordinates for distance calculation.');badgeEl.classList.add('hidden');return;}
- if(!userCoords){statusEl.textContent=tr('احسب المسافة بين موقعك الحالي والعداد لترتيب الأولوية الميدانية.','Calculate distance between your GPS location and the meter for field priority.');badgeEl.classList.add('hidden');return;}
- const km=haversineKm(userCoords,pair);
- const distText=km<1?Math.round(km*1000)+' '+tr('متر','m'):km.toFixed(2)+' '+tr('كم','km');
- statusEl.textContent=tr('المسافة التقريبية: ','Approx. distance: ')+distText;
- badgeEl.classList.remove('hidden','near','mid');
- if(km<=1){badgeEl.classList.add('near');badgeEl.textContent=tr('أولوية قصوى (قريب)','High priority (nearby)');}
- else if(km<=5){badgeEl.classList.add('mid');badgeEl.textContent=tr('أولوية متوسطة','Medium priority');}
- else{badgeEl.textContent=tr('بعيد نسبياً','Far');}
-}
-
-$('gpsBtn').addEventListener('click',()=>{
- if(!navigator.geolocation){$('gpsStatus').textContent=tr('المتصفح لا يدعم GPS.','Geolocation unsupported.');return;}
- $('gpsStatus').textContent=tr('جاري تحديد موقعك...','Detecting GPS location...');
- navigator.geolocation.getCurrentPosition(pos=>{
-  userCoords=[pos.coords.latitude,pos.coords.longitude];
-  if(currentMatches.length>1){
-   currentMatches.sort((a,b)=>{
-    const ca=findCoordinate(a.coordinates),cb=findCoordinate(b.coordinates);
-    return (ca?haversineKm(userCoords,ca):1e9)-(cb?haversineKm(userCoords,cb):1e9);
-   });
-   currentMatchIndex=0;renderMatch();
-  }else{
-   const found=currentMatches[currentMatchIndex];
-   updateGpsUi(found?findCoordinate(found.coordinates):null);
+async function readCsvWithRealProgress(file, onByteRatio) {
+  if (!file.stream || typeof TextDecoder === 'undefined') {
+    const txt = await file.text();
+    if (onByteRatio) onByteRatio(1);
+    return txt;
   }
- },()=>{$('gpsStatus').textContent=tr('تعذر الحصول على إذن الموقع.','GPS permission denied.');},{enableHighAccuracy:true,timeout:10000});
+  const reader = file.stream().getReader();
+  const decoder = new TextDecoder('utf-8', { fatal: false });
+  const total = file.size || 1;
+  let readBytes = 0, text = '';
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    readBytes += value.byteLength;
+    text += decoder.decode(value, { stream: true });
+    if (onByteRatio) onByteRatio(Math.min(1, readBytes / total));
+  }
+  text += decoder.decode();
+  if (onByteRatio) onByteRatio(1);
+  return text;
+}
+
+async function parseFile(file, onFileProgress) {
+  const name = file.name.toLowerCase();
+  const added = [];
+  if (name.endsWith('.csv')) {
+    const txt = await readCsvWithRealProgress(file, r => {
+      if (onFileProgress) onFileProgress(r * 0.35, 0, tr('قراءة CSV...', 'Reading CSV...'));
+    });
+    let res = await runParserWorker('csv', txt, file.name, 'CSV', null);
+    if (res.needsMapping && res.headers?.length) {
+      const chosen = await openMapperModal(file.name, 'CSV', res.headers);
+      if (chosen) {
+        learnFromMapping(res.headers, chosen);
+        res = await runParserWorker('csv', txt, file.name, 'CSV', chosen);
+      }
+    }
+    if (res.records?.length) { appendItems(added, res.records); learnFromMapping(res.headers, res.mapping); }
+    if (onFileProgress) onFileProgress(1, added.length, tr('اكتمل تحليل CSV', 'CSV parsed'));
+    return added;
+  }
+
+  const data = await file.arrayBuffer();
+  if (onFileProgress) onFileProgress(0.15, 0, tr('قراءة الملف...', 'Reading file...'));
+
+  if (/\.(xlsx|xls|xlsm)$/.test(name)) {
+    if (typeof XLSX === 'undefined') throw new Error('Excel reader unavailable.');
+    const wb = XLSX.read(data, { type: 'array', dense: true, cellFormula: false, cellHTML: false, cellNF: false });
+    const totalSheets = wb.SheetNames.length || 1;
+    for (let s = 0; s < wb.SheetNames.length; s++) {
+      const sheetName = wb.SheetNames[s];
+      if (/metadata|gvdata|properties|summary/i.test(sheetName)) continue;
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '', raw: false, blankrows: false });
+      const before = added.length;
+      await parseRowsInBatches(rows, file.name, sheetName, added, (br, cnt) => {
+        const ratio = 0.2 + ((s + br) / totalSheets) * 0.8;
+        if (onFileProgress) onFileProgress(ratio, cnt, sheetName);
+      });
+      if (onFileProgress) onFileProgress(0.2 + ((s + 1) / totalSheets) * 0.8, added.length - before, sheetName);
+    }
+    return added;
+  }
+
+  if (name.endsWith('.docx')) {
+    if (typeof mammoth === 'undefined') throw new Error('Word reader unavailable');
+    const result = await mammoth.convertToHtml({ arrayBuffer: data });
+    const doc = new DOMParser().parseFromString(result.value, 'text/html');
+    const tables = Array.from(doc.querySelectorAll('table'));
+    const totalTables = tables.length || 1;
+    for (let i = 0; i < tables.length; i++) {
+      const rows = Array.from(tables[i].querySelectorAll('tr')).map(tr => Array.from(tr.querySelectorAll('th,td')).map(c => c.textContent.trim()));
+      const before = added.length;
+      await parseRowsInBatches(rows, file.name, 'Table ' + (i + 1), added, (br, cnt) => {
+        if (onFileProgress) onFileProgress(0.25 + ((i + br) / totalTables) * 0.75, cnt, 'Table ' + (i + 1));
+      });
+      if (onFileProgress) onFileProgress(0.25 + ((i + 1) / totalTables) * 0.75, added.length - before, 'Table ' + (i + 1));
+    }
+    return added;
+  }
+
+  if (name.endsWith('.pdf')) {
+    if (typeof pdfjsLib === 'undefined') throw new Error('PDF reader unavailable');
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(data) }).promise;
+    for (let pageNo = 1; pageNo <= pdf.numPages; pageNo++) {
+      const page = await pdf.getPage(pageNo), content = await page.getTextContent(), lines = {};
+      for (let i = 0; i < content.items.length; i++) {
+        const item = content.items[i];
+        if (!item.str || !item.str.trim()) continue;
+        const y = Math.round(item.transform[5] / 3) * 3;
+        (lines[y] || (lines[y] = [])).push({ x: item.transform[4], text: item.str.trim() });
+      }
+      const rows = Object.keys(lines).sort((a, b) => Number(b) - Number(a)).map(y => lines[y].sort((a, b) => a.x - b.x).map(v => v.text));
+      const before = added.length;
+      await parseRowsInBatches(rows, file.name, 'Page ' + pageNo, added, (br, cnt) => {
+        if (onFileProgress) onFileProgress(0.2 + ((pageNo - 1 + br) / pdf.numPages) * 0.8, cnt, 'Page ' + pageNo);
+      });
+      if (onFileProgress) onFileProgress(0.2 + (pageNo / pdf.numPages) * 0.8, added.length - before, 'Page ' + pageNo);
+    }
+    return added;
+  }
+
+  throw new Error('Unsupported file type');
+}
+
+function clearProgressTimer() {
+  if (progressHideTimer) { clearTimeout(progressHideTimer); progressHideTimer = null; }
+}
+
+function applyProgressDom(p) {
+  const box = $('importProgress');
+  box.classList.remove('leaving');
+  box.classList.add('show');
+  const clamped = Math.max(0, Math.min(100, p.percent || 0));
+  setTopProgress(clamped, true);
+  $('progressPercent').textContent = Math.round(clamped) + '%';
+  $('progressFill').style.width = clamped + '%';
+  $('progressFileCount').textContent = tr('الملفات: ', 'Files: ') + p.completed + ' / ' + p.total;
+  $('progressRecordCount').textContent = tr('السجلات: ', 'Records: ') + Number(p.count || 0).toLocaleString('en-US');
+  $('progressFileName').textContent = p.fileName || '—';
+  $('progressTitle').textContent = p.title || tr('جاري معالجة الملفات...', 'Processing files...');
+  $('progressState').textContent = p.state || tr('جاري العمل', 'Working');
+  $('progressSpinner').style.display = clamped >= 100 ? 'none' : 'block';
+  $('progressCheck').style.display = 'none';
+  $('progressTitle').classList.remove('progress-success', 'progress-error');
+}
+
+function setImportProgress(percent, completed, total, count, fileName, title, state) {
+  clearProgressTimer();
+  pendingProgress = { percent, completed, total, count, fileName, title, state };
+  if (progressRenderRaf) return;
+  progressRenderRaf = requestAnimationFrame(() => {
+    progressRenderRaf = null;
+    if (pendingProgress) applyProgressDom(pendingProgress);
+  });
+}
+
+function finishImportProgress(success, message, count, total) {
+  clearProgressTimer();
+  if (progressRenderRaf) { cancelAnimationFrame(progressRenderRaf); progressRenderRaf = null; }
+  pendingProgress = null;
+  const box = $('importProgress');
+  box.classList.remove('leaving');
+  box.classList.add('show');
+  $('progressSpinner').style.display = 'none';
+  $('progressCheck').style.display = success ? 'inline' : 'none';
+  $('progressTitle').textContent = message;
+  $('progressTitle').classList.toggle('progress-success', success);
+  $('progressTitle').classList.toggle('progress-error', !success);
+  $('progressPercent').textContent = success ? '100%' : '!';
+  $('progressState').textContent = success ? tr('اكتمل', 'Completed') : tr('تعذر الإكمال', 'Failed');
+  $('progressRecordCount').textContent = tr('السجلات: ', 'Records: ') + Number(count || 0).toLocaleString('en-US');
+  $('progressFileCount').textContent = tr('الملفات: ', 'Files: ') + total + ' / ' + total;
+  $('progressFill').style.width = success ? '100%' : '0%';
+  setTopProgress(success ? 100 : 0, success);
+  const delay = success ? 1300 : 900;
+  progressHideTimer = setTimeout(() => {
+    setTopProgress(0, false);
+    box.classList.add('leaving');
+    box.classList.remove('show');
+    progressHideTimer = setTimeout(() => box.classList.remove('leaving'), 460);
+  }, delay);
+}
+
+function setFilesCollapsed(collapsed) {
+  const area = $('filesArea'), btn = $('toggleFilesCardBtn');
+  if (!area || !btn) return;
+  area.classList.toggle('collapsed', collapsed);
+  btn.textContent = collapsed ? tr('توسيع', 'Expand') : tr('طي', 'Collapse');
+}
+
+async function handleIncomingFiles(files) {
+  if (importing || !files || !files.length) return;
+  importing = true;
+  $('excelFiles').disabled = true;
+  $('forgetBtn').disabled = true;
+  const recordsByFile = new Map();
+  let totalExtracted = 0;
+  const ok = [];
+  const failed = [];
+  const totalFiles = files.length;
+  setImportProgress(0, 0, totalFiles, 0, files[0].name, tr('جاري تجهيز الملفات...', 'Preparing files...'), tr('بدء', 'Starting'));
+  try {
+    for (let i = 0; i < totalFiles; i++) {
+      const f = files[i];
+      let extractedRows = [];
+      try {
+        extractedRows = await parseFile(f, (ratio, _, stateLabel) => {
+          const overall = ((i + ratio) / totalFiles) * 72;
+          setImportProgress(overall, ok.length, totalFiles, totalExtracted + extractedRows.length, f.name, tr('قراءة وتحليل ', 'Parsing ') + (i + 1) + ' / ' + totalFiles, stateLabel);
+        });
+        if (extractedRows.length) {
+          recordsByFile.set(f.name, extractedRows);
+          totalExtracted += extractedRows.length;
+          ok.push(f.name);
+        } else failed.push(f.name);
+      } catch (err) {
+        failed.push(f.name + ' — ' + (err.message || 'Read error'));
+      }
+      await yieldFrame();
+    }
+    if (ok.length) {
+      const names = new Set(ok);
+      const replacedCount = records.filter(r => names.has(r._file)).length;
+      const candidate = records.filter(r => !names.has(r._file));
+      ok.forEach(n => appendItems(candidate, recordsByFile.get(n) || []));
+      records = candidate;
+      const now = new Date().toISOString();
+      ok.forEach(n => { const prev = fileMeta.get(n) || { alias: '', hidden: false }; fileMeta.set(n, { ...prev, updatedAt: now }); });
+
+      setImportProgress(74, ok.length, totalFiles, totalExtracted, ok[0], tr('حفظ في قاعدة البيانات...', 'Saving to IndexedDB...'), tr('تخزين', 'Saving'));
+      await saveRecordsForFiles(ok, recordsByFile, (done, total, fname) => {
+        const saveRatio = 74 + (done / Math.max(total, 1)) * 16;
+        setImportProgress(saveRatio, ok.length, totalFiles, totalExtracted, fname, tr('حفظ الحزم...', 'Saving chunks...'), `${done}/${total}`);
+      });
+
+      setImportProgress(91, ok.length, totalFiles, totalExtracted, ok[0], tr('بناء الفهارس...', 'Building indexes...'), tr('فهرسة', 'Indexing'));
+      await rebuildIndexChunked(r => {
+        setImportProgress(91 + r * 9, ok.length, totalFiles, totalExtracted, ok[ok.length - 1], tr('بناء الفهارس...', 'Building indexes...'), Math.round(r * 100) + '%');
+      });
+      updateStatsAndFiles();
+
+      const replaceNote = replacedCount ? tr(' (تم تحديث ' + replacedCount.toLocaleString('en-US') + ' سجل سابق)', ' (replaced ' + replacedCount.toLocaleString('en-US') + ' previous)') : '';
+      $('fileStatus').textContent = tr('تم تحميل ', 'Loaded ') + ok.length + tr(' ملف. الإجمالي: ', ' file(s). Total: ') + records.length.toLocaleString('en-US') + replaceNote;
+      finishImportProgress(true, tr('اكتمل الرفع والحفظ بنجاح', 'Upload completed'), totalExtracted, totalFiles);
+      if (window.innerWidth <= 900) setTimeout(() => setFilesCollapsed(true), 1400);
+    } else {
+      finishImportProgress(false, tr('لم يتم استخراج أي سجلات', 'No records extracted'), 0, totalFiles);
+      $('fileStatus').textContent = failed.join(' | ');
+    }
+  } catch (err) {
+    finishImportProgress(false, tr('حدث خطأ أثناء المعالجة', 'Processing error'), totalExtracted, totalFiles);
+    $('fileStatus').textContent = err.message || 'Error';
+  } finally {
+    importing = false;
+    $('excelFiles').disabled = false;
+    $('forgetBtn').disabled = false;
+    $('excelFiles').value = '';
+  }
+}
+
+$('excelFiles').addEventListener('change', e => handleIncomingFiles(Array.from(e.target.files || [])));
+$('toggleFilesCardBtn').addEventListener('click', () => setFilesCollapsed(!$('filesArea').classList.contains('collapsed')));
+
+const filesArea = $('filesArea');
+['dragenter', 'dragover'].forEach(ev => filesArea.addEventListener(ev, e => {
+  if (importing) return;
+  e.preventDefault();
+  filesArea.classList.add('drag-over');
+}));
+['dragleave', 'drop'].forEach(ev => filesArea.addEventListener(ev, e => {
+  e.preventDefault();
+  filesArea.classList.remove('drag-over');
+}));
+filesArea.addEventListener('drop', e => {
+  if (importing) return;
+  const dropped = Array.from(e.dataTransfer?.files || []);
+  if (dropped.length) handleIncomingFiles(dropped);
 });
 
-function saveRecentSearch(q){
- if(!q)return;
- recentSearches=[q,...recentSearches.filter(x=>x!==q)].slice(0,6);
- try{localStorage.setItem(RECENT_KEY,JSON.stringify(recentSearches));}catch(_){}
- renderRecentSearches();
-}
-function renderRecentSearches(){
- const box=$('recentSearches');
- if(!box)return;
- if(!recentSearches.length){box.innerHTML='';return;}
- box.innerHTML=recentSearches.map(q=>`<button class="recent-chip" type="button" data-q="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join('');
- box.querySelectorAll('.recent-chip').forEach(btn=>btn.addEventListener('click',()=>{$('subscription').value=btn.dataset.q;$('stickyInput').value=btn.dataset.q;doSearch();}));
- attachPressEffects();
+function findCoordinate(text) {
+  const s = String(text || '').replace(/[،;]/g, ',');
+  const m = s.match(/(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)/);
+  if (m) {
+    const lat = Number(m[1]), lon = Number(m[2]);
+    if (Math.abs(lat) <= 90 && Math.abs(lon) <= 180) return [lat, lon];
+  }
+  return null;
 }
 
-function renderMatch(){
- const found=currentMatches[currentMatchIndex];if(!found)return;
- $('outSub').textContent=found.subscription||'—';
- $('outMeter').textContent=found.meter||tr('غير متوفر','Not available');
- $('outMeter').classList.toggle('missing',!found.meter);
- $('outRef').textContent=found.ref||tr('غير متوفر','Not available');
- $('outRef').classList.toggle('missing',!found.ref);
- $('outCoords').textContent=found.coordinates||tr('غير متوفرة','Not available');
- $('outCoords').classList.toggle('missing',!found.coordinates);
-
- const pair=findCoordinate(found.coordinates),link=$('mapLink');
- if(pair){link.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(pair[0]+','+pair[1]);link.classList.remove('hidden');}
- else{link.href='#';link.classList.add('hidden');}
- updateGpsUi(pair);
-
- const modeLabel=currentMatchMode==='meter'?tr('مطابقة برقم العداد','Meter match'):currentMatchMode==='ref'?tr('مطابقة بالمحول / المرجع','TRF / Ref match'):tr('مطابقة برقم الاشتراك','Subscription match');
- const total=currentMatches.length;
- $('matchBadge').textContent=total>1?`${modeLabel} (${currentMatchIndex+1}/${total})`:modeLabel;
- $('prevMatchBtn').classList.toggle('hidden',total<=1);$('nextMatchBtn').classList.toggle('hidden',total<=1);
- $('prevMatchBtn').disabled=total<=1;$('nextMatchBtn').disabled=total<=1;
- const meta=fileMeta.get(found._file);
- const displayFile=(meta&&meta.alias)||found._file||'—';
- $('sourceInfo').textContent=tr('مصدر البيانات: ','Source: ')+displayFile+' · '+tr('الورقة: ','Sheet: ')+(found._sheet||'—');
+function haversineKm(a, b) {
+  const R = 6371, dLat = (b[0] - a[0]) * Math.PI / 180, dLon = (b[1] - a[1]) * Math.PI / 180;
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * Math.PI / 180) * Math.cos(b[0] * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
 }
 
-function doSearch(){
- const raw=$('subscription').value.trim();
- const qDigits=digits(raw).trim();
- const qNorm=norm(raw).trim();
- $('stickyInput').value=$('subscription').value;
- searches++;updateStatsAndFiles();
- $('resultCard').style.display='none';$('resultCard').classList.remove('show-result');$('emptyCard').style.display='block';
- if(!raw){$('searchStatus').textContent=tr('اكتب رقم الاشتراك أو العداد أو المحول أولاً.','Enter a subscription, meter or TRF number first.');$('subscription').focus();return;}
- const subList=qDigits?subIndex.get(qDigits):null;
- const meterList=!subList?.length&&qDigits?meterIndex.get(qDigits):null;
- const refList=!subList?.length&&!meterList?.length?(refIndex.get(qNorm)||refIndex.get(qDigits)):null;
- if(subList&&subList.length){currentMatches=[...subList];currentMatchMode='sub';}
- else if(meterList&&meterList.length){currentMatches=[...meterList];currentMatchMode='meter';}
- else if(refList&&refList.length){currentMatches=[...refList];currentMatchMode='ref';}
- else{currentMatches=[];$('searchStatus').textContent=tr('لم يتم العثور على نتيجة مطابقة.','No matching record found.');return;}
- if(userCoords){
-  currentMatches.sort((a,b)=>{
-   const ca=findCoordinate(a.coordinates),cb=findCoordinate(b.coordinates);
-   return (ca?haversineKm(userCoords,ca):1e9)-(cb?haversineKm(userCoords,cb):1e9);
+function updateGpsUi(pair) {
+  const statusEl = $('gpsStatus'), badgeEl = $('gpsPriority');
+  if (!pair) {
+    statusEl.textContent = tr('لا توجد إحداثيات صالحة لحساب المسافة.', 'No valid coordinates for distance calculation.');
+    badgeEl.classList.add('hidden');
+    return;
+  }
+  if (!userCoords) {
+    statusEl.textContent = tr('احسب المسافة بين موقعك الحالي والعداد لترتيب الأولوية الميدانية.', 'Calculate distance between your GPS location and the meter for field priority.');
+    badgeEl.classList.add('hidden');
+    return;
+  }
+  const km = haversineKm(userCoords, pair);
+  const distText = km < 1 ? Math.round(km * 1000) + ' ' + tr('متر', 'm') : km.toFixed(2) + ' ' + tr('كم', 'km');
+  statusEl.textContent = tr('المسافة التقريبية: ', 'Approx. distance: ') + distText;
+  badgeEl.classList.remove('hidden', 'near', 'mid');
+  if (km <= 1) { badgeEl.classList.add('near'); badgeEl.textContent = tr('أولوية قصوى (قريب)', 'High priority (nearby)'); }
+  else if (km <= 5) { badgeEl.classList.add('mid'); badgeEl.textContent = tr('أولوية متوسطة', 'Medium priority'); }
+  else { badgeEl.textContent = tr('بعيد نسبياً', 'Far'); }
+}
+
+$('gpsBtn').addEventListener('click', () => {
+  if (!navigator.geolocation) { $('gpsStatus').textContent = tr('المتصفح لا يدعم GPS.', 'Geolocation unsupported.'); return; }
+  $('gpsStatus').textContent = tr('جاري تحديد موقعك...', 'Detecting GPS location...');
+  navigator.geolocation.getCurrentPosition(pos => {
+    userCoords = [pos.coords.latitude, pos.coords.longitude];
+    if (currentMatches.length > 1) {
+      currentMatches.sort((a, b) => {
+        const ca = findCoordinate(a.coordinates), cb = findCoordinate(b.coordinates);
+        return (ca ? haversineKm(userCoords, ca) : 1e9) - (cb ? haversineKm(userCoords, cb) : 1e9);
+      });
+      currentMatchIndex = 0;
+      renderMatch();
+    } else {
+      const found = currentMatches[currentMatchIndex];
+      updateGpsUi(found ? findCoordinate(found.coordinates) : null);
+    }
+  }, () => { $('gpsStatus').textContent = tr('تعذر الحصول على إذن الموقع.', 'GPS permission denied.'); }, { enableHighAccuracy: true, timeout: 10000 });
+});
+
+function saveRecentSearch(q) {
+  if (!q) return;
+  recentSearches = [q, ...recentSearches.filter(x => x !== q)].slice(0, 6);
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify(recentSearches)); } catch (_) {}
+  renderRecentSearches();
+}
+
+function renderRecentSearches() {
+  const box = $('recentSearches');
+  if (!box) return;
+  box.innerHTML = '';
+  if (!recentSearches.length) return;
+  const frag = document.createDocumentFragment();
+  recentSearches.forEach(q => {
+    const btn = document.createElement('button');
+    btn.className = 'recent-chip';
+    btn.type = 'button';
+    btn.textContent = q;
+    btn.addEventListener('click', () => {
+      $('subscription').value = q;
+      $('stickyInput').value = q;
+      doSearch();
+    });
+    frag.appendChild(btn);
   });
- }
- currentMatchIndex=0;saveRecentSearch(raw);renderMatch();
- $('resultCard').style.display='block';$('emptyCard').style.display='none';
- $('searchStatus').textContent=tr('اكتمل البحث.','Search completed.');
- void $('resultCard').offsetWidth;$('resultCard').classList.add('show-result');
- setTimeout(()=>animateSectionTransition('resultCard',$('searchBtn'),false),70);
+  box.appendChild(frag);
+  attachPressEffects();
 }
 
-$('prevMatchBtn').addEventListener('click',()=>{if(currentMatches.length<2)return;currentMatchIndex=(currentMatchIndex-1+currentMatches.length)%currentMatches.length;renderMatch();});
-$('nextMatchBtn').addEventListener('click',()=>{if(currentMatches.length<2)return;currentMatchIndex=(currentMatchIndex+1)%currentMatches.length;renderMatch();});
+function renderMatch() {
+  const found = currentMatches[currentMatchIndex];
+  if (!found) return;
+  $('outSub').textContent = found.subscription || '—';
+  $('outMeter').textContent = found.meter || tr('غير متوفر', 'Not available');
+  $('outMeter').classList.toggle('missing', !found.meter);
+  $('outRef').textContent = found.ref || tr('غير متوفر', 'Not available');
+  $('outRef').classList.toggle('missing', !found.ref);
+  $('outCoords').textContent = found.coordinates || tr('غير متوفرة', 'Not available');
+  $('outCoords').classList.toggle('missing', !found.coordinates);
 
-document.querySelectorAll('.copy-mini').forEach(btn=>btn.addEventListener('click',async()=>{
- const target=$(btn.dataset.copy),val=target?target.textContent.trim():'';
- if(!val||val==='—')return;
- try{
-  await navigator.clipboard.writeText(val);
-  const txt=btn.querySelector('.copy-txt'),ico=btn.querySelector('.copy-ico'),orig=txt?txt.textContent:btn.textContent;
-  if(txt)txt.textContent=tr('تم النسخ','Copied');if(ico)ico.innerHTML=makeGlassIcon('check','sm glow');btn.classList.add('copied');
-  setTimeout(()=>{if(txt)txt.textContent=orig;if(ico)ico.innerHTML=makeGlassIcon('copy','sm');btn.classList.remove('copied');},1200);
- }catch(_){}
+  const pair = findCoordinate(found.coordinates), link = $('mapLink');
+  if (pair) {
+    link.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(pair[0] + ',' + pair[1]);
+    link.classList.remove('hidden');
+  } else {
+    link.href = '#';
+    link.classList.add('hidden');
+  }
+  updateGpsUi(pair);
+
+  const modeLabel = currentMatchMode === 'meter'
+    ? tr('مطابقة برقم العداد', 'Meter match')
+    : currentMatchMode === 'ref'
+      ? tr('مطابقة بالمحول / المرجع', 'TRF / Ref match')
+      : tr('مطابقة برقم الاشتراك', 'Subscription match');
+  const total = currentMatches.length;
+  $('matchBadge').textContent = total > 1 ? `${modeLabel} (${currentMatchIndex + 1}/${total})` : modeLabel;
+  $('prevMatchBtn').classList.toggle('hidden', total <= 1);
+  $('nextMatchBtn').classList.toggle('hidden', total <= 1);
+  $('prevMatchBtn').disabled = total <= 1;
+  $('nextMatchBtn').disabled = total <= 1;
+  const meta = fileMeta.get(found._file);
+  const displayFile = (meta && meta.alias) || found._file || '—';
+  $('sourceInfo').textContent = tr('مصدر البيانات: ', 'Source: ') + displayFile + ' · ' + tr('الورقة: ', 'Sheet: ') + (found._sheet || '—');
+}
+
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+async function generateResultShareImage(found) {
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1280;
+  const ctx = canvas.getContext('2d');
+  const dir = language === 'ar' ? 'rtl' : 'ltr';
+  ctx.direction = dir;
+
+  const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+  if (isDark) {
+    bgGrad.addColorStop(0, '#0D2432');
+    bgGrad.addColorStop(0.55, '#133245');
+    bgGrad.addColorStop(1, '#091A24');
+  } else {
+    bgGrad.addColorStop(0, '#EBF6FC');
+    bgGrad.addColorStop(0.55, '#D3EBF9');
+    bgGrad.addColorStop(1, '#C2E2F5');
+  }
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const glow = ctx.createRadialGradient(860, 180, 20, 860, 180, 420);
+  glow.addColorStop(0, isDark ? 'rgba(124,180,206,0.24)' : 'rgba(73,135,164,0.22)');
+  glow.addColorStop(1, 'rgba(73,135,164,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const cardX = 64, cardY = 84, cardW = 952, cardH = 1112;
+  ctx.save();
+  ctx.shadowColor = isDark ? 'rgba(0,0,0,0.45)' : 'rgba(26,67,90,0.16)';
+  ctx.shadowBlur = 44;
+  ctx.shadowOffsetY = 20;
+  drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 44);
+  ctx.fillStyle = isDark ? 'rgba(19,50,69,0.92)' : 'rgba(255,255,255,0.90)';
+  ctx.fill();
+  ctx.restore();
+
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = isDark ? 'rgba(124,180,206,0.28)' : 'rgba(26,67,90,0.14)';
+  drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 44);
+  ctx.stroke();
+
+  const hdrGrad = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + 190);
+  hdrGrad.addColorStop(0, '#1A435A');
+  hdrGrad.addColorStop(1, '#4987A4');
+  drawRoundedRect(ctx, cardX + 24, cardY + 24, cardW - 48, 176, 30);
+  ctx.fillStyle = hdrGrad;
+  ctx.fill();
+
+  ctx.textAlign = language === 'ar' ? 'right' : 'left';
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '700 40px system-ui, -apple-system, sans-serif';
+  const titleX = language === 'ar' ? cardX + cardW - 60 : cardX + 60;
+  ctx.fillText(tr('مستكشف العدادات — نتيجة البحث', 'Meter Explorer — Search Result'), titleX, cardY + 102);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  ctx.font = '500 26px system-ui, -apple-system, sans-serif';
+  ctx.fillText($('matchBadge').textContent || tr('مطابقة بيانات', 'Record Match'), titleX, cardY + 158);
+
+  const meta = fileMeta.get(found._file);
+  const displayFile = (meta && meta.alias) || found._file || '—';
+  const pair = findCoordinate(found.coordinates);
+  let distLabel = '';
+  if (pair && userCoords) {
+    const km = haversineKm(userCoords, pair);
+    distLabel = km < 1 ? Math.round(km * 1000) + ' ' + tr('متر', 'm') : km.toFixed(2) + ' ' + tr('كم', 'km');
+  }
+
+  const rows = [
+    [tr('رقم الاشتراك', 'Subscription No.'), found.subscription || '—'],
+    [tr('رقم العداد', 'Meter No.'), found.meter || tr('غير متوفر', 'Not available')],
+    [tr('المحول / المرجع', 'TRF / Ref'), found.ref || tr('غير متوفر', 'Not available')],
+    [tr('الإحداثيات', 'Coordinates'), found.coordinates || tr('غير متوفرة', 'Not available')],
+    [tr('المصدر والورقة', 'Source & Sheet'), `${displayFile} · ${found._sheet || '—'}`]
+  ];
+  if (distLabel) rows.push([tr('المسافة التقريبية', 'Approx. Distance'), distLabel]);
+
+  let y = cardY + 244;
+  for (const [label, val] of rows) {
+    drawRoundedRect(ctx, cardX + 36, y, cardW - 72, 118, 24);
+    ctx.fillStyle = isDark ? 'rgba(13,36,50,0.72)' : 'rgba(211,235,249,0.52)';
+    ctx.fill();
+    ctx.strokeStyle = isDark ? 'rgba(124,180,206,0.2)' : 'rgba(26,67,90,0.1)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = isDark ? '#9EC5D8' : '#356F8B';
+    ctx.font = '600 24px system-ui, -apple-system, sans-serif';
+    ctx.fillText(label, titleX, y + 44);
+
+    ctx.fillStyle = isDark ? '#F3FAFF' : '#123143';
+    ctx.font = '700 32px system-ui, -apple-system, sans-serif';
+    const clipped = String(val).length > 44 ? String(val).slice(0, 42) + '…' : String(val);
+    ctx.fillText(clipped, titleX, y + 92);
+    y += 136;
+  }
+
+  ctx.fillStyle = isDark ? '#9EC5D8' : '#356F8B';
+  ctx.font = '600 24px system-ui, -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('a7medelta7ir · Meter Explorer', canvas.width / 2, cardY + cardH - 36);
+
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(blob => {
+      if (blob) resolve(blob);
+      else reject(new Error('Image export failed'));
+    }, 'image/png', 0.96);
+  });
+}
+
+async function shareResultToWhatsAppImage() {
+  if (sharingImage) return;
+  const found = currentMatches[currentMatchIndex];
+  if (!found) return;
+  sharingImage = true;
+  const btn = $('shareWaBtn');
+  if (btn) btn.disabled = true;
+  try {
+    const blob = await generateResultShareImage(found);
+    const fileName = `meter-result-${digits(found.subscription || found.meter || 'record') || 'record'}.png`;
+    const file = new File([blob], fileName, { type: 'image/png' });
+    const summary = `${tr('نتيجة البحث', 'Search Result')}: ${found.subscription || '—'} | ${tr('العداد', 'Meter')}: ${found.meter || '—'}`;
+
+    if (navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        title: tr('نتيجة البحث — مستكشف العدادات', 'Meter Explorer Result'),
+        text: summary,
+        files: [file]
+      });
+      $('searchStatus').textContent = tr('تمت مشاركة صورة النتيجة.', 'Result image shared.');
+    } else {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      window.open(`https://wa.me/?text=${encodeURIComponent(summary)}`, '_blank', 'noopener,noreferrer');
+      $('searchStatus').textContent = tr('تم تنزيل صورة النتيجة وفتح واتساب.', 'Result image downloaded and WhatsApp opened.');
+    }
+  } catch (err) {
+    if (err?.name !== 'AbortError') {
+      $('searchStatus').textContent = tr('تعذر إنشاء أو مشاركة الصورة.', 'Unable to create or share image.');
+    }
+  } finally {
+    sharingImage = false;
+    if (btn) btn.disabled = false;
+  }
+}
+
+function doSearch() {
+  const raw = $('subscription').value.trim();
+  const qDigits = digits(raw).trim();
+  const qNorm = norm(raw).trim();
+  $('stickyInput').value = $('subscription').value;
+  searches++;
+  updateStatsAndFiles();
+  $('resultCard').style.display = 'none';
+  $('resultCard').classList.remove('show-result');
+  $('emptyCard').style.display = 'block';
+  if (!raw) {
+    $('searchStatus').textContent = tr('اكتب رقم الاشتراك أو العداد أو المحول أولاً.', 'Enter a subscription, meter or TRF number first.');
+    $('subscription').focus();
+    return;
+  }
+  const subList = qDigits ? subIndex.get(qDigits) : null;
+  const meterList = !subList?.length && qDigits ? meterIndex.get(qDigits) : null;
+  const refList = !subList?.length && !meterList?.length ? (refIndex.get(qNorm) || refIndex.get(qDigits)) : null;
+  if (subList && subList.length) { currentMatches = [...subList]; currentMatchMode = 'sub'; }
+  else if (meterList && meterList.length) { currentMatches = [...meterList]; currentMatchMode = 'meter'; }
+  else if (refList && refList.length) { currentMatches = [...refList]; currentMatchMode = 'ref'; }
+  else {
+    currentMatches = [];
+    $('searchStatus').textContent = tr('لم يتم العثور على نتيجة مطابقة.', 'No matching record found.');
+    return;
+  }
+  if (userCoords) {
+    currentMatches.sort((a, b) => {
+      const ca = findCoordinate(a.coordinates), cb = findCoordinate(b.coordinates);
+      return (ca ? haversineKm(userCoords, ca) : 1e9) - (cb ? haversineKm(userCoords, cb) : 1e9);
+    });
+  }
+  currentMatchIndex = 0;
+  saveRecentSearch(raw);
+  renderMatch();
+  $('resultCard').style.display = 'block';
+  $('emptyCard').style.display = 'none';
+  $('searchStatus').textContent = tr('اكتمل البحث.', 'Search completed.');
+  void $('resultCard').offsetWidth;
+  $('resultCard').classList.add('show-result');
+  setTimeout(() => animateSectionTransition('resultCard', $('searchBtn'), false), 70);
+}
+
+$('prevMatchBtn').addEventListener('click', () => {
+  if (currentMatches.length < 2) return;
+  currentMatchIndex = (currentMatchIndex - 1 + currentMatches.length) % currentMatches.length;
+  renderMatch();
+});
+$('nextMatchBtn').addEventListener('click', () => {
+  if (currentMatches.length < 2) return;
+  currentMatchIndex = (currentMatchIndex + 1) % currentMatches.length;
+  renderMatch();
+});
+if ($('shareWaBtn')) $('shareWaBtn').addEventListener('click', shareResultToWhatsAppImage);
+
+document.querySelectorAll('.copy-mini').forEach(btn => btn.addEventListener('click', async () => {
+  const target = $(btn.dataset.copy), val = target ? target.textContent.trim() : '';
+  if (!val || val === '—') return;
+  try {
+    await navigator.clipboard.writeText(val);
+    const txt = btn.querySelector('.copy-txt'), ico = btn.querySelector('.copy-ico'), orig = txt ? txt.textContent : btn.textContent;
+    if (txt) txt.textContent = tr('تم النسخ', 'Copied');
+    if (ico) ico.innerHTML = makeGlassIcon('check', 'sm glow');
+    btn.classList.add('copied');
+    setTimeout(() => {
+      if (txt) txt.textContent = orig;
+      if (ico) ico.innerHTML = makeGlassIcon('copy', 'sm');
+      btn.classList.remove('copied');
+    }, 1200);
+  } catch (_) {}
 }));
 
-$('searchBtn').addEventListener('click',doSearch);
-$('subscription').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
-$('stickyInput').addEventListener('input',()=>{$('subscription').value=$('stickyInput').value;});
-$('stickyInput').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
-$('stickySearchBtn').addEventListener('click',()=>{$('subscription').value=$('stickyInput').value;doSearch();});
-$('stickyClearBtn').addEventListener('click',()=>{$('stickyInput').value='';$('clearBtn').click();});
-$('clearBtn').addEventListener('click',()=>{
- $('subscription').value='';$('stickyInput').value='';$('resultCard').style.display='none';$('resultCard').classList.remove('show-result');
- $('emptyCard').style.display='block';$('searchStatus').textContent=tr('تم مسح البحث.','Search cleared.');$('subscription').focus();
+$('searchBtn').addEventListener('click', doSearch);
+$('subscription').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+$('stickyInput').addEventListener('input', () => { $('subscription').value = $('stickyInput').value; });
+$('stickyInput').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+$('stickySearchBtn').addEventListener('click', () => { $('subscription').value = $('stickyInput').value; doSearch(); });
+$('stickyClearBtn').addEventListener('click', () => { $('stickyInput').value = ''; $('clearBtn').click(); });
+$('clearBtn').addEventListener('click', () => {
+  $('subscription').value = '';
+  $('stickyInput').value = '';
+  $('resultCard').style.display = 'none';
+  $('resultCard').classList.remove('show-result');
+  $('emptyCard').style.display = 'block';
+  $('searchStatus').textContent = tr('تم مسح البحث.', 'Search cleared.');
+  $('subscription').focus();
 });
 
-$('forgetBtn').addEventListener('click',async()=>{
- if(importing)return;
- const ok=await showActionModal({title:tr('حذف جميع البيانات','Delete all data'),desc:tr('هل تريد حذف جميع البيانات المحفوظة من هذا الجهاز؟','Delete all saved data from this device?'),confirmText:tr('حذف الكل','Delete all'),isPrompt:false});
- if(!ok)return;
- clearProgressTimer();setTopProgress(0,false);
- const prevRecords=records,prevMeta=new Map(fileMeta);
- records=[];fileMeta.clear();await rebuildIndexChunked();updateStatsAndFiles();
- $('resultCard').style.display='none';$('emptyCard').style.display='block';$('importProgress').classList.remove('show','leaving');
- try{
-  const db=await openDB();
-  await new Promise((resolve,reject)=>{const tx=db.transaction([STORE,META_STORE],'readwrite');tx.objectStore(STORE).clear();tx.objectStore(META_STORE).clear();tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
-  $('fileStatus').textContent=tr('تم حذف البيانات المحفوظة.','Saved data deleted.');
- }catch(err){console.error(err);records=prevRecords;fileMeta=prevMeta;await rebuildIndexChunked();updateStatsAndFiles();}
+$('forgetBtn').addEventListener('click', async () => {
+  if (importing) return;
+  const ok = await showActionModal({
+    title: tr('حذف جميع البيانات', 'Delete all data'),
+    desc: tr('هل تريد حذف جميع البيانات المحفوظة من هذا الجهاز؟', 'Delete all saved data from this device?'),
+    confirmText: tr('حذف الكل', 'Delete all'),
+    isPrompt: false
+  });
+  if (!ok) return;
+  clearProgressTimer();
+  setTopProgress(0, false);
+  const prevRecords = records, prevMeta = new Map(fileMeta);
+  records = [];
+  fileMeta.clear();
+  await rebuildIndexChunked();
+  updateStatsAndFiles();
+  $('resultCard').style.display = 'none';
+  $('emptyCard').style.display = 'block';
+  $('importProgress').classList.remove('show', 'leaving');
+  try {
+    const db = await openDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction([STORE, META_STORE], 'readwrite');
+      tx.objectStore(STORE).clear();
+      tx.objectStore(META_STORE).clear();
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+    $('fileStatus').textContent = tr('تم حذف البيانات المحفوظة.', 'Saved data deleted.');
+  } catch (err) {
+    console.error(err);
+    records = prevRecords;
+    fileMeta = prevMeta;
+    await rebuildIndexChunked();
+    updateStatsAndFiles();
+  }
 });
 
-function tr(ar,en){return language==='ar'?ar:en;}
-function applyLanguage(){
- document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';
- document.querySelectorAll('[data-ar]').forEach(el=>{const v=el.getAttribute('data-'+language);if(v!==null)el.textContent=v;});
- $('subscription').placeholder=tr('أدخل رقم الاشتراك أو العداد أو المحول','Enter subscription, meter or TRF number');
- $('stickyInput').placeholder=tr('بحث سريع برقم الاشتراك أو العداد أو المحول...','Quick search subscription, meter or TRF...');
- $('localPill').textContent=tr('● بحث محلي','● Local search');
- $('languageQuick').innerHTML=makeGlassIcon('globe','sm');
- $('lightMode').classList.toggle('selected',theme==='light');$('darkMode').classList.toggle('selected',theme==='dark');$('systemMode').classList.toggle('selected',theme==='system');
- $('arabicMode').classList.toggle('selected',language==='ar');$('englishMode').classList.toggle('selected',language==='en');
- setFilesCollapsed($('filesArea').classList.contains('collapsed'));
- updateStatsAndFiles();renderRecentSearches();attachPressEffects();
- requestAnimationFrame(()=>syncNavIndicator(activeNavIndex));
-}
-function applyTheme(){
- let actual=theme;
- if(theme==='system')actual=systemMedia.matches?'dark':'light';
- document.documentElement.dataset.theme=actual;
- $('themeQuick').innerHTML=makeGlassIcon(actual==='dark'?'sun':'moon','sm');
- document.querySelector('meta[name="theme-color"]').content=actual==='dark'?'#0D2432':'#D3EBF9';
- localStorage.setItem('meterTheme',theme);
-}
-systemMedia.addEventListener('change',()=>{if(theme==='system')applyTheme();});
+function tr(ar, en) { return language === 'ar' ? ar : en; }
 
-function setActiveNav(idx){
- activeNavIndex=idx;
- document.querySelectorAll('.nav').forEach((x,i)=>x.classList.toggle('active',i===idx));
- document.querySelectorAll('.jump-btn').forEach(x=>x.classList.toggle('active',Number(x.dataset.index||0)===idx));
- syncNavIndicator(idx);
+function applyLanguage() {
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-ar]').forEach(el => {
+    const v = el.getAttribute('data-' + language);
+    if (v !== null) el.textContent = v;
+  });
+  $('subscription').placeholder = tr('أدخل رقم الاشتراك أو العداد أو المحول', 'Enter subscription, meter or TRF number');
+  $('stickyInput').placeholder = tr('بحث سريع برقم الاشتراك أو العداد أو المحول...', 'Quick search subscription, meter or TRF...');
+  $('localPill').textContent = tr('● بحث محلي', '● Local search');
+  $('languageQuick').innerHTML = makeGlassIcon('globe', 'sm');
+  $('lightMode').classList.toggle('selected', theme === 'light');
+  $('darkMode').classList.toggle('selected', theme === 'dark');
+  $('systemMode').classList.toggle('selected', theme === 'system');
+  $('arabicMode').classList.toggle('selected', language === 'ar');
+  $('englishMode').classList.toggle('selected', language === 'en');
+  setFilesCollapsed($('filesArea').classList.contains('collapsed'));
+  updateStatsAndFiles();
+  renderRecentSearches();
+  attachPressEffects();
+  requestAnimationFrame(() => syncNavIndicator(activeNavIndex));
 }
 
-function openSettings(){clearTimeout(guideSwitchTimer);$('guideModal').classList.remove('open');lockScroll();const m=$('settingsModal');m.classList.add('open');requestAnimationFrame(()=>setTimeout(()=>$('closeSettings').focus({preventScroll:true}),90));}
-function closeSettings(){$('settingsModal').classList.remove('open');unlockScroll();$('settingsBtn').focus({preventScroll:true});}
-function openGuide(){clearTimeout(guideSwitchTimer);const was=$('settingsModal').classList.contains('open');$('settingsModal').classList.remove('open');lockScroll();const show=()=>{const m=$('guideModal');m.classList.add('open');requestAnimationFrame(()=>setTimeout(()=>$('closeGuide').focus({preventScroll:true}),90));};if(was)guideSwitchTimer=setTimeout(show,150);else show();}
-function closeGuide(){clearTimeout(guideSwitchTimer);$('guideModal').classList.remove('open');unlockScroll();localStorage.setItem(GUIDE_KEY,'1');}
+function applyTheme() {
+  let actual = theme;
+  if (theme === 'system') actual = systemMedia.matches ? 'dark' : 'light';
+  document.documentElement.dataset.theme = actual;
+  $('themeQuick').innerHTML = makeGlassIcon(actual === 'dark' ? 'sun' : 'moon', 'sm');
+  document.querySelector('meta[name="theme-color"]').content = actual === 'dark' ? '#0D2432' : '#D3EBF9';
+  localStorage.setItem('meterTheme', theme);
+}
 
-$('settingsBtn').innerHTML=makeGlassIcon('settings','sm');
-$('closeSettings').addEventListener('click',closeSettings);$('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))closeSettings();});
-$('openGuideBtn').addEventListener('click',openGuide);$('closeGuide').addEventListener('click',closeGuide);$('gotItGuideBtn').addEventListener('click',closeGuide);$('guideModal').addEventListener('click',e=>{if(e.target===$('guideModal'))closeGuide();});
+systemMedia.addEventListener('change', () => { if (theme === 'system') applyTheme(); });
 
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){
-  if($('mapperModal').classList.contains('open'))closeMapperModal(null);
-  else if($('actionModal').classList.contains('open'))closeActionModal(null);
-  else if($('guideModal').classList.contains('open'))closeGuide();
-  else if($('settingsModal').classList.contains('open'))closeSettings();
- }
+function setActiveNav(idx) {
+  activeNavIndex = idx;
+  document.querySelectorAll('.nav').forEach((x, i) => x.classList.toggle('active', i === idx));
+  document.querySelectorAll('.jump-btn').forEach(x => x.classList.toggle('active', Number(x.dataset.index || 0) === idx));
+  syncNavIndicator(idx);
+}
+
+function openSettings() {
+  clearTimeout(guideSwitchTimer);
+  $('guideModal').classList.remove('open');
+  lockScroll();
+  const m = $('settingsModal');
+  m.classList.add('open');
+  requestAnimationFrame(() => setTimeout(() => $('closeSettings').focus({ preventScroll: true }), 90));
+}
+function closeSettings() {
+  $('settingsModal').classList.remove('open');
+  unlockScroll();
+  $('settingsBtn').focus({ preventScroll: true });
+}
+function openGuide() {
+  clearTimeout(guideSwitchTimer);
+  const was = $('settingsModal').classList.contains('open');
+  $('settingsModal').classList.remove('open');
+  lockScroll();
+  const show = () => {
+    const m = $('guideModal');
+    m.classList.add('open');
+    requestAnimationFrame(() => setTimeout(() => $('closeGuide').focus({ preventScroll: true }), 90));
+  };
+  if (was) guideSwitchTimer = setTimeout(show, 150);
+  else show();
+}
+function closeGuide() {
+  clearTimeout(guideSwitchTimer);
+  $('guideModal').classList.remove('open');
+  unlockScroll();
+  localStorage.setItem(GUIDE_KEY, '1');
+}
+
+$('settingsBtn').innerHTML = makeGlassIcon('settings', 'sm');
+$('closeSettings').addEventListener('click', closeSettings);
+$('settingsModal').addEventListener('click', e => { if (e.target === $('settingsModal')) closeSettings(); });
+$('openGuideBtn').addEventListener('click', openGuide);
+$('closeGuide').addEventListener('click', closeGuide);
+$('gotItGuideBtn').addEventListener('click', closeGuide);
+$('guideModal').addEventListener('click', e => { if (e.target === $('guideModal')) closeGuide(); });
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if ($('mapperModal').classList.contains('open')) closeMapperModal(null);
+    else if ($('actionModal').classList.contains('open')) closeActionModal(null);
+    else if ($('guideModal').classList.contains('open')) closeGuide();
+    else if ($('settingsModal').classList.contains('open')) closeSettings();
+  }
 });
 
-$('settingsBtn').addEventListener('click',openSettings);
-$('themeQuick').addEventListener('click',e=>{triggerRouteVeil(e.currentTarget);let actual=theme==='system'?(systemMedia.matches?'dark':'light'):theme;theme=actual==='dark'?'light':'dark';applyTheme();});
-$('languageQuick').addEventListener('click',e=>{triggerRouteVeil(e.currentTarget);language=language==='ar'?'en':'ar';localStorage.setItem('meterLanguage',language);applyLanguage();});
-$('lightMode').addEventListener('click',()=>{theme='light';applyTheme();});$('darkMode').addEventListener('click',()=>{theme='dark';applyTheme();});$('systemMode').addEventListener('click',()=>{theme='system';applyTheme();});
-$('arabicMode').addEventListener('click',()=>{language='ar';localStorage.setItem('meterLanguage',language);applyLanguage();});$('englishMode').addEventListener('click',()=>{language='en';localStorage.setItem('meterLanguage',language);applyLanguage();});
+$('settingsBtn').addEventListener('click', openSettings);
+$('themeQuick').addEventListener('click', e => {
+  triggerRouteVeil(e.currentTarget);
+  const actual = theme === 'system' ? (systemMedia.matches ? 'dark' : 'light') : theme;
+  theme = actual === 'dark' ? 'light' : 'dark';
+  applyTheme();
+});
+$('languageQuick').addEventListener('click', e => {
+  triggerRouteVeil(e.currentTarget);
+  language = language === 'ar' ? 'en' : 'ar';
+  localStorage.setItem('meterLanguage', language);
+  applyLanguage();
+});
+$('lightMode').addEventListener('click', () => { theme = 'light'; applyTheme(); });
+$('darkMode').addEventListener('click', () => { theme = 'dark'; applyTheme(); });
+$('systemMode').addEventListener('click', () => { theme = 'system'; applyTheme(); });
+$('arabicMode').addEventListener('click', () => { language = 'ar'; localStorage.setItem('meterLanguage', language); applyLanguage(); });
+$('englishMode').addEventListener('click', () => { language = 'en'; localStorage.setItem('meterLanguage', language); applyLanguage(); });
 
-['filesStat','recordsStat','searchesStat'].forEach(id=>{
- const el=$(id);if(!el)return;
- el.addEventListener('click',()=>{if(id==='searchesStat'){setActiveNav(1);animateSectionTransition('searchArea',el,true);}else{setFilesCollapsed(false);setActiveNav(2);animateSectionTransition('filesArea',el,false);}});
+['filesStat', 'recordsStat', 'searchesStat'].forEach(id => {
+  const el = $(id);
+  if (!el) return;
+  el.addEventListener('click', () => {
+    if (id === 'searchesStat') { setActiveNav(1); animateSectionTransition('searchArea', el, true); }
+    else { setFilesCollapsed(false); setActiveNav(2); animateSectionTransition('filesArea', el, false); }
+  });
 });
 
-function handleNavTarget(target,idx,originEl){
- setActiveNav(idx);
- if(target==='settings'){openSettings();return;}
- if(target==='searchArea')animateSectionTransition('searchArea',originEl,true);
- else if(target==='filesArea'){setFilesCollapsed(false);animateSectionTransition('filesArea',originEl,false);}
- else animateSectionTransition('home',originEl,false);
+function handleNavTarget(target, idx, originEl) {
+  setActiveNav(idx);
+  if (target === 'settings') { openSettings(); return; }
+  if (target === 'searchArea') animateSectionTransition('searchArea', originEl, true);
+  else if (target === 'filesArea') { setFilesCollapsed(false); animateSectionTransition('filesArea', originEl, false); }
+  else animateSectionTransition('home', originEl, false);
 }
-document.querySelectorAll('.nav,.jump-btn').forEach(b=>b.addEventListener('click',e=>handleNavTarget(b.dataset.target,Number(b.dataset.index||0),e.currentTarget)));
+document.querySelectorAll('.nav,.jump-btn').forEach(b => b.addEventListener('click', e => handleNavTarget(b.dataset.target, Number(b.dataset.index || 0), e.currentTarget)));
 
-window.addEventListener('resize',()=>syncNavIndicator(activeNavIndex),{passive:true});
-if(typeof ResizeObserver!=='undefined'&&document.querySelector('.bottom')){new ResizeObserver(()=>syncNavIndicator(activeNavIndex)).observe(document.querySelector('.bottom'));}
-window.addEventListener('scroll',()=>{
- if(document.body.classList.contains('modal-locked')||performance.now()<scrollLockUntil||scrollRaf||$('mapperModal').classList.contains('open')||$('actionModal').classList.contains('open')||$('settingsModal').classList.contains('open')||$('guideModal').classList.contains('open'))return;
- scrollRaf=requestAnimationFrame(()=>{
-  const y=window.scrollY;
-  const searchRect=$('searchArea').getBoundingClientRect();
-  $('stickySearch').classList.toggle('visible',y>220&&searchRect.bottom<70);
-  const filesTop=$('filesArea').getBoundingClientRect().top,searchTop=$('searchArea').getBoundingClientRect().top;
-  let nextIdx=0;
-  if(y<180)nextIdx=0;
-  else if(window.innerWidth<=900&&filesTop<window.innerHeight*0.42)nextIdx=2;
-  else if(searchTop<window.innerHeight*0.55)nextIdx=1;
-  if(nextIdx!==activeNavIndex)setActiveNav(nextIdx);
-  scrollRaf=null;
- });
-},{passive:true});
+window.addEventListener('resize', () => syncNavIndicator(activeNavIndex), { passive: true });
+if (typeof ResizeObserver !== 'undefined' && document.querySelector('.bottom')) {
+  new ResizeObserver(() => syncNavIndicator(activeNavIndex)).observe(document.querySelector('.bottom'));
+}
+window.addEventListener('scroll', () => {
+  if (
+    document.body.classList.contains('modal-locked') ||
+    performance.now() < scrollLockUntil ||
+    scrollRaf ||
+    $('mapperModal').classList.contains('open') ||
+    $('actionModal').classList.contains('open') ||
+    $('settingsModal').classList.contains('open') ||
+    $('guideModal').classList.contains('open')
+  ) return;
+  scrollRaf = requestAnimationFrame(() => {
+    const y = window.scrollY;
+    const searchRect = $('searchArea').getBoundingClientRect();
+    $('stickySearch').classList.toggle('visible', y > 220 && searchRect.bottom < 70);
+    const filesTop = $('filesArea').getBoundingClientRect().top, searchTop = $('searchArea').getBoundingClientRect().top;
+    let nextIdx = 0;
+    if (y < 180) nextIdx = 0;
+    else if (window.innerWidth <= 900 && filesTop < window.innerHeight * 0.42) nextIdx = 2;
+    else if (searchTop < window.innerHeight * 0.55) nextIdx = 1;
+    if (nextIdx !== activeNavIndex) setActiveNav(nextIdx);
+    scrollRaf = null;
+  });
+}, { passive: true });
 
 attachPressEffects();
 applyTheme();
 applyLanguage();
 loadRecords();
-if(!localStorage.getItem(GUIDE_KEY))setTimeout(()=>openGuide(),450);
+if (!localStorage.getItem(GUIDE_KEY)) setTimeout(() => openGuide(), 450);
 </script>
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}
