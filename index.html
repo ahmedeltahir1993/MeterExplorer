@@ -6,10 +6,8 @@
 <meta name="theme-color" content="#D3EBF9">
 <meta name="description" content="Meter Explorer - Smart subscription records explorer">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
-<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
-<link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meter Explorer">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -441,6 +439,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .segmented button.selected .g-ico{background:rgba(255,255,255,.22);color:#FFFFFF;border-color:rgba(255,255,255,.36);box-shadow:none}
 .modal-note{font-size:11.5px;color:var(--ink-soft);line-height:1.85;margin-top:12px}
 
+.modal-input{
+ width:100%;border:1px solid var(--border-light);border-radius:16px;
+ background:var(--surface-raised);box-shadow:var(--neu-in);color:var(--ink);
+ padding:12px 14px;font-size:14px;outline:0;margin:6px 0 14px;
+}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+
 .guide-list{display:flex;flex-direction:column;gap:10px;margin:10px 0 16px}
 .guide-step{
  display:flex;gap:11px;align-items:flex-start;background:var(--surface-raised);
@@ -703,6 +708,21 @@ button:disabled{opacity:.5;cursor:not-allowed}
  <button class="nav" data-target="settings" data-index="3"><span id="settingsNavIcon"></span><span data-ar="الإعدادات" data-en="Settings">الإعدادات</span></button>
 </nav>
 
+<div class="modal-backdrop" id="actionModal">
+ <div class="modal" role="dialog" aria-modal="true" aria-labelledby="actionModalTitle">
+  <div class="modal-title">
+   <h2 id="actionModalTitle"></h2>
+   <button class="icon-btn" id="closeActionModal" aria-label="Close"></button>
+  </div>
+  <p class="notice" id="actionModalDesc"></p>
+  <input class="modal-input hidden" id="actionModalInput" type="text" autocomplete="off">
+  <div class="modal-actions">
+   <button class="btn secondary" id="cancelActionModal" type="button" data-ar="إلغاء" data-en="Cancel">إلغاء</button>
+   <button class="btn" id="confirmActionModal" type="button" data-ar="تأكيد" data-en="Confirm">تأكيد</button>
+  </div>
+ </div>
+</div>
+
 <div class="modal-backdrop" id="settingsModal">
  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
   <div class="modal-title">
@@ -757,6 +777,7 @@ const DB_NAME='MeterExplorerDB',STORE='records',META_STORE='fileMeta',GUIDE_KEY=
 let records=[],fileMeta=new Map(),subIndex=new Map(),meterIndex=new Map(),recentSearches=[];
 let currentMatches=[],currentMatchIndex=0,currentMatchMode='sub',userCoords=null;
 let searches=0,filesLoaded=0,importing=false,progressHideTimer=null,activeNavIndex=0,veilTimer=null,guideSwitchTimer=null,scrollRaf=null,scrollLockUntil=0,savedScrollY=0;
+let actionResolver=null;
 let language=localStorage.getItem('meterLanguage')||'ar';
 let theme=localStorage.getItem('meterTheme')||'light';
 const $=id=>document.getElementById(id);
@@ -820,7 +841,7 @@ putRingIcon('filesRingIcon','folder');putRingIcon('recordsRingIcon','files');put
  'resultIcon:files:sm glow','gpsIcon:gps:sm','mapIcon:map:sm','mapArrowIcon:arrow:sm',
  'emptyIcon:search:lg glow','homeNavIcon:home:sm','searchNavIcon:search:sm','filesNavIcon:files:sm',
  'settingsNavIcon:settings:sm','settingsTitleIcon:settings:sm glow','closeSettings:x:sm',
- 'closeGuide:x:sm','guideBtnIcon:book:sm','guideTitleIcon:book:sm glow','progressFileIcon:files:sm glow',
+ 'closeActionModal:x:sm','closeGuide:x:sm','guideBtnIcon:book:sm','guideTitleIcon:book:sm glow','progressFileIcon:files:sm glow',
  'lightModeIcon:sun:sm','darkModeIcon:moon:sm','systemModeIcon:auto:sm',
  'arabicModeIcon:globe:sm','englishModeIcon:globe:sm','checkBtnIcon:check:sm',
  'prevIcon:chevronRight:sm','nextIcon:chevronLeft:sm'
@@ -943,7 +964,18 @@ async function saveRecords(){
    const tx=db.transaction([STORE,META_STORE],'readwrite');
    const s=tx.objectStore(STORE);s.clear();
    for(let i=0;i<records.length;i++)s.put({...records[i],_key:String(i)});
-   const m=tx.objectStore(META_STORE);
+   const m=tx.objectStore(META_STORE);m.clear();
+   fileMeta.forEach((val,key)=>m.put({file:key,...val}));
+   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Abort'));
+  });
+ }finally{db.close();}
+}
+async function saveMetaOnly(){
+ const db=await openDB();
+ try{
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction(META_STORE,'readwrite');
+   const m=tx.objectStore(META_STORE);m.clear();
    fileMeta.forEach((val,key)=>m.put({file:key,...val}));
    tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Abort'));
   });
@@ -962,6 +994,61 @@ async function loadRecords(){
   $('fileStatus').textContent=records.length?tr('تم استرجاع البيانات المحفوظة من هذا الجهاز.','Saved records restored from this device.'):tr('لم تتم إضافة ملفات بعد.','No files have been added yet.');
  }catch(e){console.error(e);}
 }
+
+function lockScroll(){
+ if(document.body.classList.contains('modal-locked'))return;
+ savedScrollY=window.scrollY;
+ document.body.classList.add('modal-locked');
+ document.body.style.top=`-${savedScrollY}px`;
+ document.body.style.position='fixed';
+ document.body.style.width='100%';
+}
+function unlockScroll(){
+ if(!document.body.classList.contains('modal-locked'))return;
+ document.body.classList.remove('modal-locked');
+ document.body.style.position='';
+ document.body.style.top='';
+ document.body.style.width='';
+ window.scrollTo(0,savedScrollY);
+}
+
+function closeActionModal(result){
+ const modal=$('actionModal');
+ modal.classList.remove('open');
+ unlockScroll();
+ const resolve=actionResolver;
+ actionResolver=null;
+ if(resolve)resolve(result);
+}
+function showActionModal({title,desc,confirmText,initialValue='',isPrompt=false}){
+ return new Promise(resolve=>{
+  actionResolver=resolve;
+  $('actionModalTitle').textContent=title;
+  $('actionModalDesc').textContent=desc;
+  $('confirmActionModal').textContent=confirmText||tr('تأكيد','Confirm');
+  const inp=$('actionModalInput');
+  inp.classList.toggle('hidden',!isPrompt);
+  inp.value=initialValue;
+  lockScroll();
+  const m=$('actionModal');
+  m.classList.add('open');
+  requestAnimationFrame(()=>setTimeout(()=>{
+   if(isPrompt){inp.focus({preventScroll:true});inp.select();}
+   else $('confirmActionModal').focus({preventScroll:true});
+  },90));
+ });
+}
+$('closeActionModal').addEventListener('click',()=>closeActionModal(null));
+$('cancelActionModal').addEventListener('click',()=>closeActionModal(null));
+$('actionModal').addEventListener('click',e=>{if(e.target===$('actionModal'))closeActionModal(null);});
+$('confirmActionModal').addEventListener('click',()=>{
+ const inp=$('actionModalInput');
+ if(!inp.classList.contains('hidden'))closeActionModal(inp.value);
+ else closeActionModal(true);
+});
+$('actionModalInput').addEventListener('keydown',e=>{
+ if(e.key==='Enter'){e.preventDefault();closeActionModal($('actionModalInput').value);}
+});
 
 function updateStatsAndFiles(){
  const counts=new Map();
@@ -1013,27 +1100,79 @@ function renderFileList(counts){
 }
 
 async function renameFile(fileName){
+ if(importing||!fileName)return;
  const cur=fileMeta.get(fileName)||{alias:'',hidden:false,updatedAt:new Date().toISOString()};
- const next=prompt(tr('أدخل اسم العرض الجديد للملف:','Enter display name:'),cur.alias||fileName);
+ const next=await showActionModal({
+  title:tr('إعادة تسمية الملف','Rename file'),
+  desc:fileName,
+  confirmText:tr('حفظ الاسم','Save name'),
+  initialValue:cur.alias||fileName,
+  isPrompt:true
+ });
  if(next===null)return;
- fileMeta.set(fileName,{...cur,alias:next.trim()});
- await saveRecords();updateStatsAndFiles();
+ const trimmed=String(next).trim();
+ if(!trimmed)return;
+ const prevMeta=new Map(fileMeta);
+ fileMeta.set(fileName,{...cur,alias:trimmed===fileName?'':trimmed});
+ updateStatsAndFiles();
+ try{
+  await saveMetaOnly();
+  $('fileStatus').textContent=tr('تم تحديث اسم الملف.','File name updated.');
+ }catch(err){
+  console.error(err);
+  fileMeta=prevMeta;
+  updateStatsAndFiles();
+  $('fileStatus').textContent=tr('تعذر حفظ الاسم الجديد.','Could not save new file name.');
+ }
 }
+
 async function toggleFileHidden(fileName){
+ if(importing||!fileName)return;
  const cur=fileMeta.get(fileName)||{alias:'',hidden:false,updatedAt:new Date().toISOString()};
+ const prevMeta=new Map(fileMeta);
  fileMeta.set(fileName,{...cur,hidden:!cur.hidden});
- rebuildIndex();await saveRecords();updateStatsAndFiles();
+ rebuildIndex();
+ updateStatsAndFiles();
+ try{
+  await saveMetaOnly();
+ }catch(err){
+  console.error(err);
+  fileMeta=prevMeta;
+  rebuildIndex();
+  updateStatsAndFiles();
+  $('fileStatus').textContent=tr('تعذر حفظ حالة الإخفاء.','Could not save visibility state.');
+ }
 }
+
 async function deleteSingleFile(fileName){
  if(importing||!fileName)return;
- if(!confirm(tr('هل تريد حذف الملف: ','Delete file: ')+fileName+' ؟'))return;
+ const ok=await showActionModal({
+  title:tr('حذف الملف','Delete file'),
+  desc:tr('هل تريد حذف الملف: ','Delete file: ')+fileName+' ؟',
+  confirmText:tr('حذف','Delete'),
+  isPrompt:false
+ });
+ if(!ok)return;
+ const prevRecords=records;
+ const prevMeta=new Map(fileMeta);
+ records=records.filter(r=>r._file!==fileName);
+ fileMeta.delete(fileName);
+ rebuildIndex();
+ updateStatsAndFiles();
+ $('resultCard').style.display='none';
+ $('emptyCard').style.display='block';
+ $('fileStatus').textContent=tr('جاري حذف السجلات...','Deleting records...');
  try{
-  records=records.filter(r=>r._file!==fileName);
-  fileMeta.delete(fileName);
-  rebuildIndex();await saveRecords();updateStatsAndFiles();
+  await saveRecords();
   $('fileStatus').textContent=tr('تم حذف الملف: ','Deleted file: ')+fileName;
-  $('resultCard').style.display='none';$('emptyCard').style.display='block';
- }catch(err){console.error(err);$('fileStatus').textContent=tr('تعذر حذف الملف.','Could not delete file.');}
+ }catch(err){
+  console.error(err);
+  records=prevRecords;
+  fileMeta=prevMeta;
+  rebuildIndex();
+  updateStatsAndFiles();
+  $('fileStatus').textContent=tr('تعذر حذف الملف من التخزين.','Could not delete file from storage.');
+ }
 }
 
 function rowsToRecords(rows,fileName,sheetName){
@@ -1219,16 +1358,25 @@ async function handleIncomingFiles(files){
    await new Promise(r=>setTimeout(r,20));
   }
   if(all.length){
+   const prevRecords=records,prevMeta=new Map(fileMeta);
    const names=new Set(ok),replacedCount=records.filter(r=>names.has(r._file)).length;
    const candidate=records.filter(r=>!names.has(r._file));
    appendItems(candidate,all);records=candidate;
    const now=new Date().toISOString();
    ok.forEach(n=>{const prev=fileMeta.get(n)||{alias:'',hidden:false};fileMeta.set(n,{...prev,updatedAt:now});});
-   rebuildIndex();await saveRecords();updateStatsAndFiles();
-   const replaceNote=replacedCount?tr(' (تم تحديث '+replacedCount.toLocaleString('en-US')+' سجل سابق)',' (replaced '+replacedCount.toLocaleString('en-US')+' previous)'):'';
-   $('fileStatus').textContent=tr('تم تحميل ','Loaded ')+ok.length+tr(' ملف. الإجمالي: ',' file(s). Total: ')+records.length.toLocaleString('en-US')+replaceNote;
-   finishImportProgress(true,tr('اكتمل الرفع والحفظ بنجاح','Upload completed'),all.length,files.length);
-   if(window.innerWidth<=900)setTimeout(()=>setFilesCollapsed(true),1400);
+   rebuildIndex();updateStatsAndFiles();
+   try{
+    await saveRecords();
+    const replaceNote=replacedCount?tr(' (تم تحديث '+replacedCount.toLocaleString('en-US')+' سجل سابق)',' (replaced '+replacedCount.toLocaleString('en-US')+' previous)'):'';
+    $('fileStatus').textContent=tr('تم تحميل ','Loaded ')+ok.length+tr(' ملف. الإجمالي: ',' file(s). Total: ')+records.length.toLocaleString('en-US')+replaceNote;
+    finishImportProgress(true,tr('اكتمل الرفع والحفظ بنجاح','Upload completed'),all.length,files.length);
+    if(window.innerWidth<=900)setTimeout(()=>setFilesCollapsed(true),1400);
+   }catch(saveErr){
+    console.error(saveErr);
+    records=prevRecords;fileMeta=prevMeta;rebuildIndex();updateStatsAndFiles();
+    finishImportProgress(false,tr('تعذر الحفظ في قاعدة البيانات','Storage save failed'),all.length,files.length);
+    $('fileStatus').textContent=tr('تمت القراءة لكن فشل الحفظ المحلي.','Parsed, but local storage save failed.');
+   }
   }else{
    finishImportProgress(false,tr('لم يتم استخراج أي سجلات','No records extracted'),0,files.length);
    $('fileStatus').textContent=failed.join(' | ');
@@ -1253,23 +1401,15 @@ function findCoordinate(text){
  if(m){const lat=Number(m[1]),lon=Number(m[2]);if(Math.abs(lat)<=90&&Math.abs(lon)<=180)return [lat,lon];}
  return null;
 }
-
 function haversineKm(a,b){
  const R=6371,dLat=(b[0]-a[0])*Math.PI/180,dLon=(b[1]-a[1])*Math.PI/180;
  const x=Math.sin(dLat/2)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLon/2)**2;
  return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
 }
-
 function updateGpsUi(pair){
  const statusEl=$('gpsStatus'),badgeEl=$('gpsPriority');
- if(!pair){
-  statusEl.textContent=tr('لا توجد إحداثيات صالحة لحساب المسافة.','No valid coordinates for distance calculation.');
-  badgeEl.classList.add('hidden');return;
- }
- if(!userCoords){
-  statusEl.textContent=tr('احسب المسافة بين موقعك الحالي والعداد لترتيب الأولوية الميدانية.','Calculate distance between your GPS location and the meter for field priority.');
-  badgeEl.classList.add('hidden');return;
- }
+ if(!pair){statusEl.textContent=tr('لا توجد إحداثيات صالحة لحساب المسافة.','No valid coordinates for distance calculation.');badgeEl.classList.add('hidden');return;}
+ if(!userCoords){statusEl.textContent=tr('احسب المسافة بين موقعك الحالي والعداد لترتيب الأولوية الميدانية.','Calculate distance between your GPS location and the meter for field priority.');badgeEl.classList.add('hidden');return;}
  const km=haversineKm(userCoords,pair);
  const distText=km<1?Math.round(km*1000)+' '+tr('متر','m'):km.toFixed(2)+' '+tr('كم','km');
  statusEl.textContent=tr('المسافة التقريبية: ','Approx. distance: ')+distText;
@@ -1386,14 +1526,28 @@ $('clearBtn').addEventListener('click',()=>{
 
 $('forgetBtn').addEventListener('click',async()=>{
  if(importing)return;
- if(!confirm(tr('هل تريد حذف جميع البيانات المحفوظة من هذا الجهاز؟','Delete all saved data?')))return;
+ const ok=await showActionModal({
+  title:tr('حذف جميع البيانات','Delete all data'),
+  desc:tr('هل تريد حذف جميع البيانات المحفوظة من هذا الجهاز؟','Delete all saved data from this device?'),
+  confirmText:tr('حذف الكل','Delete all'),
+  isPrompt:false
+ });
+ if(!ok)return;
  clearProgressTimer();setTopProgress(0,false);
- const db=await openDB();
- await new Promise((resolve,reject)=>{const tx=db.transaction([STORE,META_STORE],'readwrite');tx.objectStore(STORE).clear();tx.objectStore(META_STORE).clear();tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
- db.close();
- records=[];fileMeta.clear();subIndex.clear();meterIndex.clear();updateStatsAndFiles();
- $('fileStatus').textContent=tr('تم حذف البيانات المحفوظة.','Saved data deleted.');
+ const prevRecords=records,prevMeta=new Map(fileMeta);
+ records=[];fileMeta.clear();rebuildIndex();updateStatsAndFiles();
  $('resultCard').style.display='none';$('emptyCard').style.display='block';$('importProgress').classList.remove('show','leaving');
+ try{
+  const db=await openDB();
+  try{
+   await new Promise((resolve,reject)=>{const tx=db.transaction([STORE,META_STORE],'readwrite');tx.objectStore(STORE).clear();tx.objectStore(META_STORE).clear();tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
+  }finally{db.close();}
+  $('fileStatus').textContent=tr('تم حذف البيانات المحفوظة.','Saved data deleted.');
+ }catch(err){
+  console.error(err);
+  records=prevRecords;fileMeta=prevMeta;rebuildIndex();updateStatsAndFiles();
+  $('fileStatus').textContent=tr('تعذر حذف البيانات المحفوظة.','Could not delete saved data.');
+ }
 });
 
 function tr(ar,en){return language==='ar'?ar:en;}
@@ -1427,9 +1581,6 @@ function setActiveNav(idx){
  syncNavIndicator(idx);
 }
 
-function lockScroll(){if(document.body.classList.contains('modal-locked'))return;savedScrollY=window.scrollY;document.body.classList.add('modal-locked');document.body.style.top=`-${savedScrollY}px`;document.body.style.position='fixed';document.body.style.width='100%';}
-function unlockScroll(){if(!document.body.classList.contains('modal-locked'))return;document.body.classList.remove('modal-locked');document.body.style.position='';document.body.style.top='';document.body.style.width='';window.scrollTo(0,savedScrollY);}
-
 function openSettings(){clearTimeout(guideSwitchTimer);$('guideModal').classList.remove('open');lockScroll();const m=$('settingsModal');m.classList.add('open');requestAnimationFrame(()=>setTimeout(()=>$('closeSettings').focus({preventScroll:true}),120));}
 function closeSettings(){$('settingsModal').classList.remove('open');unlockScroll();$('settingsBtn').focus({preventScroll:true});}
 function openGuide(){clearTimeout(guideSwitchTimer);const was=$('settingsModal').classList.contains('open');$('settingsModal').classList.remove('open');lockScroll();const show=()=>{const m=$('guideModal');m.classList.add('open');requestAnimationFrame(()=>setTimeout(()=>$('closeGuide').focus({preventScroll:true}),120));};if(was)guideSwitchTimer=setTimeout(show,170);else show();}
@@ -1439,7 +1590,13 @@ $('settingsBtn').innerHTML=makeGlassIcon('settings','sm');
 $('closeSettings').addEventListener('click',closeSettings);$('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))closeSettings();});
 $('openGuideBtn').addEventListener('click',openGuide);$('closeGuide').addEventListener('click',closeGuide);$('gotItGuideBtn').addEventListener('click',closeGuide);$('guideModal').addEventListener('click',e=>{if(e.target===$('guideModal'))closeGuide();});
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('guideModal').classList.contains('open'))closeGuide();else if($('settingsModal').classList.contains('open'))closeSettings();}});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  if($('actionModal').classList.contains('open'))closeActionModal(null);
+  else if($('guideModal').classList.contains('open'))closeGuide();
+  else if($('settingsModal').classList.contains('open'))closeSettings();
+ }
+});
 
 $('settingsBtn').addEventListener('click',openSettings);
 $('themeQuick').addEventListener('click',e=>{triggerRouteVeil(e.currentTarget);let actual=theme==='system'?(systemMedia.matches?'dark':'light'):theme;theme=actual==='dark'?'light':'dark';applyTheme();});
@@ -1464,7 +1621,7 @@ document.querySelectorAll('.nav,.jump-btn').forEach(b=>b.addEventListener('click
 window.addEventListener('resize',()=>syncNavIndicator(activeNavIndex),{passive:true});
 if(typeof ResizeObserver!=='undefined'&&document.querySelector('.bottom')){new ResizeObserver(()=>syncNavIndicator(activeNavIndex)).observe(document.querySelector('.bottom'));}
 window.addEventListener('scroll',()=>{
- if(document.body.classList.contains('modal-locked')||performance.now()<scrollLockUntil||scrollRaf||$('settingsModal').classList.contains('open')||$('guideModal').classList.contains('open'))return;
+ if(document.body.classList.contains('modal-locked')||performance.now()<scrollLockUntil||scrollRaf||$('actionModal').classList.contains('open')||$('settingsModal').classList.contains('open')||$('guideModal').classList.contains('open'))return;
  scrollRaf=requestAnimationFrame(()=>{
   const y=window.scrollY;
   const searchRect=$('searchArea').getBoundingClientRect();
