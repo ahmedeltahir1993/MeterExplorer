@@ -1,4 +1,4 @@
-const CACHE_NAME = 'meter-explorer-v8';
+const CACHE_NAME = 'meter-explorer-v9';
 const ASSETS = [
   './',
   './index.html',
